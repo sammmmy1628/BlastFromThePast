@@ -1,6 +1,8 @@
 package net.sammmmy1628.blastfromthepast.entity.ai.goal;
 
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
+import net.sammmmy1628.blastfromthepast.api.ai.goal.AbstractAnimationGoal;
 import net.sammmmy1628.blastfromthepast.entity.living.FrostomperEntity;
 import net.sammmmy1628.blastfromthepast.util.BFTPUtil;
 
@@ -29,33 +31,34 @@ public class FrostomperFlingGoal extends AbstractAnimationGoal<FrostomperEntity>
 	}
 	
 	@Override
-	public void performSkill() 
+	public void run() 
 	{
 		if(this.mob.getTarget() != null && this.mob.distanceTo(this.mob.getTarget()) <= 3.0F)
 		{
-			if(this.mob.doHurtTarget(this.mob.getTarget()))
+			Entity target = this.mob.getTarget();
+			if(this.mob.doHurtTarget(target))
 			{
-				Vec3 motion = BFTPUtil.getVelocityTowards(this.mob.position(), this.mob.getTarget().position(), 2.5F);
-				this.mob.getTarget().setDeltaMovement(new Vec3(motion.x, 0.8F, motion.z));
-				this.mob.getTarget().hurtMarked = true;
+				Vec3 motion = BFTPUtil.getVectorTowards(this.mob.position(), target.position(), 2.5F);
+				target.setDeltaMovement(motion.x, 0.8F, motion.z);
+				target.hurtMarked = true;
 			}
 		}
 	}
 
 	@Override
-	public int getSkillUsingTime()
+	public int getDuration()
 	{
 		return 15;
 	}
 	
 	@Override
-	public int getSkillWarmupTime() 
+	public int getDelay() 
 	{
 		return 8;
 	}
 
 	@Override
-	public int getSkillUsingInterval() 
+	public int getInterval() 
 	{
 		return 20;
 	}

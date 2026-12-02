@@ -22,10 +22,14 @@ import net.sammmmy1628.blastfromthepast.util.BFTPClientUtil;
 public class FrostomperModel extends HierarchicalModel<FrostomperEntity>
 {
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(BlastFromThePast.MODID, "frostomper"), "main");
-	private final ModelPart root;
-	private final ModelPart frostomper;
-	private final ModelPart body;
-	private final ModelPart head;
+	public final ModelPart root;
+	public final ModelPart frostomper;
+	public final ModelPart body;
+	public final ModelPart head;
+	public final ModelPart trunk;
+	public final ModelPart trunk2;
+	public final ModelPart trunk3;
+	public final ModelPart trunk4;
 
 	public FrostomperModel(ModelPart root)
 	{
@@ -33,6 +37,10 @@ public class FrostomperModel extends HierarchicalModel<FrostomperEntity>
 		this.frostomper = this.root.getChild("frostomper");
 		this.body = this.frostomper.getChild("body");
 		this.head = this.body.getChild("head");
+		this.trunk = this.head.getChild("trunk");
+		this.trunk2 = this.trunk.getChild("trunk2");
+		this.trunk3 = this.trunk2.getChild("trunk3");
+		this.trunk4 = this.trunk3.getChild("trunk4");
 	}
 
 	public static LayerDefinition createBodyLayer()
@@ -208,6 +216,7 @@ public class FrostomperModel extends HierarchicalModel<FrostomperEntity>
 		this.root().getAllParts().forEach(ModelPart::resetPose);
 		BFTPClientUtil.animateHead(this.head, Mth.clamp(netHeadYaw, -15, 15), Mth.clamp(headPitch, -15, 15));
 		entity.idleAnimationState.animateIdle(this, FrostomperAnimation.idle, ageInTicks, limbSwingAmount, entity.animationEntries.walkEntries);
+		entity.eatAnimationState.animate(this, FrostomperAnimation.eat, ageInTicks);
 		entity.stompAnimationState.animate(this, FrostomperAnimation.stomp, ageInTicks);
 		entity.stomp2AnimationState.animate(this, FrostomperAnimation.stomp_flipped, ageInTicks);
 		entity.flingAnimationState.animate(this, FrostomperAnimation.fling, ageInTicks);

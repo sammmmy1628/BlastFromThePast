@@ -12,9 +12,9 @@ import net.sammmmy1628.blastfromthepast.item.BFTPItems;
 
 public class BFTPCreativeTabs 
 {
-    public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TAB = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, BlastFromThePast.MODID);
+    public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, BlastFromThePast.MODID);
 
-    public static final RegistryObject<CreativeModeTab> BLAST_FROM_THE_PAST = CREATIVE_MODE_TAB.register(BlastFromThePast.MODID, () -> CreativeModeTab.builder()
+    public static final RegistryObject<CreativeModeTab> BLAST_FROM_THE_PAST = CREATIVE_MODE_TABS.register(BlastFromThePast.MODID, () -> CreativeModeTab.builder()
     		.title(Component.translatable("itemGroup.blastfromthepast"))
     		.icon(() -> new ItemStack(BFTPBlocks.CEDAR_LOG.get()))
     		.displayItems((enabledFeatures, output) -> 

@@ -6,6 +6,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.sammmmy1628.blastfromthepast.api.ai.goal.AbstractAnimationGoal;
 import net.sammmmy1628.blastfromthepast.entity.living.FrostomperEntity;
 
 public class FrostomperStompGoal extends AbstractAnimationGoal<FrostomperEntity>
@@ -33,7 +34,7 @@ public class FrostomperStompGoal extends AbstractAnimationGoal<FrostomperEntity>
 	}
 	
 	@Override
-	public void performSkill() 
+	public void run() 
 	{
 		this.mob.playSound(SoundEvents.GENERIC_EXPLODE, 2.0F, 1.0F);
 		float size = 2.5F;
@@ -49,19 +50,19 @@ public class FrostomperStompGoal extends AbstractAnimationGoal<FrostomperEntity>
 	}
 
 	@Override
-	public int getSkillUsingTime()
+	public int getDuration()
 	{
 		return 20;
 	}
 	
 	@Override
-	public int getSkillWarmupTime() 
+	public int getDelay() 
 	{
 		return 14;
 	}
 
 	@Override
-	public int getSkillUsingInterval() 
+	public int getInterval() 
 	{
 		return 40;
 	}

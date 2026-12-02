@@ -10,19 +10,15 @@ import net.sammmmy1628.blastfromthepast.BlastFromThePast;
 
 public class BFTPNetwork 
 {
-	private static final String PROTOCOL_VERSION = "1";
-	public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(ResourceLocation.fromNamespaceAndPath(BlastFromThePast.MODID, BlastFromThePast.MODID),
-			() -> PROTOCOL_VERSION,
-			PROTOCOL_VERSION::equals,
-			PROTOCOL_VERSION::equals
-	);
+	public static final String PROTOCOL_VERSION = "1";
+	public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(ResourceLocation.fromNamespaceAndPath(BlastFromThePast.MODID, BlastFromThePast.MODID), () -> PROTOCOL_VERSION, PROTOCOL_VERSION::equals, PROTOCOL_VERSION::equals);
 	
-	public static int ID = 0;
 	public static void registerMessages()
 	{
-		CHANNEL.registerMessage(ID++, UpdateModelPositionPacket.class, UpdateModelPositionPacket::write, UpdateModelPositionPacket::read, UpdateModelPositionPacket::handle);
-		CHANNEL.registerMessage(ID++, UpdateAnimalJukeboxPacket.class, UpdateAnimalJukeboxPacket::write, UpdateAnimalJukeboxPacket::read, UpdateAnimalJukeboxPacket::handle);
-		CHANNEL.registerMessage(ID++, DismountPayload.class, DismountPayload::toBytes, DismountPayload::new, DismountPayload::handle);
+		int id = 0;
+		CHANNEL.registerMessage(id++, DismountPayload.class, DismountPayload::toBytes, DismountPayload::new, DismountPayload::handle);
+		CHANNEL.registerMessage(id++, UpdateAnimalJukeboxPacket.class, UpdateAnimalJukeboxPacket::write, UpdateAnimalJukeboxPacket::read, UpdateAnimalJukeboxPacket::handle);
+		CHANNEL.registerMessage(id++, UpdateModelPartPosPacket.class, UpdateModelPartPosPacket::write, UpdateModelPartPosPacket::read, UpdateModelPartPosPacket::handle);
 	}
 	
     public static <MSG> void sendToServer(MSG message) 
@@ -30,16 +26,16 @@ public class BFTPNetwork
     	CHANNEL.sendToServer(message);
     }
     
-    public static <MSG> void sendNonLocal(MSG msg, ServerPlayer player) 
-    {
-        CHANNEL.sendTo(msg, player.connection.connection, NetworkDirection.PLAY_TO_CLIENT);
-    }
-    
     public static <MSG> void sendToAll(MSG message)
     {
     	for(ServerPlayer player : ServerLifecycleHooks.getCurrentServer().getPlayerList().getPlayers()) 
     	{
-    		CHANNEL.sendTo(message, player.connection.connection, NetworkDirection.PLAY_TO_CLIENT);
+    		sendToPlayer(message, player);
     	}
+    }
+    
+    public static <MSG> void sendToPlayer(MSG msg, ServerPlayer player) 
+    {
+        CHANNEL.sendTo(msg, player.connection.connection, NetworkDirection.PLAY_TO_CLIENT);
     }
 }

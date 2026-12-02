@@ -5,6 +5,7 @@ import java.util.List;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.sammmmy1628.blastfromthepast.api.ai.goal.AbstractAnimationGoal;
 import net.sammmmy1628.blastfromthepast.entity.living.FrostomperEntity;
 
 public class FrostomperCrushGoal extends AbstractAnimationGoal<FrostomperEntity>
@@ -32,7 +33,7 @@ public class FrostomperCrushGoal extends AbstractAnimationGoal<FrostomperEntity>
 	}
 	
 	@Override
-	public void performSkill() 
+	public void run() 
 	{
 		float size = 3.5F;
 		List<LivingEntity> list = this.mob.level.getEntitiesOfClass(LivingEntity.class, new AABB(-size, 0.0F, -size, size, size, size).move(this.mob.getLegPos(this.mob.getAnimationState())), t -> t != this.mob && !t.isAlliedTo(this.mob));
@@ -47,19 +48,19 @@ public class FrostomperCrushGoal extends AbstractAnimationGoal<FrostomperEntity>
 	}
 
 	@Override
-	public int getSkillUsingTime()
+	public int getDuration()
 	{
 		return 20;
 	}
 	
 	@Override
-	public int getSkillWarmupTime() 
+	public int getDelay() 
 	{
 		return 12;
 	}
 
 	@Override
-	public int getSkillUsingInterval() 
+	public int getInterval() 
 	{
 		return 40;
 	}

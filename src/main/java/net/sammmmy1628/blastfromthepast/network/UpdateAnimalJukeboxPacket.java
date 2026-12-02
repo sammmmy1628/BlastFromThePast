@@ -3,9 +3,10 @@ package net.sammmmy1628.blastfromthepast.network;
 import java.util.UUID;
 import java.util.function.Supplier;
 
-import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraftforge.fml.LogicalSide;
 import net.minecraftforge.network.NetworkEvent;
 import net.sammmmy1628.blastfromthepast.entity.AbstractBFTPAnimal;
 import net.sammmmy1628.blastfromthepast.util.BFTPUtil;
@@ -13,39 +14,37 @@ import net.sammmmy1628.blastfromthepast.util.BFTPUtil;
 public class UpdateAnimalJukeboxPacket 
 {
 	private final UUID entityUUID;
-	private final BlockPos pos;
+	private final boolean isJukebox;
 
-	public UpdateAnimalJukeboxPacket(UUID uuid, BlockPos pos) 
+	public UpdateAnimalJukeboxPacket(UUID uuid, boolean isJukebox) 
 	{
 		this.entityUUID = uuid;
-		this.pos = pos;
+		this.isJukebox = isJukebox;
 	}
 
 	public static UpdateAnimalJukeboxPacket read(FriendlyByteBuf buf)
 	{
-		return new UpdateAnimalJukeboxPacket(buf.readUUID(), buf.readBlockPos());
+		return new UpdateAnimalJukeboxPacket(buf.readUUID(), buf.readBoolean());
 	}
 
 	public void write(FriendlyByteBuf buf)
 	{
 		buf.writeUUID(this.entityUUID);
-		buf.writeBlockPos(this.pos);
+		buf.writeBoolean(this.isJukebox);
 	}
 
-	public static boolean handle(UpdateAnimalJukeboxPacket message, Supplier<NetworkEvent.Context> ctx)
+	public static boolean handle(UpdateAnimalJukeboxPacket message, Supplier<NetworkEvent.Context> supplier)
 	{
-		ctx.get().enqueueWork(() ->
+		BFTPUtil.handlePacket(supplier, LogicalSide.SERVER, ctx -> 
 		{
-			if(ctx.get().getDirection().getReceptionSide().isServer())
+			ServerPlayer sender = ctx.getSender();
+			Entity entity = BFTPUtil.getEntityByUUID(sender.level, message.entityUUID);
+			if(entity instanceof AbstractBFTPAnimal animal) 
 			{
-				Entity entity = BFTPUtil.getEntityByUUID(ctx.get().getSender().level, message.entityUUID);
-				if(entity instanceof AbstractBFTPAnimal dragon) 
-				{
-					dragon.setJukeboxPos(message.pos);
-				}
+				animal.setJukebox(message.isJukebox);
+				animal.getNavigation().stop();
 			}
 		});
-		ctx.get().setPacketHandled(true);
 		return true;
 	}
 }

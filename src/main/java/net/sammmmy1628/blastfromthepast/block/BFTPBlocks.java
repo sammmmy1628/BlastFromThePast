@@ -1,6 +1,7 @@
 package net.sammmmy1628.blastfromthepast.block;
 
 import com.google.common.base.Supplier;
+import com.google.common.collect.ImmutableSet;
 
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.BlockItem;
@@ -31,6 +32,7 @@ import net.minecraftforge.registries.RegistryObject;
 import net.sammmmy1628.blastfromthepast.BlastFromThePast;
 import net.sammmmy1628.blastfromthepast.item.BFTPItems;
 import net.sammmmy1628.blastfromthepast.misc.BFTPWoodTypes;
+import net.sammmmy1628.blastfromthepast.mixin.BlockEntityTypeAccessor;
 
 public class BFTPBlocks
 {
@@ -100,6 +102,30 @@ public class BFTPBlocks
         RegistryObject<T> toReturn = BLOCKS.register(name, block);
         registerBlockItem(name, toReturn);
         return toReturn;
+    }
+    
+    public static void init()
+    {
+        ImmutableSet.Builder<Block> signs = new ImmutableSet.Builder<>();
+        ImmutableSet.Builder<Block> hangingSigns = new ImmutableSet.Builder<>();
+        signs.addAll(((BlockEntityTypeAccessor) BlockEntityType.SIGN).bftp$getValidBlocks());
+        hangingSigns.addAll(((BlockEntityTypeAccessor) BlockEntityType.HANGING_SIGN).bftp$getValidBlocks());
+        
+        for(RegistryObject<Block> object : BLOCKS.getEntries())
+        {
+        	Block block = object.get();
+        	if(block instanceof StandingSignBlock || block instanceof WallSignBlock)
+        	{
+        		signs.add(block);
+        	}
+        	else if(block instanceof CeilingHangingSignBlock || block instanceof WallHangingSignBlock)
+        	{
+        		hangingSigns.add(block);
+        	}
+        }
+        
+        ((BlockEntityTypeAccessor) BlockEntityType.SIGN).bftp$setValidBlocks(signs.build());
+        ((BlockEntityTypeAccessor) BlockEntityType.HANGING_SIGN).bftp$setValidBlocks(hangingSigns.build());
     }
 
     private static <T extends Block> void registerBlockItem(String name, RegistryObject<T> block)

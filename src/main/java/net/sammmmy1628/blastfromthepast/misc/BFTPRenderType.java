@@ -14,8 +14,8 @@ public class BFTPRenderType extends RenderType
 	{
 		super(pName, pFormat, pMode, pBufferSize, pAffectsCrumbling, pSortOnUpload, pSetupState, pClearState);
 	}
-
-	//fixed culling issue (an issue that other side of flat cube isn't glowing properly)
+	
+	//fix other side of flat cube isn't glowing;
     public static RenderType eyesFix(ResourceLocation texture) 
     {
         RenderStateShard.TextureStateShard stateShard = new RenderStateShard.TextureStateShard(texture, false, false);

@@ -1,9 +1,11 @@
 package net.sammmmy1628.blastfromthepast.entity.ai.goal;
 
+import java.util.EnumSet;
 import java.util.List;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
+import net.sammmmy1628.blastfromthepast.api.ai.goal.AbstractAnimationGoal;
 import net.sammmmy1628.blastfromthepast.entity.living.FrostomperEntity;
 import net.sammmmy1628.blastfromthepast.util.BFTPUtil;
 
@@ -12,6 +14,7 @@ public class FrostomperChargeGoal extends AbstractAnimationGoal<FrostomperEntity
 	public FrostomperChargeGoal(FrostomperEntity mob) 
 	{
 		super(mob);
+		this.setFlags(EnumSet.of(Flag.LOOK, Flag.MOVE));
 	}
 	
 	@Override
@@ -19,7 +22,6 @@ public class FrostomperChargeGoal extends AbstractAnimationGoal<FrostomperEntity
 	{
 		super.start();
 		this.mob.setAnimationState(4);
-		this.mob.setStopLookTick(this.getSkillUsingTime());
 	}
 	
 	@Override
@@ -42,7 +44,7 @@ public class FrostomperChargeGoal extends AbstractAnimationGoal<FrostomperEntity
 	public void tick()
 	{
 		super.tick();
-		BFTPUtil.dashToward(this.mob, new Vec3(0.5F, 0.0F, 0.5F));
+		BFTPUtil.dashToward(this.mob, 0.5F, 0.0F);
 		List<LivingEntity> list = this.mob.level.getEntitiesOfClass(LivingEntity.class, this.mob.getBoundingBox().inflate(2.0F), t -> t != this.mob && !t.isAlliedTo(this.mob));
 		list.forEach(t -> 
 		{
@@ -62,13 +64,13 @@ public class FrostomperChargeGoal extends AbstractAnimationGoal<FrostomperEntity
 	}
 
 	@Override
-	public int getSkillUsingTime()
+	public int getDuration()
 	{
 		return 150;
 	}
 	
 	@Override
-	public int getSkillUsingInterval() 
+	public int getInterval() 
 	{
 		return 80;
 	}

@@ -3,6 +3,7 @@ package net.sammmmy1628.blastfromthepast.entity.renderer.layer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -11,11 +12,11 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
-import net.sammmmy1628.blastfromthepast.event.ClientEventHandlerForge;
+import net.sammmmy1628.blastfromthepast.api.client.RiderRenderer;
+import net.sammmmy1628.blastfromthepast.api.entity.IRider;
 import net.sammmmy1628.blastfromthepast.util.BFTPClientUtil;
 
-public class RiderLayer<T extends LivingEntity, M extends EntityModel<T>> extends RenderLayer<T, M>
+public class RiderLayer<T extends LivingEntity & IRider, M extends EntityModel<T>> extends RenderLayer<T, M>
 {
 	public RiderLayer(RenderLayerParent<T, M> pRenderer) 
 	{
@@ -27,25 +28,20 @@ public class RiderLayer<T extends LivingEntity, M extends EntityModel<T>> extend
 	{
 		if(entity.getFirstPassenger() != null)
 		{
+			Minecraft minecraft = Minecraft.getInstance();
 			Entity passenger = entity.getFirstPassenger();
-			boolean flag = passenger instanceof Player ? !BFTPClientUtil.MC.options.getCameraType().isFirstPerson() : true;
-			if(flag && entity.isAlive())
+			EntityRenderer<? super Entity> entityRenderer = minecraft.getEntityRenderDispatcher().getRenderer(passenger);
+			if(entity.isAlive() && !BFTPClientUtil.isFirstPersonPlayer(passenger))
 			{
+				RiderRenderer.pop();
 				poseStack.pushPose();
-				EntityRenderer<? super Entity> entityRenderer = BFTPClientUtil.MC.getEntityRenderDispatcher().getRenderer(passenger);
-				ClientEventHandlerForge.RENDERER_LIST.remove(passenger.getUUID());
-				this.transform(poseStack);
+				entity.transform(this.getParentModel(), poseStack);
 	            poseStack.mulPose(Axis.XN.rotationDegrees(180.0F));
 	            poseStack.mulPose(Axis.YN.rotationDegrees(360.0F - Mth.lerp(partialTicks, entity.yBodyRotO, entity.yBodyRot)));
 				entityRenderer.render(passenger, 0, partialTicks, poseStack, bufferIn, packedLightIn);
-				ClientEventHandlerForge.RENDERER_LIST.add(passenger.getUUID());
 				poseStack.popPose();
+				RiderRenderer.push(passenger);
 			}
 		}
-	}
-	
-	public void transform(PoseStack stack)
-	{
-		
 	}
 }

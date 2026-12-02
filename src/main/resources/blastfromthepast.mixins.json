@@ -1,0 +1,23 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "net.sammmmy1628.blastfromthepast.mixin",
+	"plugin": "net.sammmmy1628.blastfromthepast.misc.BFTPMixinPlugin",
+	"compatibilityLevel": "JAVA_17",
+	"mixins": [
+		"LevelInvoker",
+		"BlockEntityTypeAccessor"
+	],
+	"client": [
+		"HumanoidModelMixin"
+	],
+	"server": [
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	},
+	"refmap": "blastfromthepast.refmap.json"
+}
