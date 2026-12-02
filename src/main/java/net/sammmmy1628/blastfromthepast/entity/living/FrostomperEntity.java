@@ -13,21 +13,16 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.ForgeEventFactory;
-import net.sammmmy1628.blastfromthepast.api.ai.control.AnimationLookControl;
-import net.sammmmy1628.blastfromthepast.api.ai.control.AnimationMoveControl;
 import net.sammmmy1628.blastfromthepast.api.ai.goal.LookAtTargetGoal;
 import net.sammmmy1628.blastfromthepast.api.ai.goal.MoveToTargetGoal;
-import net.sammmmy1628.blastfromthepast.api.animation.AnimationEntries;
-import net.sammmmy1628.blastfromthepast.api.animation.LerpingAnimationState;
-import net.sammmmy1628.blastfromthepast.api.entity.AbstractAnimatableAnimal;
-import net.sammmmy1628.blastfromthepast.api.entity.MoveProperty;
-import net.sammmmy1628.blastfromthepast.api.entity.MoveProperty.MoveState;
+import net.sammmmy1628.blastfromthepast.api.animation.AdvancedAnimationState;
+import net.sammmmy1628.blastfromthepast.api.entity.animatable.AbstractAnimatableAnimal;
+import net.sammmmy1628.blastfromthepast.api.entity.traveling.AbstractTravelingAnimal;
+import net.sammmmy1628.blastfromthepast.api.util.CommonUtil;
 import net.sammmmy1628.blastfromthepast.block.BFTPBlocks;
-import net.sammmmy1628.blastfromthepast.entity.AbstractBFTPAnimal;
 import net.sammmmy1628.blastfromthepast.entity.BFTPEntities;
 import net.sammmmy1628.blastfromthepast.entity.ai.goal.AnimalDanceGoal;
 import net.sammmmy1628.blastfromthepast.entity.ai.goal.AnimalEatBlockGoal;
@@ -37,50 +32,28 @@ import net.sammmmy1628.blastfromthepast.entity.ai.goal.FrostomperChargeGoal;
 import net.sammmmy1628.blastfromthepast.entity.ai.goal.FrostomperCrushGoal;
 import net.sammmmy1628.blastfromthepast.entity.ai.goal.FrostomperFlingGoal;
 import net.sammmmy1628.blastfromthepast.entity.ai.goal.FrostomperStompGoal;
-import net.sammmmy1628.blastfromthepast.entity.ai.navigation.NoSpinGroundPathNavigation;
-import net.sammmmy1628.blastfromthepast.util.BFTPUtil;
 
-public class FrostomperEntity extends AbstractBFTPAnimal
+public class FrostomperEntity extends AbstractTravelingAnimal
 {
-	public final LerpingAnimationState idleAnimationState = new LerpingAnimationState();
-	public final LerpingAnimationState eatAnimationState = new LerpingAnimationState();
-	public final LerpingAnimationState walkAnimationState = new LerpingAnimationState();
-	public final LerpingAnimationState stompAnimationState = new LerpingAnimationState();
-	public final LerpingAnimationState stomp2AnimationState = new LerpingAnimationState();
-	public final LerpingAnimationState flingAnimationState = new LerpingAnimationState();
-	public final LerpingAnimationState chargeAnimationState = new LerpingAnimationState();
-	public final LerpingAnimationState crushAnimationState = new LerpingAnimationState();
-	public final LerpingAnimationState danceAnimationState = new LerpingAnimationState();
-	public final LerpingAnimationState earsAnimationState = new LerpingAnimationState();
-	public final LerpingAnimationState tailAnimationState = new LerpingAnimationState();
-	public final LerpingAnimationState trumpetAnimationState = new LerpingAnimationState();
+	public final AdvancedAnimationState idleAnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState eatAnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState walkAnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState stompAnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState stomp2AnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState flingAnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState chargeAnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState crushAnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState danceAnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState earsAnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState tailAnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState trumpetAnimationState = new AdvancedAnimationState(this);
 	
 	public AmbientType ambientType;
 	public int ambientTick;
 	
-	public final AnimationEntries babyEntries = new AnimationEntries();
-	
 	public FrostomperEntity(EntityType<? extends AbstractAnimatableAnimal> pEntityType, Level pLevel) 
 	{
 		super(pEntityType, pLevel);
-		this.babyEntries.addWalkEntry(this.walkAnimationState, 1.5F);
-		this.babyEntries.addExtraEntry(this.tailAnimationState);
-		this.babyEntries.addExtraEntry(this.trumpetAnimationState);
-		this.babyEntries.addExtraEntry(this.danceAnimationState);
-		
-		this.animationEntries.addWalkEntry(this.walkAnimationState, 2.5F);
-		this.animationEntries.addExtraEntry(this.stompAnimationState);
-		this.animationEntries.addExtraEntry(this.stomp2AnimationState);
-		this.animationEntries.addExtraEntry(this.flingAnimationState);
-		this.animationEntries.addExtraEntry(this.chargeAnimationState);
-		this.animationEntries.addExtraEntry(this.crushAnimationState);
-		this.animationEntries.addExtraEntry(this.danceAnimationState);
-		this.animationEntries.addExtraEntry(this.earsAnimationState);
-		this.animationEntries.addExtraEntry(this.tailAnimationState);
-		this.animationEntries.addExtraEntry(this.trumpetAnimationState);
-		this.animationEntries.addExtraEntry(this.eatAnimationState);
-		
-		this.modelPartPos.addPos("trunk4", Vec3.ZERO);
 	}
 	
     public static AttributeSupplier.Builder createAttributes()
@@ -116,36 +89,23 @@ public class FrostomperEntity extends AbstractBFTPAnimal
     public void tick()
     {
     	super.tick();
-    	if(this.level.isClientSide)
-    	{
-    		this.idleAnimationState.updateWhen(this.getAnimationState() == 0 && this.ambientType == null && !this.isJukebox(), this.tickCount);
-    		this.walkAnimationState.updateWhen(true, this.tickCount);
-    		this.stompAnimationState.updateWhen(this.isAnimationPlaying(1), this.tickCount);
-    		this.stomp2AnimationState.updateWhen(this.isAnimationPlaying(2), this.tickCount);
-    		this.flingAnimationState.updateWhen(this.isAnimationPlaying(3), this.tickCount);
-    		this.chargeAnimationState.updateWhen(this.isAnimationPlaying(4), this.tickCount);
-    		this.crushAnimationState.updateWhen(this.isAnimationPlaying(5), this.tickCount);
-    		this.eatAnimationState.updateWhen(this.isAnimationPlaying(6), this.tickCount);
-    		this.danceAnimationState.updateWhen(this.isJukebox(), this.tickCount);
-    		this.earsAnimationState.updateWhen(this.getAnimationState() == 0 && this.ambientType == AmbientType.EARS && !this.walkAnimation.isMoving(), this.tickCount);
-    		this.tailAnimationState.updateWhen(this.getAnimationState() == 0 && this.ambientType == AmbientType.TAIL && !this.walkAnimation.isMoving(), this.tickCount);
-    		this.trumpetAnimationState.updateWhen(this.getAnimationState() == 0 && this.ambientType == AmbientType.TRUMPET && !this.walkAnimation.isMoving(), this.tickCount);
-    	}
-		if(this.ambientType != null)
-		{
-			this.ambientTick--;
-			if(this.ambientTick <= 0)
-			{
-				this.ambientType = null;
-				this.ambientTick = 0;
-			}
-		}
     }
     
     @Override
-    public MoveProperty createMoveProperty()
+    public void onAnimationTick()
     {
-    	return new MoveProperty.Builder().bodyTurnY(60).turn(MoveState.WALK, 0.0F, 60.0F).build();
+		this.idleAnimationState.updateWhen(this.getAnimationState() == 0 && this.ambientType == null && !this.isJukebox(), this.tickCount);
+		this.walkAnimationState.updateWhen(true, this.tickCount);
+		this.stompAnimationState.updateWhen(this.isAnimationPlaying(1), this.tickCount);
+		this.stomp2AnimationState.updateWhen(this.isAnimationPlaying(2), this.tickCount);
+		this.flingAnimationState.updateWhen(this.isAnimationPlaying(3), this.tickCount);
+		this.chargeAnimationState.updateWhen(this.isAnimationPlaying(4), this.tickCount);
+		this.crushAnimationState.updateWhen(this.isAnimationPlaying(5), this.tickCount);
+		this.eatAnimationState.updateWhen(this.isAnimationPlaying(6), this.tickCount);
+		this.danceAnimationState.updateWhen(this.isJukebox(), this.tickCount);
+		this.earsAnimationState.updateWhen(this.getAnimationState() == 0 && this.ambientType == AmbientType.EARS && !this.walkAnimation.isMoving(), this.tickCount);
+		this.tailAnimationState.updateWhen(this.getAnimationState() == 0 && this.ambientType == AmbientType.TAIL && !this.walkAnimation.isMoving(), this.tickCount);
+		this.trumpetAnimationState.updateWhen(this.getAnimationState() == 0 && this.ambientType == AmbientType.TRUMPET && !this.walkAnimation.isMoving(), this.tickCount);
     }
     
 	@Override
@@ -158,14 +118,6 @@ public class FrostomperEntity extends AbstractBFTPAnimal
 			this.ambientType = type;
 			this.ambientTick = type.tick;
 		}
-	}
-	
-	@Override
-	public void switchControl(MoveState state)
-	{
-		this.moveControl = new AnimationMoveControl<>(this);
-		this.lookControl = new AnimationLookControl<>(this);
-		this.navigation = new NoSpinGroundPathNavigation(this, this.level, 0.25F);
 	}
 	
 	@Override
@@ -212,18 +164,9 @@ public class FrostomperEntity extends AbstractBFTPAnimal
 			FrostomperEntity baby = BFTPEntities.FROSTOMPER.get().create(pLevel);
 			baby.getAttribute(Attributes.MAX_HEALTH).setBaseValue(30.0F);
 			baby.setHealth(baby.getMaxHealth());
-			baby.property = new MoveProperty.Builder().build();
 			return baby;
 		}
 		return null;
-	}
-	
-	@Override
-	public void finalizeSpawnChildFromBreeding(ServerLevel pLevel, Animal pAnimal, AgeableMob pBaby) 
-	{
-		pBaby.getAttribute(Attributes.MAX_HEALTH).setBaseValue(30.0F);
-		pBaby.setHealth(pBaby.getMaxHealth());
-		super.finalizeSpawnChildFromBreeding(pLevel, pAnimal, pBaby);
 	}
 	
 	@Override
@@ -273,7 +216,7 @@ public class FrostomperEntity extends AbstractBFTPAnimal
 		{
 			forwards = 1.0D;
 		}
-		return BFTPUtil.getViewVector(this.position(), 0.0F, this.getYRot(), left, 0.0D, forwards);
+		return CommonUtil.getViewVector(this.position(), 0.0F, this.getYRot(), left, 0.0D, forwards);
 	}
 	
 	public static enum AmbientType

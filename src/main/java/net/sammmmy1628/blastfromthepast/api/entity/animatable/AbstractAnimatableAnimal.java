@@ -1,20 +1,13 @@
-package net.sammmmy1628.blastfromthepast.api.entity;
+package net.sammmmy1628.blastfromthepast.api.entity.animatable;
 
-import net.sammmmy1628.blastfromthepast.api.animation.AdvancedKeyframeAnimations.AnimationStateHolder;
-import net.sammmmy1628.blastfromthepast.util.BFTPUtil;
-
-import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.fluids.FluidType;
+import net.sammmmy1628.blastfromthepast.api.animation.AdvancedKeyframeAnimations.AnimationStateHolder;
 
 public abstract class AbstractAnimatableAnimal extends TamableAnimal implements IAnimatable
 {
@@ -67,77 +60,6 @@ public abstract class AbstractAnimatableAnimal extends TamableAnimal implements 
     		this.onAnimationTick();
     	}
     }
-    
-	@Override
-	public void baseTick() 
-	{
-		int i = this.getAirSupply();
-		super.baseTick();
-		if(this.getMobClass() == MobClass.WATER)
-		{
-			BFTPUtil.handleAirSupply(this, i);
-		}
-	}
-	
-	@Override
-	public boolean canBreatheUnderwater() 
-	{
-		return this.getMobClass() == MobClass.WATER;
-	}
-
-	@Override
-	public MobType getMobType()
-	{
-		return this.getMobClass() == MobClass.WATER ? MobType.WATER : super.getMobType();
-	}
-
-	@Override
-	public boolean checkSpawnObstruction(LevelReader pLevel)
-	{
-		if(this.getMobClass() == MobClass.WATER)
-		{
-			return pLevel.isUnobstructed(this);
-		}
-		return super.checkSpawnObstruction(pLevel);
-	}
-	
-	@Override
-	protected void checkFallDamage(double pY, boolean pOnGround, BlockState pState, BlockPos pPos)
-	{
-		if(this.getMobClass() != MobClass.AIR)
-		{
-			super.checkFallDamage(pY, pOnGround, pState, pPos);
-		}
-	}
-	
-	@Override
-	protected void playStepSound(BlockPos pPos, BlockState pState) 
-	{
-		if(this.getMoveState() != MoveState.SWIM)
-		{
-			super.playStepSound(pPos, pState);
-		}
-	}
-    
-    @Override
-    public boolean isPushedByFluid(FluidType type)
-    {
-		if(this.getMobClass() == MobClass.WATER)
-		{
-			return false;
-		}
-    	return super.isPushedByFluid(type);
-    }
-    
-	@Override
-	public boolean onClimbable()
-	{
-		if(this.getMobClass() == MobClass.AIR)
-		{
-			return false;
-		}
-		return super.onClimbable();
-	}
     
     @Override
     public void addAdditionalSaveData(CompoundTag pCompound) 

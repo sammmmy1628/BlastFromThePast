@@ -1,4 +1,4 @@
-package net.sammmmy1628.blastfromthepast.entity.renderer;
+package net.sammmmy1628.blastfromthepast.api.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 

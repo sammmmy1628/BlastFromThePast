@@ -8,8 +8,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraftforge.fml.LogicalSide;
 import net.minecraftforge.network.NetworkEvent;
+import net.sammmmy1628.blastfromthepast.api.util.CommonUtil;
 import net.sammmmy1628.blastfromthepast.entity.AbstractBFTPAnimal;
-import net.sammmmy1628.blastfromthepast.util.BFTPUtil;
 
 public class UpdateAnimalJukeboxPacket 
 {
@@ -35,10 +35,10 @@ public class UpdateAnimalJukeboxPacket
 
 	public static boolean handle(UpdateAnimalJukeboxPacket message, Supplier<NetworkEvent.Context> supplier)
 	{
-		BFTPUtil.handlePacket(supplier, LogicalSide.SERVER, ctx -> 
+		CommonUtil.handlePacket(supplier, LogicalSide.SERVER, ctx -> 
 		{
 			ServerPlayer sender = ctx.getSender();
-			Entity entity = BFTPUtil.getEntityByUUID(sender.level, message.entityUUID);
+			Entity entity = CommonUtil.getEntityByUUID(sender.level, message.entityUUID);
 			if(entity instanceof AbstractBFTPAnimal animal) 
 			{
 				animal.setJukebox(message.isJukebox);

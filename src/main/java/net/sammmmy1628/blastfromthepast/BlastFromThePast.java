@@ -5,6 +5,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig.Type;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.sammmmy1628.blastfromthepast.block.BFTPBlocks;
+import net.sammmmy1628.blastfromthepast.block.entity.BFTPBlockEntities;
 import net.sammmmy1628.blastfromthepast.config.BFTPConfig;
 import net.sammmmy1628.blastfromthepast.entity.BFTPEntities;
 import net.sammmmy1628.blastfromthepast.item.BFTPItems;
@@ -22,11 +23,11 @@ public class BlastFromThePast
 	{
 		IEventBus bus = ctx.getModEventBus();
 
-		BFTPCreativeTabs.CREATIVE_MODE_TABS.register(bus);
 		BFTPItems.ITEMS.register(bus);
 		BFTPEntities.ENTITY_TYPES.register(bus);
 		BFTPBlocks.BLOCKS.register(bus);
-		BFTPBlocks.BLOCK_ENTITIES.register(bus);
+		BFTPBlockEntities.BLOCK_ENTITY_TYPES.register(bus);
+		BFTPCreativeTabs.CREATIVE_MODE_TABS.register(bus);
 		BFTPSounds.SOUNDS.register(bus);
     	BFTPFeatures.FEATURES.register(bus);
 		

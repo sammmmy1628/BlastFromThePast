@@ -6,8 +6,8 @@ import java.util.List;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 import net.sammmmy1628.blastfromthepast.api.ai.goal.AbstractAnimationGoal;
+import net.sammmmy1628.blastfromthepast.api.util.CommonUtil;
 import net.sammmmy1628.blastfromthepast.entity.living.FrostomperEntity;
-import net.sammmmy1628.blastfromthepast.util.BFTPUtil;
 
 public class FrostomperChargeGoal extends AbstractAnimationGoal<FrostomperEntity>
 {
@@ -44,7 +44,7 @@ public class FrostomperChargeGoal extends AbstractAnimationGoal<FrostomperEntity
 	public void tick()
 	{
 		super.tick();
-		BFTPUtil.dashToward(this.mob, 0.5F, 0.0F);
+		CommonUtil.dashToward(this.mob, 0.5F, 0.0F);
 		List<LivingEntity> list = this.mob.level.getEntitiesOfClass(LivingEntity.class, this.mob.getBoundingBox().inflate(2.0F), t -> t != this.mob && !t.isAlliedTo(this.mob));
 		list.forEach(t -> 
 		{

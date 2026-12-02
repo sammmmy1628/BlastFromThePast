@@ -1,10 +1,9 @@
 package net.sammmmy1628.blastfromthepast.api.ai.goal;
 
-import net.sammmmy1628.blastfromthepast.api.entity.IAnimatable;
-
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
+import net.sammmmy1628.blastfromthepast.api.entity.animatable.IAnimatable;
 
 public abstract class AbstractAnimationGoal<T extends Mob & IAnimatable> extends Goal
 {

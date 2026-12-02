@@ -1,4 +1,4 @@
-package net.sammmmy1628.blastfromthepast.api.client;
+package net.sammmmy1628.blastfromthepast.api.client.renderer;
 
 import java.util.ArrayList;
 import java.util.List;

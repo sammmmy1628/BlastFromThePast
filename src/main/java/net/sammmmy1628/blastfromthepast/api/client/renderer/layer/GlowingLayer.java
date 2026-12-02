@@ -1,6 +1,5 @@
-package net.sammmmy1628.blastfromthepast.entity.renderer.layer;
+package net.sammmmy1628.blastfromthepast.api.client.renderer.layer;
 
-import net.sammmmy1628.blastfromthepast.misc.BFTPRenderType;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
@@ -12,11 +11,12 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
+import net.sammmmy1628.blastfromthepast.misc.BFTPRenderType;
 
 public class GlowingLayer<T extends Entity, M extends EntityModel<T>> extends RenderLayer<T, M>
 {
-	public final ResourceLocation texture;
-	public final float color;
+	protected final ResourceLocation texture;
+	protected final float color;
 
 	public GlowingLayer(RenderLayerParent<T, M> renderer, ResourceLocation texture)
 	{
@@ -34,6 +34,11 @@ public class GlowingLayer<T extends Entity, M extends EntityModel<T>> extends Re
 	public void render(PoseStack pPoseStack, MultiBufferSource pBuffer, int pPackedLight, T pLivingEntity, float pLimbSwing, float pLimbSwingAmount, float pPartialTicks, float pAgeInTicks, float pNetHeadYaw, float pHeadPitch) 
 	{
 		VertexConsumer consumer = pBuffer.getBuffer(BFTPRenderType.eyesFix(this.texture));
-		this.getParentModel().renderToBuffer(pPoseStack, consumer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, this.color, this.color, this.color, 1.0F);
+		this.render(pPoseStack, consumer, this.texture, this.color);
+	}
+	
+	public void render(PoseStack poseStack, VertexConsumer consumer, ResourceLocation texture, float color)
+	{
+		this.getParentModel().renderToBuffer(poseStack, consumer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, color, color, color, 1.0F);
 	}
 }

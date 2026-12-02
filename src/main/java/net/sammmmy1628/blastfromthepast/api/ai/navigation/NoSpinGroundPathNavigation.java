@@ -1,4 +1,4 @@
-package net.sammmmy1628.blastfromthepast.entity.ai.navigation;
+package net.sammmmy1628.blastfromthepast.api.ai.navigation;
 
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
@@ -7,8 +7,6 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.level.pathfinder.PathFinder;
 import net.minecraft.world.level.pathfinder.WalkNodeEvaluator;
 import net.minecraft.world.phys.Vec3;
-import net.sammmmy1628.blastfromthepast.api.ai.navigation.NoSpinPathNavigation;
-import net.sammmmy1628.blastfromthepast.api.ai.navigation.PatchedPathFinder;
 
 public class NoSpinGroundPathNavigation extends GroundPathNavigation
 {
@@ -31,7 +29,7 @@ public class NoSpinGroundPathNavigation extends GroundPathNavigation
     {
         this.nodeEvaluator = new WalkNodeEvaluator();
         this.nodeEvaluator.setCanPassDoors(true);
-        return new PatchedPathFinder(this.nodeEvaluator, maxVisitedNodes);
+        return new NoSpinPathFinder(this.nodeEvaluator, maxVisitedNodes);
     }
 
     @Override

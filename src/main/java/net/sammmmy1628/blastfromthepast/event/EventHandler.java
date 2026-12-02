@@ -6,7 +6,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.sammmmy1628.blastfromthepast.BlastFromThePast;
-import net.sammmmy1628.blastfromthepast.block.BFTPBlocks;
+import net.sammmmy1628.blastfromthepast.block.entity.BFTPBlockEntities;
 import net.sammmmy1628.blastfromthepast.entity.BFTPEntities;
 import net.sammmmy1628.blastfromthepast.entity.living.FrostomperEntity;
 import net.sammmmy1628.blastfromthepast.entity.living.SnowdoEntity;
@@ -19,7 +19,7 @@ public class EventHandler
 	{
 		event.enqueueWork(() -> 
 		{
-            BFTPBlocks.init();
+            BFTPBlockEntities.init();
 		});
 	}
 	

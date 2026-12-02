@@ -18,7 +18,6 @@ public class BFTPNetwork
 		int id = 0;
 		CHANNEL.registerMessage(id++, DismountPayload.class, DismountPayload::toBytes, DismountPayload::new, DismountPayload::handle);
 		CHANNEL.registerMessage(id++, UpdateAnimalJukeboxPacket.class, UpdateAnimalJukeboxPacket::write, UpdateAnimalJukeboxPacket::read, UpdateAnimalJukeboxPacket::handle);
-		CHANNEL.registerMessage(id++, UpdateModelPartPosPacket.class, UpdateModelPartPosPacket::write, UpdateModelPartPosPacket::read, UpdateModelPartPosPacket::handle);
 	}
 	
     public static <MSG> void sendToServer(MSG message) 

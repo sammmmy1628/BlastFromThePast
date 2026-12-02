@@ -8,7 +8,7 @@ import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.sammmmy1628.blastfromthepast.BlastFromThePast;
-import net.sammmmy1628.blastfromthepast.api.client.RiderRenderer;
+import net.sammmmy1628.blastfromthepast.api.client.renderer.RiderRenderer;
 import net.sammmmy1628.blastfromthepast.api.entity.CameraShakeEntity;
 import net.sammmmy1628.blastfromthepast.entity.living.SnowdoEntity;
 import net.sammmmy1628.blastfromthepast.network.BFTPNetwork;

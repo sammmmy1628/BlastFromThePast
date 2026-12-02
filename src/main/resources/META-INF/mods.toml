@@ -71,6 +71,12 @@ description='''ice age'''
     versionRange="[1.20.1,1.21)"
     ordering="NONE"
     side="BOTH"
+[[dependencies.blastfromthepast]]
+    modId="blueprint"
+    mandatory=true
+    versionRange="[1.20.1-7.1.5,)"
+    ordering="NONE"
+    side="BOTH"
 
 # Features are specific properties of the game environment, that you may want to declare you require. This example declares
 # that your mod requires GL version 3.2 or higher. Other features will be added. They are side aware so declaring this won't

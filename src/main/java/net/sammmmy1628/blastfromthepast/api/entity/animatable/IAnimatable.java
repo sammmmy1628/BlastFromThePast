@@ -1,10 +1,9 @@
-package net.sammmmy1628.blastfromthepast.api.entity;
-
-import net.sammmmy1628.blastfromthepast.api.animation.AdvancedKeyframeAnimations.AnimationStateHolder;
+package net.sammmmy1628.blastfromthepast.api.entity.animatable;
 
 import net.minecraft.world.entity.Mob;
+import net.sammmmy1628.blastfromthepast.api.animation.AdvancedKeyframeAnimations.AnimationStateHolder;
 
-public interface IAnimatable extends IMoveProperty
+public interface IAnimatable
 {
 	default Mob mob()
 	{
@@ -55,26 +54,6 @@ public interface IAnimatable extends IMoveProperty
 	int getAnimationTick();
 
 	AnimationStateHolder getStateHolder();
-	
-	default MobClass getMobClass()
-	{
-		return MobClass.LAND;
-	}
-	
-	@Override
-	default MoveState getMoveState()
-	{
-		switch(this.getMobClass())
-		{
-		case LAND:
-			return MoveState.WALK;
-		case WATER:
-			return MoveState.SWIM;
-		case AIR:
-			return MoveState.FLY;
-		}
-		return IMoveProperty.super.getMoveState();
-	}
 
 	//utility for get tick of animation length;
 	default int convertToTick(float seconds)
@@ -91,12 +70,5 @@ public interface IAnimatable extends IMoveProperty
 	{
 		this.mob().lookAt(this.mob().getTarget(), 30.0F, 30.0F);
 		this.mob().getLookControl().setLookAt(this.mob().getTarget(), 30.0F, 30.0F);
-	}
-	
-	public static enum MobClass
-	{
-		LAND,
-		WATER,
-		AIR
 	}
 }

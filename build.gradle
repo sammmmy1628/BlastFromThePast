@@ -134,6 +134,10 @@ repositories {
             includeGroup "curse.maven"
         }
     }
+    
+	maven {
+        url = "https://maven.teamabnormals.com"
+    }
 }
 
 dependencies {
@@ -150,6 +154,10 @@ dependencies {
     }
 	annotationProcessor "org.spongepowered:mixin:0.8.7:processor"
 	
+	
+	//dep;
+	implementation fg.deobf("com.teamabnormals:blueprint:1.20.1-7.1.5")
+
     // Example mod dependency with JEI - using fg.deobf() ensures the dependency is remapped to your development mappings
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly fg.deobf("mezz.jei:jei-${mc_version}-common-api:${jei_version}")

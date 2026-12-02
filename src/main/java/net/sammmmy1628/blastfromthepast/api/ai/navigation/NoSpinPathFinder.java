@@ -18,9 +18,9 @@ import net.minecraft.world.level.pathfinder.PathFinder;
 import net.minecraft.world.phys.Vec3;
 
 //https://github.com/BobMowzie/MowziesMobs-Public/blob/1.20/src/main/java/com/bobmowzie/mowziesmobs/server/ai/MMPathFinder.java
-public class PatchedPathFinder extends PathFinder
+public class NoSpinPathFinder extends PathFinder
 {
-    public PatchedPathFinder(NodeEvaluator processor, int maxVisitedNodes) 
+    public NoSpinPathFinder(NodeEvaluator processor, int maxVisitedNodes) 
     {
         super(processor, maxVisitedNodes);
     }

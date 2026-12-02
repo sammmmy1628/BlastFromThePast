@@ -9,6 +9,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.sammmmy1628.blastfromthepast.BlastFromThePast;
+import net.sammmmy1628.blastfromthepast.api.client.renderer.NoneRenderer;
 import net.sammmmy1628.blastfromthepast.block.BFTPBlocks;
 import net.sammmmy1628.blastfromthepast.entity.BFTPEntities;
 import net.sammmmy1628.blastfromthepast.entity.model.BabyFrostomperModel;
@@ -16,7 +17,6 @@ import net.sammmmy1628.blastfromthepast.entity.model.BabySnowdoModel;
 import net.sammmmy1628.blastfromthepast.entity.model.FrostomperModel;
 import net.sammmmy1628.blastfromthepast.entity.model.SnowdoModel;
 import net.sammmmy1628.blastfromthepast.entity.renderer.FrostomperRenderer;
-import net.sammmmy1628.blastfromthepast.entity.renderer.NoneRenderer;
 import net.sammmmy1628.blastfromthepast.entity.renderer.SnowdoRenderer;
 
 @Mod.EventBusSubscriber(modid = BlastFromThePast.MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
