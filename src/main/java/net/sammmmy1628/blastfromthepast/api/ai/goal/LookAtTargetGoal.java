@@ -2,9 +2,10 @@ package net.sammmmy1628.blastfromthepast.api.ai.goal;
 
 import java.util.EnumSet;
 
+import net.sammmmy1628.blastfromthepast.api.entity.animatable.IAnimatable;
+
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
-import net.sammmmy1628.blastfromthepast.api.entity.animatable.IAnimatable;
 
 public class LookAtTargetGoal<T extends Mob & IAnimatable> extends Goal
 {
@@ -19,7 +20,7 @@ public class LookAtTargetGoal<T extends Mob & IAnimatable> extends Goal
 	@Override
 	public boolean canUse() 
 	{
-		return this.mob.canLook() && this.mob.getTarget() != null && this.mob.getTarget().isAlive();
+		return this.mob.canLookAtTarget() && this.mob.getTarget() != null && this.mob.getTarget().isAlive();
 	}
 	
 	@Override

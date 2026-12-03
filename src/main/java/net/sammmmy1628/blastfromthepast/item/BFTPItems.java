@@ -24,7 +24,7 @@ import net.sammmmy1628.blastfromthepast.sound.BFTPSounds;
 
 public class BFTPItems
 {
-	public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, BlastFromThePast.MODID);
+	public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, BlastFromThePast.MOD_ID);
 	
     public static final RegistryObject<Item> CEDAR_SIGN = ITEMS.register("cedar_sign",
             () -> new SignItem(new Item.Properties().stacksTo(16), BFTPBlocks.CEDAR_SIGN.get(), BFTPBlocks.CEDAR_WALL_SIGN.get()));

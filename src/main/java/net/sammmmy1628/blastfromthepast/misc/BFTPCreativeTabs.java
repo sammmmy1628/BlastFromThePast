@@ -12,9 +12,9 @@ import net.sammmmy1628.blastfromthepast.item.BFTPItems;
 
 public class BFTPCreativeTabs 
 {
-    public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, BlastFromThePast.MODID);
+    public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, BlastFromThePast.MOD_ID);
 
-    public static final RegistryObject<CreativeModeTab> BLAST_FROM_THE_PAST = CREATIVE_MODE_TABS.register(BlastFromThePast.MODID, () -> CreativeModeTab.builder()
+    public static final RegistryObject<CreativeModeTab> BLAST_FROM_THE_PAST = CREATIVE_MODE_TABS.register(BlastFromThePast.MOD_ID, () -> CreativeModeTab.builder()
     		.title(Component.translatable("itemGroup.blastfromthepast"))
     		.icon(() -> new ItemStack(BFTPBlocks.CEDAR_LOG.get()))
     		.displayItems((enabledFeatures, output) -> 
@@ -38,7 +38,16 @@ public class BFTPCreativeTabs
                 output.accept(BFTPBlocks.CEDAR_WALL_HANGING_SIGN.get());
 
                 output.accept(BFTPBlocks.CEDAR_CONE.get());
-
+                
+                output.accept(BFTPBlocks.GLACIAL_GRASS.get());
+                output.accept(BFTPBlocks.TALL_GLACIAL_GRASS.get());
+                output.accept(BFTPBlocks.GLACIAL_GRASS_BLOCK.get());
+                
+                output.accept(BFTPBlocks.CHILLY_MOSS.get());
+                output.accept(BFTPBlocks.CHILLY_MOSS_SPROUTS.get());
+                
+                output.accept(BFTPBlocks.SILENE_STENOPHYLLA.get());
+                
                 output.accept(BFTPItems.CEDAR_SIGN.get());
                 output.accept(BFTPItems.CEDAR_HANGING_SIGN.get());
 

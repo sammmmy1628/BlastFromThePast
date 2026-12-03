@@ -1,0 +1,69 @@
+package net.sammmmy1628.blastfromthepast.data;
+
+import com.teamabnormals.blueprint.core.data.client.BlueprintBlockStateProvider;
+import com.teamabnormals.blueprint.core.data.client.BlueprintItemModelProvider;
+
+import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.DoublePlantBlock;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraftforge.client.model.generators.ModelFile;
+import net.minecraftforge.common.data.ExistingFileHelper;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+import net.sammmmy1628.blastfromthepast.BlastFromThePast;
+import net.sammmmy1628.blastfromthepast.block.BFTPBlocks;
+
+public class BFTPBlockStateProvider extends BlueprintBlockStateProvider
+{
+	public BFTPBlockStateProvider(PackOutput output, ExistingFileHelper helper)
+	{
+		super(output, BlastFromThePast.MOD_ID, helper);
+	}
+
+	@Override
+	protected void registerStatesAndModels()
+	{
+		this.crossBlock(BFTPBlocks.GLACIAL_GRASS);
+		this.doubleCrossBlock(BFTPBlocks.TALL_GLACIAL_GRASS);
+		this.block(BFTPBlocks.CHILLY_MOSS);
+		
+		ResourceLocation name = ForgeRegistries.BLOCKS.getKey(BFTPBlocks.GLACIAL_GRASS_BLOCK.get());
+		this.cubeBottomTopBlock(BFTPBlocks.GLACIAL_GRASS_BLOCK, prefix("block/", suffix(name, "_side")), prefix("block/", ResourceLocation.parse("dirt")), prefix("block/", suffix(name, "_top")));
+
+		this.crossBlock(BFTPBlocks.SILENE_STENOPHYLLA);
+	}
+	
+	public void doubleCrossBlock(RegistryObject<Block> cross)
+	{
+		ResourceLocation location = this.blockTexture(cross.get());
+		String name = name(cross.get());
+		ModelFile lower = this.models().cross(name + "_bottom", suffix(location, "_bottom")).renderType("cutout");
+		ModelFile upper = this.models().cross(name + "_top", suffix(location, "_top")).renderType("cutout");
+		
+        this.getVariantBuilder(cross.get())
+        .partialState().with(DoublePlantBlock.HALF, DoubleBlockHalf.LOWER).modelForState().modelFile(lower).addModel()
+        .partialState().with(DoublePlantBlock.HALF, DoubleBlockHalf.UPPER).modelForState().modelFile(upper).addModel();
+        
+		this.generatedItem(cross.get(), "_top", "block");
+	}
+	
+	public void generatedItem(ItemLike item, String name, String type)
+	{
+		this.generatedItem(item, name, item, type);
+	}
+
+	public void generatedItem(ItemLike item, String name, ItemLike texture, String type)
+	{
+		this.generatedItem(item, prefix(type + "/", suffix(BlueprintItemModelProvider.key(texture), name)));
+	}
+	
+	@Override
+	public void crossBlock(RegistryObject<Block> cross)
+	{
+		this.simpleBlock(cross.get(), this.models().cross(name(cross.get()), blockTexture(cross.get())).renderType("cutout"));
+		this.generatedItem(cross.get(), "block");
+	}
+}

@@ -1,7 +1,6 @@
 package net.sammmmy1628.blastfromthepast.entity.living;
 
 import net.minecraft.Util;
-import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.AgeableMob;
@@ -9,31 +8,19 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.ForgeEventFactory;
 import net.sammmmy1628.blastfromthepast.api.ai.goal.LookAtTargetGoal;
 import net.sammmmy1628.blastfromthepast.api.ai.goal.MoveToTargetGoal;
 import net.sammmmy1628.blastfromthepast.api.animation.AdvancedAnimationState;
-import net.sammmmy1628.blastfromthepast.api.entity.animatable.AbstractAnimatableAnimal;
-import net.sammmmy1628.blastfromthepast.api.entity.traveling.AbstractTravelingAnimal;
 import net.sammmmy1628.blastfromthepast.api.util.CommonUtil;
-import net.sammmmy1628.blastfromthepast.block.BFTPBlocks;
 import net.sammmmy1628.blastfromthepast.entity.BFTPEntities;
-import net.sammmmy1628.blastfromthepast.entity.ai.goal.AnimalDanceGoal;
-import net.sammmmy1628.blastfromthepast.entity.ai.goal.AnimalEatBlockGoal;
-import net.sammmmy1628.blastfromthepast.entity.ai.goal.AnimalFollowParentGoal;
-import net.sammmmy1628.blastfromthepast.entity.ai.goal.BabyPanicGoal;
-import net.sammmmy1628.blastfromthepast.entity.ai.goal.FrostomperChargeGoal;
-import net.sammmmy1628.blastfromthepast.entity.ai.goal.FrostomperCrushGoal;
-import net.sammmmy1628.blastfromthepast.entity.ai.goal.FrostomperFlingGoal;
-import net.sammmmy1628.blastfromthepast.entity.ai.goal.FrostomperStompGoal;
 
-public class FrostomperEntity extends AbstractTravelingAnimal
+public class FrostomperEntity extends AbstractBFTPAnimal
 {
 	public final AdvancedAnimationState idleAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState eatAnimationState = new AdvancedAnimationState(this);
@@ -51,7 +38,7 @@ public class FrostomperEntity extends AbstractTravelingAnimal
 	public AmbientType ambientType;
 	public int ambientTick;
 	
-	public FrostomperEntity(EntityType<? extends AbstractAnimatableAnimal> pEntityType, Level pLevel) 
+	public FrostomperEntity(EntityType<? extends TamableAnimal> pEntityType, Level pLevel) 
 	{
 		super(pEntityType, pLevel);
 	}
@@ -69,19 +56,15 @@ public class FrostomperEntity extends AbstractTravelingAnimal
     @Override
     protected void registerGoals() 
     {
+    	this.goalSelector.addGoal(9, new MoveToTargetGoal<>(this));
+    	this.goalSelector.addGoal(9, new LookAtTargetGoal<>(this));
+    	/*this.goalSelector.addGoal(12, new RandomLookAroundGoal(this));
     	this.goalSelector.addGoal(0, new FrostomperStompGoal(this));
     	this.goalSelector.addGoal(0, new FrostomperFlingGoal(this));
     	this.goalSelector.addGoal(0, new FrostomperCrushGoal(this));
     	this.goalSelector.addGoal(8, new FrostomperChargeGoal(this));
-    	this.goalSelector.addGoal(10, new AnimalEatBlockGoal(this, t -> t.is(BFTPBlocks.GELIMELON_BLOCK.get()), 10, 1.2F));
-    	this.goalSelector.addGoal(1, new AnimalDanceGoal(this));
         this.goalSelector.addGoal(7, new AnimalFollowParentGoal(this, 1.0D));
-        this.goalSelector.addGoal(8, new BabyPanicGoal(this, 1.2D));
-    	this.goalSelector.addGoal(9, new MoveToTargetGoal<>(this));
-    	this.goalSelector.addGoal(9, new LookAtTargetGoal<>(this));
-    	this.goalSelector.addGoal(11, this.randomStrollGoal);
-    	this.goalSelector.addGoal(12, new RandomLookAroundGoal(this));
-    	this.targetSelector.addGoal(1, new AnimalDanceGoal(this));
+        this.goalSelector.addGoal(8, new BabyPanicGoal(this, 1.2D));*/
     	this.targetSelector.addGoal(0, new HurtByTargetGoal(this).setAlertOthers());
     }
     
@@ -89,64 +72,42 @@ public class FrostomperEntity extends AbstractTravelingAnimal
     public void tick()
     {
     	super.tick();
+    	//same amount with Tremorsaurus from Alex's Caves
+    	if(this.tickCount % 100 == 0 && this.getHealth() < this.getMaxHealth())
+    	{
+    		this.heal(2.0F);
+    	}
     }
     
     @Override
     public void onAnimationTick()
     {
-		this.idleAnimationState.updateWhen(this.getAnimationState() == 0 && this.ambientType == null && !this.isJukebox(), this.tickCount);
-		this.walkAnimationState.updateWhen(true, this.tickCount);
-		this.stompAnimationState.updateWhen(this.isAnimationPlaying(1), this.tickCount);
-		this.stomp2AnimationState.updateWhen(this.isAnimationPlaying(2), this.tickCount);
-		this.flingAnimationState.updateWhen(this.isAnimationPlaying(3), this.tickCount);
-		this.chargeAnimationState.updateWhen(this.isAnimationPlaying(4), this.tickCount);
-		this.crushAnimationState.updateWhen(this.isAnimationPlaying(5), this.tickCount);
-		this.eatAnimationState.updateWhen(this.isAnimationPlaying(6), this.tickCount);
-		this.danceAnimationState.updateWhen(this.isJukebox(), this.tickCount);
-		this.earsAnimationState.updateWhen(this.getAnimationState() == 0 && this.ambientType == AmbientType.EARS && !this.walkAnimation.isMoving(), this.tickCount);
-		this.tailAnimationState.updateWhen(this.getAnimationState() == 0 && this.ambientType == AmbientType.TAIL && !this.walkAnimation.isMoving(), this.tickCount);
-		this.trumpetAnimationState.updateWhen(this.getAnimationState() == 0 && this.ambientType == AmbientType.TRUMPET && !this.walkAnimation.isMoving(), this.tickCount);
-    }
-    
-	@Override
-	public void playAmbientSound()
-	{
-		super.playAmbientSound();
-		if(this.onGround() && !this.isAnimationPlaying() && !this.isJukebox())
-		{
-			AmbientType type = AmbientType.getRandom(this.random);
-			this.ambientType = type;
-			this.ambientTick = type.tick;
-		}
-	}
-	
-	@Override
-	public void onEat(BlockPos pos)
-	{
-		Vec3 trunk = this.modelPartPos.getPos("trunk4");
-		BlockPos trunkPos = BlockPos.containing(trunk);
-		if(pos.distSqr(trunkPos) <= 2.5F)
-		{
-			if(ForgeEventFactory.getMobGriefingEvent(this.level, this))
-			{
-				this.level.destroyBlock(pos, false);
-			}
-			this.setAnimationState(6);
-			this.setAnimationTick(20);
-			this.getNavigation().stop();
-		}
-	}
-    
-    @Override
-    public boolean canMove() 
-    {
-    	return super.canMove() && !this.isBaby();
+    	float threshold = 1.0E-5F;
+		this.idleAnimationState.animateWhen(!this.isAnimationPlaying() && !CommonUtil.isMoving(this, threshold), this.tickCount);
+		this.walkAnimationState.animateWhen(!this.isAnimationPlaying() && CommonUtil.isMoving(this, threshold), this.tickCount);
+		
+		/*this.stompAnimationState.animateWhen(this.isAnimationPlaying(1), this.tickCount);
+		this.stomp2AnimationState.animateWhen(this.isAnimationPlaying(2), this.tickCount);
+		this.flingAnimationState.animateWhen(this.isAnimationPlaying(3), this.tickCount);
+		this.chargeAnimationState.animateWhen(this.isAnimationPlaying(4), this.tickCount);
+		this.crushAnimationState.animateWhen(this.isAnimationPlaying(5), this.tickCount);
+		this.eatAnimationState.animateWhen(this.isAnimationPlaying(6), this.tickCount);
+		//this.danceAnimationState.animateWhen(this.isJukebox(), this.tickCount);
+		this.earsAnimationState.animateWhen(this.getAnimationState() == 0 && this.ambientType == AmbientType.EARS && !this.walkAnimation.isMoving(), this.tickCount);
+		this.tailAnimationState.animateWhen(this.getAnimationState() == 0 && this.ambientType == AmbientType.TAIL && !this.walkAnimation.isMoving(), this.tickCount);
+		this.trumpetAnimationState.animateWhen(this.getAnimationState() == 0 && this.ambientType == AmbientType.TRUMPET && !this.walkAnimation.isMoving(), this.tickCount);*/
     }
     
     @Override
-    public boolean canLook()
+    public boolean canMoveToTarget() 
     {
-    	return super.canLook() && !this.isBaby();
+    	return super.canMoveToTarget() && !this.isBaby();
+    }
+    
+    @Override
+    public boolean canLookAtTarget()
+    {
+    	return super.canLookAtTarget() && !this.isBaby();
     }
     
     @Override

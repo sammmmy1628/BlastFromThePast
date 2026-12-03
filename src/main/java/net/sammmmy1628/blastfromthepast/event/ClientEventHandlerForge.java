@@ -14,7 +14,7 @@ import net.sammmmy1628.blastfromthepast.entity.living.SnowdoEntity;
 import net.sammmmy1628.blastfromthepast.network.BFTPNetwork;
 import net.sammmmy1628.blastfromthepast.network.DismountPayload;
 
-@Mod.EventBusSubscriber(modid = BlastFromThePast.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = BlastFromThePast.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public class ClientEventHandlerForge
 {
 	@SubscribeEvent

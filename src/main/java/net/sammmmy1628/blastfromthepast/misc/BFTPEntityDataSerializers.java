@@ -10,7 +10,7 @@ import net.sammmmy1628.blastfromthepast.BlastFromThePast;
 
 public class BFTPEntityDataSerializers
 {
-	public static final DeferredRegister<EntityDataSerializer<?>> ENTITY_DATA_SERIALIZERS = DeferredRegister.create(ForgeRegistries.Keys.ENTITY_DATA_SERIALIZERS, BlastFromThePast.MODID);
+	public static final DeferredRegister<EntityDataSerializer<?>> ENTITY_DATA_SERIALIZERS = DeferredRegister.create(ForgeRegistries.Keys.ENTITY_DATA_SERIALIZERS, BlastFromThePast.MOD_ID);
 	
 	public static final RegistryObject<EntityDataSerializer<Vec3>> VEC3 = ENTITY_DATA_SERIALIZERS.register("vec3", () -> EntityDataSerializer.simple(BFTPEntityDataSerializers::writeVec3, BFTPEntityDataSerializers::readVec3));
 	

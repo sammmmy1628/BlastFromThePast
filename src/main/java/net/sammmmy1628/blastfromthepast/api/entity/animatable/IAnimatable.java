@@ -1,7 +1,8 @@
 package net.sammmmy1628.blastfromthepast.api.entity.animatable;
 
-import net.minecraft.world.entity.Mob;
 import net.sammmmy1628.blastfromthepast.api.animation.AdvancedKeyframeAnimations.AnimationStateHolder;
+
+import net.minecraft.world.entity.Mob;
 
 public interface IAnimatable
 {
@@ -35,12 +36,12 @@ public interface IAnimatable
 		return true;
 	}
 	
-	default boolean canMove()
+	default boolean canMoveToTarget()
 	{
 		return true;
 	}
 	
-	default boolean canLook()
+	default boolean canLookAtTarget()
 	{
 		return true;
 	}
@@ -55,7 +56,7 @@ public interface IAnimatable
 
 	AnimationStateHolder getStateHolder();
 
-	//utility for get tick of animation length;
+	//helper for get tick of animation length;
 	default int convertToTick(float seconds)
 	{
     	return (int) Math.ceil(seconds * 20);

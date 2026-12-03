@@ -17,7 +17,7 @@ import net.sammmmy1628.blastfromthepast.mixin.BlockEntityTypeAccessor;
 
 public class BFTPBlockEntities
 {
-    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, BlastFromThePast.MODID);
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, BlastFromThePast.MOD_ID);
     
     public static void init()
     {

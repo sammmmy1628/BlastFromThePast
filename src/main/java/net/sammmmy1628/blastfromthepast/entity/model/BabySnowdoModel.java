@@ -24,7 +24,7 @@ import net.sammmmy1628.blastfromthepast.entity.living.SnowdoEntity;
 
 public class BabySnowdoModel<T extends SnowdoEntity> extends HierarchicalModel<T> {
 
-    public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(BlastFromThePast.MODID, "baby_snowdo"), "main");
+    public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(BlastFromThePast.MOD_ID, "baby_snowdo"), "main");
 
     private final ModelPart root;
     private final ModelPart baby;

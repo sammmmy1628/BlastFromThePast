@@ -11,13 +11,12 @@ import net.sammmmy1628.blastfromthepast.BlastFromThePast;
 public class BFTPNetwork 
 {
 	public static final String PROTOCOL_VERSION = "1";
-	public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(ResourceLocation.fromNamespaceAndPath(BlastFromThePast.MODID, BlastFromThePast.MODID), () -> PROTOCOL_VERSION, PROTOCOL_VERSION::equals, PROTOCOL_VERSION::equals);
+	public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(ResourceLocation.fromNamespaceAndPath(BlastFromThePast.MOD_ID, BlastFromThePast.MOD_ID), () -> PROTOCOL_VERSION, PROTOCOL_VERSION::equals, PROTOCOL_VERSION::equals);
 	
 	public static void registerMessages()
 	{
 		int id = 0;
 		CHANNEL.registerMessage(id++, DismountPayload.class, DismountPayload::toBytes, DismountPayload::new, DismountPayload::handle);
-		CHANNEL.registerMessage(id++, UpdateAnimalJukeboxPacket.class, UpdateAnimalJukeboxPacket::write, UpdateAnimalJukeboxPacket::read, UpdateAnimalJukeboxPacket::handle);
 	}
 	
     public static <MSG> void sendToServer(MSG message) 

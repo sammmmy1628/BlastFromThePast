@@ -39,8 +39,8 @@ public class FrostomperRenderer extends MobRenderer<FrostomperEntity, Hierarchic
 	{
 		if(pEntity.isBaby())
 		{
-			return ResourceLocation.fromNamespaceAndPath(BlastFromThePast.MODID, "textures/entity/baby_frostomper.png");
+			return ResourceLocation.fromNamespaceAndPath(BlastFromThePast.MOD_ID, "textures/entity/baby_frostomper.png");
 		}
-		return ResourceLocation.fromNamespaceAndPath(BlastFromThePast.MODID, "textures/entity/frostomper.png");
+		return ResourceLocation.fromNamespaceAndPath(BlastFromThePast.MOD_ID, "textures/entity/frostomper.png");
 	}
 }

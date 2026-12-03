@@ -14,16 +14,16 @@ public class BFTPTags
 {
 	public static TagKey<Item> createItem(String name) 
 	{
-		return ItemTags.create(ResourceLocation.fromNamespaceAndPath(BlastFromThePast.MODID, name));
+		return ItemTags.create(ResourceLocation.fromNamespaceAndPath(BlastFromThePast.MOD_ID, name));
 	}
 	
 	public static TagKey<Block> createBlock(String name) 
 	{
-		return BlockTags.create(ResourceLocation.fromNamespaceAndPath(BlastFromThePast.MODID, name));
+		return BlockTags.create(ResourceLocation.fromNamespaceAndPath(BlastFromThePast.MOD_ID, name));
 	}
 	
 	public static TagKey<EntityType<?>> createEntityType(String name)
 	{
-		return TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(BlastFromThePast.MODID, name));
+		return TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(BlastFromThePast.MOD_ID, name));
 	}
 }

@@ -14,10 +14,10 @@ import net.sammmmy1628.blastfromthepast.network.BFTPNetwork;
 import net.sammmmy1628.blastfromthepast.sound.BFTPSounds;
 import net.sammmmy1628.blastfromthepast.world.BFTPFeatures;
 
-@Mod(BlastFromThePast.MODID)
+@Mod(BlastFromThePast.MOD_ID)
 public class BlastFromThePast
 {
-	public static final String MODID = "blastfromthepast";
+	public static final String MOD_ID = "blastfromthepast";
 	
 	public BlastFromThePast(FMLJavaModLoadingContext ctx) 
 	{

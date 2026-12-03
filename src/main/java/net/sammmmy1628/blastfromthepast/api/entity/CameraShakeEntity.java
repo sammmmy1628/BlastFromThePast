@@ -1,5 +1,8 @@
 package net.sammmmy1628.blastfromthepast.api.entity;
 
+import net.sammmmy1628.blastfromthepast.config.BFTPConfig;
+import net.sammmmy1628.blastfromthepast.entity.BFTPEntities;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -17,8 +20,6 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraftforge.network.NetworkHooks;
-import net.sammmmy1628.blastfromthepast.config.BFTPConfig;
-import net.sammmmy1628.blastfromthepast.entity.BFTPEntities;
 
 //https://github.com/BobMowzie/MowziesMobs-Public/blob/1.20/src/main/java/com/bobmowzie/mowziesmobs/server/entity/effects/EntityCameraShake.java
 public class CameraShakeEntity extends Entity 

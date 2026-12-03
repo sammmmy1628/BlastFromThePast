@@ -14,13 +14,14 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.resources.ResourceLocation;
 import net.sammmmy1628.blastfromthepast.BlastFromThePast;
+import net.sammmmy1628.blastfromthepast.api.animation.AdvancedKeyframeAnimations;
+import net.sammmmy1628.blastfromthepast.api.util.ClientUtil;
 import net.sammmmy1628.blastfromthepast.entity.animation.BabyFrostomperAnimation;
 import net.sammmmy1628.blastfromthepast.entity.living.FrostomperEntity;
-import net.sammmmy1628.blastfromthepast.util.BFTPClientUtil;
 
 public class BabyFrostomperModel extends HierarchicalModel<FrostomperEntity>
 {
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(BlastFromThePast.MODID, "baby_frostomper"), "main");
+	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(BlastFromThePast.MOD_ID, "baby_frostomper"), "main");
 	private final ModelPart root;
 	private final ModelPart frostyomper;
 	private final ModelPart body;
@@ -98,13 +99,13 @@ public class BabyFrostomperModel extends HierarchicalModel<FrostomperEntity>
 	public void setupAnim(FrostomperEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch)
 	{
 		this.root().getAllParts().forEach(ModelPart::resetPose);
-		BFTPClientUtil.animateHead(this.head, netHeadYaw, headPitch);
-		entity.idleAnimationState.animateIdle(this, BabyFrostomperAnimation.IDLE, ageInTicks, limbSwingAmount, entity.babyEntries.walkEntries);
-		entity.tailAnimationState.animate(this, BabyFrostomperAnimation.TAIL, ageInTicks);
-		entity.trumpetAnimationState.animate(this, BabyFrostomperAnimation.NOISE, ageInTicks);
-		entity.danceAnimationState.animate(this, BabyFrostomperAnimation.DANCE, ageInTicks);
+		ClientUtil.animateHead(this.head, netHeadYaw, headPitch);
+		AdvancedKeyframeAnimations.animate(this, entity.idleAnimationState, BabyFrostomperAnimation.IDLE, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.tailAnimationState, BabyFrostomperAnimation.TAIL, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.trumpetAnimationState, BabyFrostomperAnimation.NOISE, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.danceAnimationState, BabyFrostomperAnimation.DANCE, ageInTicks);
 		
-		entity.walkAnimationState.animateWalk(this, BabyFrostomperAnimation.WALK, limbSwing, limbSwingAmount, 1.5F, 1.5F, entity.babyEntries.extraEntries);
+		AdvancedKeyframeAnimations.animateWalk(this, entity.walkAnimationState, BabyFrostomperAnimation.WALK, ageInTicks, limbSwing, limbSwingAmount, 1.5F, 1.5F);
 	}
 	
 	@Override

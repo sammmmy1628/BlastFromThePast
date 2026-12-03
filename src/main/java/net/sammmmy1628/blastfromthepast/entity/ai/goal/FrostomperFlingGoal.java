@@ -38,7 +38,7 @@ public class FrostomperFlingGoal extends AbstractAnimationGoal<FrostomperEntity>
 			Entity target = this.mob.getTarget();
 			if(this.mob.doHurtTarget(target))
 			{
-				Vec3 motion = CommonUtil.getVectorTowards(this.mob.position(), target.position(), 2.5F);
+				Vec3 motion = CommonUtil.getVectorToward(this.mob.position(), target.position(), 2.5F);
 				target.setDeltaMovement(motion.x, 0.8F, motion.z);
 				target.hurtMarked = true;
 			}

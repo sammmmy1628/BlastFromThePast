@@ -15,13 +15,14 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.sammmmy1628.blastfromthepast.BlastFromThePast;
+import net.sammmmy1628.blastfromthepast.api.animation.AdvancedKeyframeAnimations;
+import net.sammmmy1628.blastfromthepast.api.util.ClientUtil;
 import net.sammmmy1628.blastfromthepast.entity.animation.FrostomperAnimation;
 import net.sammmmy1628.blastfromthepast.entity.living.FrostomperEntity;
-import net.sammmmy1628.blastfromthepast.util.BFTPClientUtil;
 
 public class FrostomperModel extends HierarchicalModel<FrostomperEntity>
 {
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(BlastFromThePast.MODID, "frostomper"), "main");
+	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(BlastFromThePast.MOD_ID, "frostomper"), "main");
 	public final ModelPart root;
 	public final ModelPart frostomper;
 	public final ModelPart body;
@@ -214,20 +215,20 @@ public class FrostomperModel extends HierarchicalModel<FrostomperEntity>
 	public void setupAnim(FrostomperEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch)
 	{
 		this.root().getAllParts().forEach(ModelPart::resetPose);
-		BFTPClientUtil.animateHead(this.head, Mth.clamp(netHeadYaw, -15, 15), Mth.clamp(headPitch, -15, 15));
-		entity.idleAnimationState.animateIdle(this, FrostomperAnimation.idle, ageInTicks, limbSwingAmount, entity.animationEntries.walkEntries);
-		entity.eatAnimationState.animate(this, FrostomperAnimation.eat, ageInTicks);
-		entity.stompAnimationState.animate(this, FrostomperAnimation.stomp, ageInTicks);
-		entity.stomp2AnimationState.animate(this, FrostomperAnimation.stomp_flipped, ageInTicks);
-		entity.flingAnimationState.animate(this, FrostomperAnimation.fling, ageInTicks);
-		entity.earsAnimationState.animate(this, FrostomperAnimation.ears, ageInTicks);
-		entity.tailAnimationState.animate(this, FrostomperAnimation.tail, ageInTicks);
-		entity.trumpetAnimationState.animate(this, FrostomperAnimation.trumpet, ageInTicks);
-		entity.chargeAnimationState.animate(this, FrostomperAnimation.charge, ageInTicks);
-		entity.crushAnimationState.animate(this, FrostomperAnimation.crush, ageInTicks);
-		entity.danceAnimationState.animate(this, FrostomperAnimation.dance, ageInTicks);
+		ClientUtil.animateHead(this.head, Mth.clamp(netHeadYaw, -15.0F, 15.0F), Mth.clamp(headPitch, -15.0F, 15.0F));
+		AdvancedKeyframeAnimations.animate(this, entity.idleAnimationState, FrostomperAnimation.IDLE, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.eatAnimationState, FrostomperAnimation.EAT, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.stompAnimationState, FrostomperAnimation.STOMP, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.stomp2AnimationState, FrostomperAnimation.STOMP_FLIPPED, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.flingAnimationState, FrostomperAnimation.FLING, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.earsAnimationState, FrostomperAnimation.EARS, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.tailAnimationState, FrostomperAnimation.TAIL, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.trumpetAnimationState, FrostomperAnimation.TRUMPET, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.chargeAnimationState, FrostomperAnimation.CHARGE, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.crushAnimationState, FrostomperAnimation.CRUSH, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.danceAnimationState, FrostomperAnimation.DANCE, ageInTicks);
 		
-		entity.walkAnimationState.animateWalk(this, FrostomperAnimation.walk, limbSwing, limbSwingAmount, 2.5F, 2.5F, entity.animationEntries.extraEntries);
+		AdvancedKeyframeAnimations.animateWalk(this, entity.walkAnimationState, FrostomperAnimation.WALK, ageInTicks, limbSwing, limbSwingAmount, 2.5F, 2.5F);
 	}
 	
 	@Override
