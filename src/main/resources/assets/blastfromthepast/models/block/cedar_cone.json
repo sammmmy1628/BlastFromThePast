@@ -2,7 +2,8 @@
   "parent": "block/block",
   "render_type": "minecraft:cutout",
   "textures": {
-    "1": "blastfromthepast:block/cedar_cone"
+    "1": "blastfromthepast:block/cedar_cone",
+    "particle": "blastfromthepast:block/cedar_cone"
   },
   "elements": [
     {

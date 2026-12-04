@@ -8,7 +8,7 @@ import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 
 public class CedarTreeGrower extends AbstractTreeGrower
 {
-	//TODO https://github.com/ZigyTheBird/BlastFromThePast/blob/1.20.1/src/main/java/team/recrafted/blastfromthepast/worldgen/feature/CedarFoliagePlacer.java
+	//TODO https://github.com/ZigyTheBird/BlastFromThePast/blob/1.20.1/src/main/java/team/recrafted/blastfromthepast/init/ModConfiguredFeatures.java
 	@Override
 	protected ResourceKey<ConfiguredFeature<?, ?>> getConfiguredFeature(RandomSource pRandom, boolean pHasFlowers)
 	{

@@ -56,6 +56,10 @@ public class BFTPLootTableProvider extends LootTableProvider
 			this.dropSelf(BFTPBlocks.CEDAR_FENCE_GATE.get());
 			this.dropSelf(BFTPBlocks.CEDAR_CONE.get());
 			this.dropSelf(BFTPBlocks.CEDAR_SAPLING.get());
+			this.add(BFTPBlocks.CEDAR_LEAVES.get(), pLeavesBlock ->
+			{
+				return this.createLeavesDrops(pLeavesBlock, BFTPBlocks.CEDAR_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES);
+			});
 			this.add(BFTPBlocks.CEDAR_DOOR.get(), pDoorBlock ->
 			{
 				return this.createDoorTable(pDoorBlock);

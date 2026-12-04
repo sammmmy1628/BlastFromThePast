@@ -22,8 +22,16 @@ import net.sammmmy1628.blastfromthepast.data.BFTPItemTagsProvider;
 import net.sammmmy1628.blastfromthepast.data.BFTPLootTableProvider;
 import net.sammmmy1628.blastfromthepast.data.BFTPRecipeProvider;
 import net.sammmmy1628.blastfromthepast.entity.BFTPEntities;
+import net.sammmmy1628.blastfromthepast.entity.living.BurrelEntity;
+import net.sammmmy1628.blastfromthepast.entity.living.ColdfishEntity;
+import net.sammmmy1628.blastfromthepast.entity.living.CrownocerosEntity;
+import net.sammmmy1628.blastfromthepast.entity.living.FrigidornisEntity;
 import net.sammmmy1628.blastfromthepast.entity.living.FrostomperEntity;
+import net.sammmmy1628.blastfromthepast.entity.living.GlacerosEntity;
+import net.sammmmy1628.blastfromthepast.entity.living.MothroraEntity;
+import net.sammmmy1628.blastfromthepast.entity.living.PsychoBearEntity;
 import net.sammmmy1628.blastfromthepast.entity.living.SnowdoEntity;
+import net.sammmmy1628.blastfromthepast.entity.living.SpeartoothTigerEntity;
 
 @Mod.EventBusSubscriber(modid = BlastFromThePast.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class EventHandler 
@@ -41,6 +49,14 @@ public class EventHandler
     public static void onEntityAttributeCreation(EntityAttributeCreationEvent event) 
     {
         event.put(BFTPEntities.SNOWDO.get(), SnowdoEntity.createAttributes().build());
+        event.put(BFTPEntities.BURREL.get(), BurrelEntity.createAttributes().build());
+        event.put(BFTPEntities.MOTHRORA.get(), MothroraEntity.createAttributes().build());
+        event.put(BFTPEntities.COLDFISH.get(), ColdfishEntity.createAttributes().build());
+        event.put(BFTPEntities.FRIGIDORNIS.get(), FrigidornisEntity.createAttributes().build());
+        event.put(BFTPEntities.GLACEROS.get(), GlacerosEntity.createAttributes().build());
+        event.put(BFTPEntities.SPEARTOOTH_TIGER.get(), SpeartoothTigerEntity.createAttributes().build());
+        event.put(BFTPEntities.PSYCHO_BEAR.get(), PsychoBearEntity.createAttributes().build());
+        event.put(BFTPEntities.CROWNOCEROS.get(), CrownocerosEntity.createAttributes().build());
         event.put(BFTPEntities.FROSTOMPER.get(), FrostomperEntity.createAttributes().build());
     }
     

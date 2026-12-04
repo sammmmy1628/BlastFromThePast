@@ -14,6 +14,7 @@ import net.sammmmy1628.blastfromthepast.misc.BFTPCreativeModeTabs;
 import net.sammmmy1628.blastfromthepast.network.BFTPNetwork;
 import net.sammmmy1628.blastfromthepast.sound.BFTPSounds;
 import net.sammmmy1628.blastfromthepast.world.BFTPFeatures;
+import net.sammmmy1628.blastfromthepast.world.BFTPFoliagePlacerTypes;
 
 @Mod(BlastFromThePast.MOD_ID)
 public class BlastFromThePast
@@ -31,6 +32,7 @@ public class BlastFromThePast
 		BFTPCreativeModeTabs.CREATIVE_MODE_TABS.register(bus);
 		BFTPSounds.SOUNDS.register(bus);
     	BFTPFeatures.FEATURES.register(bus);
+    	BFTPFoliagePlacerTypes.FOLIAGE_PLACER_TYPES.register(bus);
 		
 		BFTPNetwork.registerMessages();
 		ctx.registerConfig(Type.COMMON, BFTPConfig.CONFIG_SPEC, "blastfromthepast.toml");

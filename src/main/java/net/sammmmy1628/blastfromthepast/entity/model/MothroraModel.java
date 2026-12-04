@@ -12,6 +12,7 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.sammmmy1628.blastfromthepast.BlastFromThePast;
+import net.sammmmy1628.blastfromthepast.entity.animation.MothroraAnimation;
 import net.sammmmy1628.blastfromthepast.entity.living.MothroraEntity;
 
 public class MothroraModel extends HierarchicalModel<MothroraEntity>
@@ -95,6 +96,7 @@ public class MothroraModel extends HierarchicalModel<MothroraEntity>
 	public void setupAnim(MothroraEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch)
 	{
 		this.root().getAllParts().forEach(ModelPart::resetPose);
+		this.animate(entity.flyAnimationState, MothroraAnimation.FLY, ageInTicks);
 	}
 
 	@Override

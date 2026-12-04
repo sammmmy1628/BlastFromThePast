@@ -6,7 +6,9 @@ import com.teamabnormals.blueprint.core.data.client.BlueprintItemModelProvider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.DoublePlantBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraftforge.client.model.generators.ConfiguredModel;
@@ -34,12 +36,13 @@ public class BFTPBlockStateProvider extends BlueprintBlockStateProvider
 		this.logBlocks(BFTPBlocks.STRIPPED_CEDAR_LOG, BFTPBlocks.STRIPPED_CEDAR_WOOD);
 		this.hangingSignBlocks(BFTPBlocks.STRIPPED_CEDAR_LOG, BFTPBlocks.CEDAR_HANGING_SIGN, BFTPBlocks.CEDAR_WALL_HANGING_SIGN);
 		this.crossBlock(BFTPBlocks.CEDAR_SAPLING);
-        this.simpleBlock(BFTPBlocks.CEDAR_CONE.get(), this.models().getExistingFile(this.modLoc("block/cedar_cone")));
-        this.blockItem(BFTPBlocks.CEDAR_CONE);
+		this.simpleBlock(BFTPBlocks.CEDAR_CONE.get(), this.models().getExistingFile(this.modLoc("block/cedar_cone")));
+		this.blockItem(BFTPBlocks.CEDAR_CONE);
+		this.leavesBlock(BFTPBlocks.CEDAR_LEAVES);
 
 		//gelimelon;
 		this.cubeBottomTopBlock(BFTPBlocks.GELIMELON);
-       	this.cropBlock(BFTPBlocks.GELIMELON_STEM.get(), GelimelonStemBlock.AGE);
+		this.cropBlock(BFTPBlocks.GELIMELON_STEM.get(), GelimelonStemBlock.AGE);
 
 		//chilly;
 		this.block(BFTPBlocks.CHILLY_MOSS);
@@ -79,12 +82,47 @@ public class BFTPBlockStateProvider extends BlueprintBlockStateProvider
 		this.generatedItem(block, prefix("block" + "/", suffix(BlueprintItemModelProvider.key(block), "_top")));
 	}
 
-	//modified version of super method with renderType;
+	//overridden super method with renderType;
+	@Override
+	public void trapdoorBlock(TrapDoorBlock block, ResourceLocation texture, boolean orientable)
+	{
+		this.trapdoorBlockInternal(block, BlueprintItemModelProvider.key(block).toString(), texture, orientable);
+	}
+
+	//overridden super method with renderType;
+	@Override
+	public void doorBlock(DoorBlock block, ResourceLocation bottom, ResourceLocation top)
+	{
+		this.doorBlockInternal(block, BlueprintItemModelProvider.key(block).toString(), bottom, top);
+	}
+
+	//overridden super method with renderType;
 	@Override
 	public void crossBlock(RegistryObject<Block> cross)
 	{
 		Block block = cross.get();
 		this.simpleBlock(block, this.models().cross(name(block), this.blockTexture(block)).renderType("cutout"));
 		this.generatedItem(block, "block");
+	}
+
+	private void trapdoorBlockInternal(TrapDoorBlock block, String baseName, ResourceLocation texture, boolean orientable)
+	{
+		ModelFile bottom = orientable ? this.models().trapdoorOrientableBottom(baseName + "_bottom", texture).renderType("cutout") : this.models().trapdoorBottom(baseName + "_bottom", texture).renderType("cutout");
+		ModelFile top = orientable ? this.models().trapdoorOrientableTop(baseName + "_top", texture).renderType("cutout") : this.models().trapdoorTop(baseName + "_top", texture).renderType("cutout");
+		ModelFile open = orientable ? this.models().trapdoorOrientableOpen(baseName + "_open", texture).renderType("cutout") : this.models().trapdoorOpen(baseName + "_open", texture).renderType("cutout");
+		this.trapdoorBlock(block, bottom, top, open, orientable);
+	}
+
+	private void doorBlockInternal(DoorBlock block, String baseName, ResourceLocation bottom, ResourceLocation top)
+	{
+		ModelFile bottomLeft = this.models().doorBottomLeft(baseName + "_bottom_left", bottom, top).renderType("cutout");
+		ModelFile bottomLeftOpen = this.models().doorBottomLeftOpen(baseName + "_bottom_left_open", bottom, top).renderType("cutout");
+		ModelFile bottomRight = this.models().doorBottomRight(baseName + "_bottom_right", bottom, top).renderType("cutout");
+		ModelFile bottomRightOpen = this.models().doorBottomRightOpen(baseName + "_bottom_right_open", bottom, top).renderType("cutout");
+		ModelFile topLeft = this.models().doorTopLeft(baseName + "_top_left", bottom, top).renderType("cutout");
+		ModelFile topLeftOpen = this.models().doorTopLeftOpen(baseName + "_top_left_open", bottom, top).renderType("cutout");
+		ModelFile topRight = this.models().doorTopRight(baseName + "_top_right", bottom, top).renderType("cutout");
+		ModelFile topRightOpen = this.models().doorTopRightOpen(baseName + "_top_right_open", bottom, top).renderType("cutout");
+		this.doorBlock(block, bottomLeft, bottomLeftOpen, bottomRight, bottomRightOpen, topLeft, topLeftOpen, topRight, topRightOpen);
 	}
 }

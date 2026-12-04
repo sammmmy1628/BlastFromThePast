@@ -32,8 +32,16 @@ import net.sammmmy1628.blastfromthepast.entity.model.MothroraModel;
 import net.sammmmy1628.blastfromthepast.entity.model.PsychoBearModel;
 import net.sammmmy1628.blastfromthepast.entity.model.SnowdoModel;
 import net.sammmmy1628.blastfromthepast.entity.model.SpeartoothTigerModel;
+import net.sammmmy1628.blastfromthepast.entity.renderer.BurrelRenderer;
+import net.sammmmy1628.blastfromthepast.entity.renderer.ColdfishRenderer;
+import net.sammmmy1628.blastfromthepast.entity.renderer.CrownocerosRenderer;
+import net.sammmmy1628.blastfromthepast.entity.renderer.FrigidornisRenderer;
 import net.sammmmy1628.blastfromthepast.entity.renderer.FrostomperRenderer;
+import net.sammmmy1628.blastfromthepast.entity.renderer.GlacerosRenderer;
+import net.sammmmy1628.blastfromthepast.entity.renderer.MothroraRenderer;
+import net.sammmmy1628.blastfromthepast.entity.renderer.PsychoBearRenderer;
 import net.sammmmy1628.blastfromthepast.entity.renderer.SnowdoRenderer;
+import net.sammmmy1628.blastfromthepast.entity.renderer.SpeartoothTigerRenderer;
 
 @Mod.EventBusSubscriber(modid = BlastFromThePast.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class ClientEventHandler 
@@ -80,6 +88,14 @@ public class ClientEventHandler
     	event.registerEntityRenderer(BFTPEntities.CAMERA_SHAKE.get(), NoneRenderer::new);
         event.registerEntityRenderer(BFTPEntities.SNOWDO.get(), SnowdoRenderer::new);
         event.registerEntityRenderer(BFTPEntities.THROWN_SNOWDO_EGG.get(), ThrownItemRenderer::new);
+        event.registerEntityRenderer(BFTPEntities.BURREL.get(), BurrelRenderer::new);
+        event.registerEntityRenderer(BFTPEntities.MOTHRORA.get(), MothroraRenderer::new);
+        event.registerEntityRenderer(BFTPEntities.COLDFISH.get(), ColdfishRenderer::new);
+        event.registerEntityRenderer(BFTPEntities.FRIGIDORNIS.get(), FrigidornisRenderer::new);
+        event.registerEntityRenderer(BFTPEntities.GLACEROS.get(), GlacerosRenderer::new);
+        event.registerEntityRenderer(BFTPEntities.SPEARTOOTH_TIGER.get(), SpeartoothTigerRenderer::new);
+        event.registerEntityRenderer(BFTPEntities.PSYCHO_BEAR.get(), PsychoBearRenderer::new);
+        event.registerEntityRenderer(BFTPEntities.CROWNOCEROS.get(), CrownocerosRenderer::new);
         event.registerEntityRenderer(BFTPEntities.FROSTOMPER.get(), FrostomperRenderer::new);
     }
 }

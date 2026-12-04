@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.GrassBlock;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.PressurePlateBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SaplingBlock;
@@ -61,6 +62,8 @@ public class BFTPBlocks
 	public static final RegistryObject<Block> CEDAR_HANGING_SIGN = BLOCKS.register("cedar_hanging_sign", () -> new CeilingHangingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_HANGING_SIGN), BFTPWoodTypes.CEDAR));
 	public static final RegistryObject<Block> CEDAR_WALL_HANGING_SIGN = BLOCKS.register("cedar_wall_hanging_sign", () -> new WallHangingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WALL_HANGING_SIGN).lootFrom(CEDAR_HANGING_SIGN), BFTPWoodTypes.CEDAR));
 
+	public static final RegistryObject<Block> CEDAR_LEAVES = registerBlockItem("cedar_leaves", () -> new LeavesBlock(BlockBehaviour.Properties.copy(Blocks.SPRUCE_LEAVES)));
+	
 	public static final RegistryObject<Block> CEDAR_SAPLING = registerBlockItem("cedar_sapling", () -> new SaplingBlock(new CedarTreeGrower(), BlockBehaviour.Properties.copy(Blocks.SPRUCE_SAPLING)));
 	
 	public static final RegistryObject<Block> CEDAR_CONE = registerBlockItem("cedar_cone", () -> new CedarConeBlock(BlockBehaviour.Properties.copy(Blocks.OAK_SLAB).strength(0.2F).sound(SoundType.GRASS).noOcclusion()));

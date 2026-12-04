@@ -8,8 +8,16 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.sammmmy1628.blastfromthepast.BlastFromThePast;
 import net.sammmmy1628.blastfromthepast.api.entity.CameraShakeEntity;
+import net.sammmmy1628.blastfromthepast.entity.living.BurrelEntity;
+import net.sammmmy1628.blastfromthepast.entity.living.ColdfishEntity;
+import net.sammmmy1628.blastfromthepast.entity.living.CrownocerosEntity;
+import net.sammmmy1628.blastfromthepast.entity.living.FrigidornisEntity;
 import net.sammmmy1628.blastfromthepast.entity.living.FrostomperEntity;
+import net.sammmmy1628.blastfromthepast.entity.living.GlacerosEntity;
+import net.sammmmy1628.blastfromthepast.entity.living.MothroraEntity;
+import net.sammmmy1628.blastfromthepast.entity.living.PsychoBearEntity;
 import net.sammmmy1628.blastfromthepast.entity.living.SnowdoEntity;
+import net.sammmmy1628.blastfromthepast.entity.living.SpeartoothTigerEntity;
 import net.sammmmy1628.blastfromthepast.entity.projectile.ThrownSnowdoEgg;
 
 public class BFTPEntities
@@ -29,7 +37,15 @@ public class BFTPEntities
             ENTITY_TYPES.register("snowdo", () -> EntityType.Builder.of(SnowdoEntity::new, MobCategory.CREATURE)
                     .sized(1.0f, 1.0f)
                     .build(BlastFromThePast.location("snowdo").toString()));
-    
+
+    public static final RegistryObject<EntityType<BurrelEntity>> BURREL = registerEntity("burrel", createBuilder(BurrelEntity::new, MobCategory.CREATURE).sized(1.0F, 1.0F));
+    public static final RegistryObject<EntityType<MothroraEntity>> MOTHRORA = registerEntity("mothrora", createBuilder(MothroraEntity::new, MobCategory.CREATURE).sized(1.0F, 1.0F));
+    public static final RegistryObject<EntityType<ColdfishEntity>> COLDFISH = registerEntity("coldfish", createBuilder(ColdfishEntity::new, MobCategory.CREATURE).sized(1.0F, 1.0F));
+    public static final RegistryObject<EntityType<FrigidornisEntity>> FRIGIDORNIS = registerEntity("frigidornis", createBuilder(FrigidornisEntity::new, MobCategory.CREATURE).sized(1.0F, 1.0F));
+    public static final RegistryObject<EntityType<GlacerosEntity>> GLACEROS = registerEntity("glaceros", createBuilder(GlacerosEntity::new, MobCategory.CREATURE).sized(1.0F, 1.0F));
+    public static final RegistryObject<EntityType<SpeartoothTigerEntity>> SPEARTOOTH_TIGER = registerEntity("speartooth_tiger", createBuilder(SpeartoothTigerEntity::new, MobCategory.CREATURE).sized(1.0F, 1.0F));
+    public static final RegistryObject<EntityType<PsychoBearEntity>> PSYCHO_BEAR = registerEntity("psycho_bear", createBuilder(PsychoBearEntity::new, MobCategory.CREATURE).sized(1.0F, 1.0F));
+    public static final RegistryObject<EntityType<CrownocerosEntity>> CROWNOCEROS = registerEntity("crownoceros", createBuilder(CrownocerosEntity::new, MobCategory.CREATURE).sized(1.0F, 1.0F));
     public static final RegistryObject<EntityType<FrostomperEntity>> FROSTOMPER = registerEntity("frostomper", createBuilder(FrostomperEntity::new, MobCategory.CREATURE).sized(3.0F, 4.375F));
 
 	public static <T extends Entity> EntityType.Builder<T> createBuilder(EntityType.EntityFactory<T> factory, MobCategory category)
