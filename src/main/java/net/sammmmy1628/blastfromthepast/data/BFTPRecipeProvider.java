@@ -25,5 +25,6 @@ public class BFTPRecipeProvider extends BlueprintRecipeProvider
 		planksFromLogs(consumer, BFTPBlocks.CEDAR_PLANKS.get(), BFTPItemTags.CEDAR_LOGS, 4);
 		woodFromLogs(consumer, BFTPBlocks.CEDAR_WOOD.get(), BFTPBlocks.CEDAR_LOG.get());
 		woodFromLogs(consumer, BFTPBlocks.STRIPPED_CEDAR_WOOD.get(), BFTPBlocks.STRIPPED_CEDAR_LOG.get());
+		hangingSign(consumer, BFTPBlocks.CEDAR_HANGING_SIGN.get(), BFTPBlocks.STRIPPED_CEDAR_LOG.get());
 	}
 }

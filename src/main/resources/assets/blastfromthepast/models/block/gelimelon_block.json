@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "bottom": "blastfromthepast:block/gelimelon_bottom",
-    "side": "blastfromthepast:block/gelimelon_side",
-    "top": "blastfromthepast:block/gelimelon_top"
-  }
-}

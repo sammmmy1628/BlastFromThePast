@@ -15,6 +15,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.sammmmy1628.blastfromthepast.BlastFromThePast;
 import net.sammmmy1628.blastfromthepast.block.BFTPBlocks;
+import net.sammmmy1628.blastfromthepast.misc.BFTPBlockFamilies;
 
 public class BFTPBlockStateProvider extends BlueprintBlockStateProvider
 {
@@ -26,6 +27,12 @@ public class BFTPBlockStateProvider extends BlueprintBlockStateProvider
 	@Override
 	protected void registerStatesAndModels()
 	{
+		this.blockFamily(BFTPBlockFamilies.CEDAR_PLANKS);
+		this.logBlocks(BFTPBlocks.CEDAR_LOG, BFTPBlocks.CEDAR_WOOD);
+		this.logBlocks(BFTPBlocks.STRIPPED_CEDAR_LOG, BFTPBlocks.STRIPPED_CEDAR_WOOD);
+		this.hangingSignBlocks(BFTPBlocks.STRIPPED_CEDAR_LOG, BFTPBlocks.CEDAR_HANGING_SIGN, BFTPBlocks.CEDAR_WALL_HANGING_SIGN);
+		this.cubeBottomTopBlock(BFTPBlocks.GELIMELON);
+		
 		this.crossBlock(BFTPBlocks.GLACIAL_GRASS);
 		this.doubleCrossBlock(BFTPBlocks.TALL_GLACIAL_GRASS);
 		this.block(BFTPBlocks.CHILLY_MOSS);
