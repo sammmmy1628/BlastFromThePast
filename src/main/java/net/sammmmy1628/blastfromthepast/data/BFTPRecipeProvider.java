@@ -6,8 +6,11 @@ import com.teamabnormals.blueprint.core.data.server.BlueprintRecipeProvider;
 
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.FinishedRecipe;
+import net.minecraft.data.recipes.RecipeCategory;
+import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.sammmmy1628.blastfromthepast.BlastFromThePast;
 import net.sammmmy1628.blastfromthepast.block.BFTPBlocks;
+import net.sammmmy1628.blastfromthepast.item.BFTPItems;
 import net.sammmmy1628.blastfromthepast.misc.BFTPBlockFamilies;
 import net.sammmmy1628.blastfromthepast.tags.BFTPItemTags;
 
@@ -17,7 +20,7 @@ public class BFTPRecipeProvider extends BlueprintRecipeProvider
 	{
 		super(BlastFromThePast.MOD_ID, output);
 	}
-	
+
 	@Override
 	public void buildRecipes(Consumer<FinishedRecipe> consumer)
 	{
@@ -26,5 +29,8 @@ public class BFTPRecipeProvider extends BlueprintRecipeProvider
 		woodFromLogs(consumer, BFTPBlocks.CEDAR_WOOD.get(), BFTPBlocks.CEDAR_LOG.get());
 		woodFromLogs(consumer, BFTPBlocks.STRIPPED_CEDAR_WOOD.get(), BFTPBlocks.STRIPPED_CEDAR_LOG.get());
 		hangingSign(consumer, BFTPBlocks.CEDAR_HANGING_SIGN.get(), BFTPBlocks.STRIPPED_CEDAR_LOG.get());
+		
+		foodCookingRecipes(consumer, BFTPItems.SNOWDO_EGG.get(), BFTPItems.SNOWDO_EGG_COOKED.get());
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, BFTPItems.GELIMELON_SEEDS.get(), 1).requires(BFTPItems.GELIMELON_SLICE.get()).unlockedBy("has_gelimelon_slice", has(BFTPItems.GELIMELON_SLICE.get())).save(consumer);
 	}
 }

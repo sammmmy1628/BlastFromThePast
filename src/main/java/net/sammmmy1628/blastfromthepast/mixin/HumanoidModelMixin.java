@@ -25,7 +25,7 @@ public abstract class HumanoidModelMixin {
 
     @Unique
     private void blastFromThePast$raiseArms(HumanoidModel<?> model) {
-        model.rightArm.xRot = -3.1f;
+        model.rightArm.xRot = (float) Math.toRadians(-180.0F);
         model.leftArm.xRot = model.rightArm.xRot;
     }
 }

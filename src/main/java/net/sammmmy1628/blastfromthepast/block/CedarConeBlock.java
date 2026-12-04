@@ -9,9 +9,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class CedarConeBlock extends Block {
 
-    // Small cone body collision: from x/z 4..12, y 0..7
-    private static final VoxelShape SHAPE = Block.box(3, 0, 3, 11, 7, 11);
-
+	//total cone size = width 5, height 7;
+	//position is 5.5 in both x z;
+	//start from 5.5 and move toward 5 = 10.5;
+    private static final VoxelShape SHAPE = Block.box(5.5, 0.0, 5.5, 10.5, 7.0, 10.5);
 
     public CedarConeBlock(Properties props) {
         super(props);

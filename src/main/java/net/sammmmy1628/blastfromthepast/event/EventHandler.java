@@ -17,6 +17,7 @@ import net.sammmmy1628.blastfromthepast.block.entity.BFTPBlockEntities;
 import net.sammmmy1628.blastfromthepast.data.BFTPBlockStateProvider;
 import net.sammmmy1628.blastfromthepast.data.BFTPBlockTagsProvider;
 import net.sammmmy1628.blastfromthepast.data.BFTPDatapackBuiltinEntriesProvider;
+import net.sammmmy1628.blastfromthepast.data.BFTPItemModelProvider;
 import net.sammmmy1628.blastfromthepast.data.BFTPItemTagsProvider;
 import net.sammmmy1628.blastfromthepast.data.BFTPLootTableProvider;
 import net.sammmmy1628.blastfromthepast.data.BFTPRecipeProvider;
@@ -62,6 +63,7 @@ public class EventHandler
 
 		//client;
 		generator.addProvider(client, new BFTPBlockStateProvider(output, helper));
+		generator.addProvider(client, new BFTPItemModelProvider(output, helper));
 		
 		//server;
 		BFTPBlockTagsProvider blockTags = new BFTPBlockTagsProvider(output, provider, helper);

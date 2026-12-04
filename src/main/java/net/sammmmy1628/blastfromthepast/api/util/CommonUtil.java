@@ -277,7 +277,7 @@ public class CommonUtil
 	{
 		//0.91F = fixed value inside LivingEntity#travel;
 		Vec3 dir = end.subtract(start);
-		return dir.horizontalDistance() * (1 - friction * 0.91F);
+		return dir.horizontalDistance() * (1.0F - friction * 0.91F);
 	}
 	
 	public static Vec3 getVectorToward(Vec3 start, Vec3 end, double speed)
