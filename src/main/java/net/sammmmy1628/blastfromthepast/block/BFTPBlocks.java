@@ -63,13 +63,11 @@ public class BFTPBlocks
 	public static final RegistryObject<Block> CEDAR_WALL_HANGING_SIGN = BLOCKS.register("cedar_wall_hanging_sign", () -> new WallHangingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WALL_HANGING_SIGN).lootFrom(CEDAR_HANGING_SIGN), BFTPWoodTypes.CEDAR));
 
 	public static final RegistryObject<Block> CEDAR_LEAVES = registerBlockItem("cedar_leaves", () -> new LeavesBlock(BlockBehaviour.Properties.copy(Blocks.SPRUCE_LEAVES)));
-	
 	public static final RegistryObject<Block> CEDAR_SAPLING = registerBlockItem("cedar_sapling", () -> new SaplingBlock(new CedarTreeGrower(), BlockBehaviour.Properties.copy(Blocks.SPRUCE_SAPLING)));
 	
 	public static final RegistryObject<Block> CEDAR_CONE = registerBlockItem("cedar_cone", () -> new CedarConeBlock(BlockBehaviour.Properties.copy(Blocks.OAK_SLAB).strength(0.2F).sound(SoundType.GRASS).noOcclusion()));
 
 	public static final RegistryObject<Block> GELIMELON = registerBlockItem("gelimelon", () -> new GelimelonBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(1.0F).sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY)));
-
 	public static final RegistryObject<Block> GELIMELON_STEM = BLOCKS.register("gelimelon_stem", () -> new GelimelonStemBlock(BlockBehaviour.Properties.copy(Blocks.MELON_STEM).noCollission().instabreak().sound(SoundType.STEM)));
 
 	public static final RegistryObject<Block> TALL_GLACIAL_GRASS = registerBlockItem("tall_glacial_grass", () -> new DoublePlantBlock(BlockBehaviour.Properties.copy(Blocks.TALL_GRASS).offsetType(OffsetType.NONE)));
@@ -81,6 +79,8 @@ public class BFTPBlocks
 	public static final RegistryObject<Block> CHILLY_MOSS_SPROUTS = registerBlockItem("chilly_moss_sprouts", () -> new TallGrassBlock(BlockBehaviour.Properties.copy(Blocks.GRASS).offsetType(OffsetType.NONE)));
 	
 	public static final RegistryObject<Block> SILENE_STENOPHYLLA = registerBlockItem("silene_stenophylla", () -> new PlantBlock(BlockBehaviour.Properties.copy(Blocks.GRASS).offsetType(OffsetType.NONE)));
+	
+	public static final RegistryObject<Block> PERMAFROST = registerBlockItem("permafrost", () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE)));
 	
 	public static <T extends Block> RegistryObject<T> registerBlockItem(String name, Supplier<T> block)
 	{

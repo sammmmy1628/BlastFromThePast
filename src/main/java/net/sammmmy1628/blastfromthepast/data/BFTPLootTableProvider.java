@@ -99,6 +99,9 @@ public class BFTPLootTableProvider extends LootTableProvider
 
 			//flowers;
 			this.dropSelf(BFTPBlocks.SILENE_STENOPHYLLA.get());
+			
+			//permafrost;
+			this.dropSelf(BFTPBlocks.PERMAFROST.get());
 		}
 
 		@Override

@@ -40,6 +40,7 @@ public class BFTPBiomeSlices
 		return ResourceKey.create(BlueprintDataPackRegistries.MODDED_BIOME_SLICES, BlastFromThePast.location(name));
 	}
 
+	//modified version of OverworldBiomeBuilder;
 	@SuppressWarnings("unchecked")
 	private static final class BFTPBiomeBuilder
 	{

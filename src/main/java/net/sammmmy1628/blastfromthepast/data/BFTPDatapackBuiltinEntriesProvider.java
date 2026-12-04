@@ -12,12 +12,16 @@ import net.minecraft.data.PackOutput;
 import net.minecraftforge.common.data.DatapackBuiltinEntriesProvider;
 import net.sammmmy1628.blastfromthepast.BlastFromThePast;
 import net.sammmmy1628.blastfromthepast.world.BFTPBiomeSlices;
-import net.sammmmy1628.blastfromthepast.world.BFTPFeatures;
+import net.sammmmy1628.blastfromthepast.world.BFTPBiomes;
+import net.sammmmy1628.blastfromthepast.world.BFTPConfiguredFeatures;
+import net.sammmmy1628.blastfromthepast.world.BFTPPlacedFeatures;
 
 public class BFTPDatapackBuiltinEntriesProvider extends DatapackBuiltinEntriesProvider
 {
 	public static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
-			.add(Registries.CONFIGURED_FEATURE, BFTPFeatures::bootstrap)
+			.add(Registries.BIOME, BFTPBiomes::bootstrap)
+			.add(Registries.CONFIGURED_FEATURE, BFTPConfiguredFeatures::bootstrap)
+			.add(Registries.PLACED_FEATURE, BFTPPlacedFeatures::bootstrap)
 			.add(BlueprintDataPackRegistries.MODDED_BIOME_SLICES, BFTPBiomeSlices::bootstrap);
 
 	public BFTPDatapackBuiltinEntriesProvider(PackOutput output, CompletableFuture<Provider> provider)

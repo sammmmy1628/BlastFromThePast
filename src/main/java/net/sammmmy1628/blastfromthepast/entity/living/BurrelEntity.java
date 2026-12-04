@@ -33,6 +33,16 @@ public class BurrelEntity extends AbstractBFTPAnimal
     }
     
     @Override
+    public void tick()
+    {
+    	super.tick();
+    	if(this.tickCount % 200 == 0 && this.getHealth() < this.getMaxHealth())
+    	{
+    		this.heal(1.0F);
+    	}
+    }
+    
+    @Override
     public void onAnimationTick()
     {
     	float threshold = 1.0E-1F;

@@ -57,6 +57,9 @@ public class BFTPBlockStateProvider extends BlueprintBlockStateProvider
 
 		//flowers;
 		this.crossBlock(BFTPBlocks.SILENE_STENOPHYLLA);
+		
+		//permafrost;
+		this.block(BFTPBlocks.PERMAFROST);
 	}
 
 	public void cropBlock(Block block, IntegerProperty ageProperty)
