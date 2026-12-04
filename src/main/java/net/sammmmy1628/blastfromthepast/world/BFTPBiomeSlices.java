@@ -1,6 +1,6 @@
 package net.sammmmy1628.blastfromthepast.world;
 
-import static net.sammmmy1628.blastfromthepast.world.BFTPBiomes.*;
+import static net.sammmmy1628.blastfromthepast.world.BFTPBiomes.FROSTBITE_FOREST;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,7 +14,6 @@ import com.teamabnormals.blueprint.core.util.BiomeUtil.MultiNoiseModdedBiomeProv
 
 import net.minecraft.data.worldgen.BootstapContext;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.dimension.LevelStem;
@@ -38,7 +37,7 @@ public class BFTPBiomeSlices
 
 	public static ResourceKey<ModdedBiomeSlice> create(String name)
 	{
-		return ResourceKey.create(BlueprintDataPackRegistries.MODDED_BIOME_SLICES, ResourceLocation.fromNamespaceAndPath(BlastFromThePast.MOD_ID, name));
+		return ResourceKey.create(BlueprintDataPackRegistries.MODDED_BIOME_SLICES, BlastFromThePast.location(name));
 	}
 
 	@SuppressWarnings("unchecked")

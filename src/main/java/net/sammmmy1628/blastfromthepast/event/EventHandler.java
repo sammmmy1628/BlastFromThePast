@@ -15,7 +15,11 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.sammmmy1628.blastfromthepast.BlastFromThePast;
 import net.sammmmy1628.blastfromthepast.block.entity.BFTPBlockEntities;
 import net.sammmmy1628.blastfromthepast.data.BFTPBlockStateProvider;
+import net.sammmmy1628.blastfromthepast.data.BFTPBlockTagsProvider;
 import net.sammmmy1628.blastfromthepast.data.BFTPDatapackBuiltinEntriesProvider;
+import net.sammmmy1628.blastfromthepast.data.BFTPItemTagsProvider;
+import net.sammmmy1628.blastfromthepast.data.BFTPLootTableProvider;
+import net.sammmmy1628.blastfromthepast.data.BFTPRecipeProvider;
 import net.sammmmy1628.blastfromthepast.entity.BFTPEntities;
 import net.sammmmy1628.blastfromthepast.entity.living.FrostomperEntity;
 import net.sammmmy1628.blastfromthepast.entity.living.SnowdoEntity;
@@ -53,10 +57,18 @@ public class EventHandler
 		CompletableFuture<Provider> provider = event.getLookupProvider();
 		ExistingFileHelper helper = event.getExistingFileHelper();
 
-		boolean server = event.includeServer();
 		boolean client = event.includeClient();
-		
-    	generator.addProvider(server, new BFTPDatapackBuiltinEntriesProvider(output, provider));
+		boolean server = event.includeServer();
+
+		//client;
 		generator.addProvider(client, new BFTPBlockStateProvider(output, helper));
+		
+		//server;
+		BFTPBlockTagsProvider blockTags = new BFTPBlockTagsProvider(output, provider, helper);
+		generator.addProvider(server, blockTags);
+		generator.addProvider(server, new BFTPItemTagsProvider(output, provider, blockTags.contentsGetter(), helper));
+    	generator.addProvider(server, new BFTPDatapackBuiltinEntriesProvider(output, provider));
+		generator.addProvider(server, new BFTPRecipeProvider(output));
+		generator.addProvider(server, new BFTPLootTableProvider(output));
     }
 }

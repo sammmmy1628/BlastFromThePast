@@ -44,7 +44,7 @@ public class FrostomperBlockLayer extends RenderLayer<FrostomperEntity, Hierarch
 			model.trunk3.translateAndRotate(pPoseStack);
 			model.trunk4.translateAndRotate(pPoseStack);
 			pPoseStack.translate(-0.5F, -0.5F, 0.5F);
-			this.blockRenderer.renderSingleBlock(BFTPBlocks.GELIMELON_BLOCK.get().defaultBlockState(), pPoseStack, pBuffer, pPackedLight, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, null);
+			this.blockRenderer.renderSingleBlock(BFTPBlocks.GELIMELON.get().defaultBlockState(), pPoseStack, pBuffer, pPackedLight, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, null);
 			pPoseStack.popPose();
 		}
 	}

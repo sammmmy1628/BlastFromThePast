@@ -30,7 +30,7 @@ public class ModFlammableRotatedPillarBlock extends RotatedPillarBlock {
     public @Nullable BlockState getToolModifiedState(BlockState state, UseOnContext context, ToolAction toolAction, boolean simulate) {
         if (context.getItemInHand().getItem() instanceof AxeItem) {
             if (state.is(BFTPBlocks.CEDAR_LOG.get())) {
-                return BFTPBlocks.CEDAR_STRIPPED_LOG.get().defaultBlockState().setValue(AXIS, state.getValue(AXIS));
+                return BFTPBlocks.STRIPPED_CEDAR_LOG.get().defaultBlockState().setValue(AXIS, state.getValue(AXIS));
             }
         }
         return super.getToolModifiedState(state, context, toolAction, simulate);

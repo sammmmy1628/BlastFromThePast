@@ -6,8 +6,6 @@ import java.util.function.Supplier;
 
 import org.joml.Math;
 
-import net.sammmmy1628.blastfromthepast.mixin.LevelInvoker;
-
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -32,6 +30,7 @@ import net.minecraftforge.fml.LogicalSide;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.NetworkEvent;
+import net.sammmmy1628.blastfromthepast.mixin.LevelInvoker;
 
 public class CommonUtil
 {

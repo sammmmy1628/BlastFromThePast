@@ -40,6 +40,6 @@ public class BFTPEntities
 	
 	public static <T extends Entity> RegistryObject<EntityType<T>> registerEntity(String name, EntityType.Builder<T> builder) 
 	{
-		return ENTITY_TYPES.register(name, () -> builder.build(ResourceLocation.fromNamespaceAndPath(BlastFromThePast.MOD_ID, name).toString()));
+		return ENTITY_TYPES.register(name, () -> builder.build(BlastFromThePast.location(name).toString()));
 	}
 }

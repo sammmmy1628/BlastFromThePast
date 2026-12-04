@@ -1,7 +1,5 @@
 package net.sammmmy1628.blastfromthepast.api.client.renderer.layer;
 
-import net.sammmmy1628.blastfromthepast.api.client.renderer.IRider;
-import net.sammmmy1628.blastfromthepast.api.client.renderer.RiderRenderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
@@ -14,6 +12,8 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.sammmmy1628.blastfromthepast.api.client.renderer.IRider;
+import net.sammmmy1628.blastfromthepast.api.client.renderer.RiderRenderer;
 
 public class RiderLayer<T extends LivingEntity, M extends EntityModel<T>> extends RenderLayer<T, M>
 {

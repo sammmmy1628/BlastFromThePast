@@ -1,6 +1,5 @@
 package net.sammmmy1628.blastfromthepast.api.client.renderer.layer;
 
-import net.sammmmy1628.blastfromthepast.misc.BFTPRenderType;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
@@ -12,6 +11,7 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
+import net.sammmmy1628.blastfromthepast.misc.BFTPRenderType;
 
 public class GlowingLayer<T extends Entity, M extends EntityModel<T>> extends RenderLayer<T, M>
 {

@@ -10,7 +10,7 @@ import net.sammmmy1628.blastfromthepast.BlastFromThePast;
 import net.sammmmy1628.blastfromthepast.block.BFTPBlocks;
 import net.sammmmy1628.blastfromthepast.item.BFTPItems;
 
-public class BFTPCreativeTabs 
+public class BFTPCreativeModeTabs 
 {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, BlastFromThePast.MOD_ID);
 
@@ -20,7 +20,7 @@ public class BFTPCreativeTabs
     		.displayItems((enabledFeatures, output) -> 
     		{
                 output.accept(BFTPBlocks.CEDAR_LOG.get());
-                output.accept(BFTPBlocks.CEDAR_STRIPPED_LOG.get());
+                output.accept(BFTPBlocks.STRIPPED_CEDAR_LOG.get());
                 output.accept(BFTPBlocks.CEDAR_PLANKS.get());
 
                 output.accept(BFTPBlocks.CEDAR_STAIRS.get());
@@ -55,7 +55,7 @@ public class BFTPCreativeTabs
                 output.accept(BFTPItems.SNOWDO_EGG.get());
                 output.accept(BFTPItems.SNOWDO_EGG_COOKED.get());
 
-                output.accept(BFTPBlocks.GELIMELON_BLOCK.get());
+                output.accept(BFTPBlocks.GELIMELON.get());
                 output.accept(BFTPItems.GELIMELON_SLICE.get());
                 output.accept(BFTPItems.GELIMELON_SEEDS.get());
                 output.accept(BFTPItems.GELIMELON_ICE_CREAM.get());

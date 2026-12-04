@@ -68,7 +68,7 @@ public class SnowdoBreakMelonGoal extends Goal {
 
             if (this.timer == BREAK_TICK) {
                 BlockState state = this.level.getBlockState(this.targetBlock);
-                if (state.is(BFTPBlocks.GELIMELON_BLOCK.get())) {
+                if (state.is(BFTPBlocks.GELIMELON.get())) {
                     this.level.levelEvent(2001, this.targetBlock, Block.getId(state));
                     this.level.playSound(null, this.targetBlock, SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, SoundSource.HOSTILE, 1.0f, 1.0f);
                     this.level.destroyBlock(this.targetBlock, true);
@@ -81,7 +81,7 @@ public class SnowdoBreakMelonGoal extends Goal {
 
     @Override
     public boolean canContinueToUse() {
-        return this.targetBlock != null && this.timer < ANIMATION_LENGTH && (this.timer >= BREAK_TICK || this.level.getBlockState(this.targetBlock).is(BFTPBlocks.GELIMELON_BLOCK.get()));
+        return this.targetBlock != null && this.timer < ANIMATION_LENGTH && (this.timer >= BREAK_TICK || this.level.getBlockState(this.targetBlock).is(BFTPBlocks.GELIMELON.get()));
     }
 
     @Override
@@ -99,7 +99,7 @@ public class SnowdoBreakMelonGoal extends Goal {
     private BlockPos findNearbyMelon() {
         BlockPos pos = this.animal.blockPosition();
         for (BlockPos nearbyPos : BlockPos.betweenClosed(pos.offset(-8, -2, -8), pos.offset(8, 2, 8))) {
-            if (this.level.getBlockState(nearbyPos).is(BFTPBlocks.GELIMELON_BLOCK.get())) {
+            if (this.level.getBlockState(nearbyPos).is(BFTPBlocks.GELIMELON.get())) {
                 return nearbyPos.immutable();
             }
         }

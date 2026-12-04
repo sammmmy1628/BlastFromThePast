@@ -54,7 +54,7 @@ public class GelimelonStemBlock extends CropBlock {
             pLevel.setBlock(pPos, this.getStateForAge(currentAge + 1), 2);
             pLevel.scheduleTick(pPos, this, 200);
         } else {
-            pLevel.setBlock(pPos, BFTPBlocks.GELIMELON_BLOCK.get().defaultBlockState(), 2);
+            pLevel.setBlock(pPos, BFTPBlocks.GELIMELON.get().defaultBlockState(), 2);
         }
     }
 
@@ -65,7 +65,7 @@ public class GelimelonStemBlock extends CropBlock {
             pLevel.setBlock(pPos, this.getStateForAge(currentAge + 1), 2);
             pLevel.scheduleTick(pPos, this, 200);
         } else {
-            pLevel.setBlock(pPos, BFTPBlocks.GELIMELON_BLOCK.get().defaultBlockState(), 2);
+            pLevel.setBlock(pPos, BFTPBlocks.GELIMELON.get().defaultBlockState(), 2);
         }
     }
 

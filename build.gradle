@@ -154,6 +154,9 @@ dependencies {
     }
 	annotationProcessor "org.spongepowered:mixin:0.8.7:processor"
 	
+	//for test recipes;
+	runtimeOnly fg.deobf("curse.maven:jei-238222:9882487")
+	runtimeOnly fg.deobf("curse.maven:mezzconfig-1689768:9527933")
 	
 	//dep;
 	implementation fg.deobf("com.teamabnormals:blueprint:1.20.1-7.1.5")
