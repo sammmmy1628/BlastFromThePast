@@ -35,7 +35,7 @@ public class BurrelEntity extends AbstractBFTPAnimal
     @Override
     public void onAnimationTick()
     {
-    	float threshold = 1.0E-5F;
+    	float threshold = 1.0E-1F;
     	this.idleAnimationState.animateWhen(!this.isAnimationPlaying() && !CommonUtil.isMoving(this, threshold), this.tickCount);
     	this.walkAnimationState.animateWhen(!this.isAnimationPlaying() && CommonUtil.isMoving(this, threshold), this.tickCount);
     }
