@@ -27,19 +27,27 @@ public class BFTPBlockStateProvider extends BlueprintBlockStateProvider
 	@Override
 	protected void registerStatesAndModels()
 	{
+		//cedar;
 		this.blockFamily(BFTPBlockFamilies.CEDAR_PLANKS);
 		this.logBlocks(BFTPBlocks.CEDAR_LOG, BFTPBlocks.CEDAR_WOOD);
 		this.logBlocks(BFTPBlocks.STRIPPED_CEDAR_LOG, BFTPBlocks.STRIPPED_CEDAR_WOOD);
 		this.hangingSignBlocks(BFTPBlocks.STRIPPED_CEDAR_LOG, BFTPBlocks.CEDAR_HANGING_SIGN, BFTPBlocks.CEDAR_WALL_HANGING_SIGN);
-		this.cubeBottomTopBlock(BFTPBlocks.GELIMELON);
+		this.crossBlock(BFTPBlocks.CEDAR_SAPLING);
 		
+		//gelimelon;
+		this.cubeBottomTopBlock(BFTPBlocks.GELIMELON);
+
+		//chilly;
+		this.block(BFTPBlocks.CHILLY_MOSS);
+		
+		//glacial grass;
 		this.crossBlock(BFTPBlocks.GLACIAL_GRASS);
 		this.doubleCrossBlock(BFTPBlocks.TALL_GLACIAL_GRASS);
-		this.block(BFTPBlocks.CHILLY_MOSS);
 		
 		ResourceLocation name = ForgeRegistries.BLOCKS.getKey(BFTPBlocks.GLACIAL_GRASS_BLOCK.get());
 		this.cubeBottomTopBlock(BFTPBlocks.GLACIAL_GRASS_BLOCK, prefix("block/", suffix(name, "_side")), prefix("block/", ResourceLocation.parse("dirt")), prefix("block/", suffix(name, "_top")));
 
+		//flowers;
 		this.crossBlock(BFTPBlocks.SILENE_STENOPHYLLA);
 	}
 	

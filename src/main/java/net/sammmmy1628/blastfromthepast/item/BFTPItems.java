@@ -71,7 +71,7 @@ public class BFTPItems
 
     public static final RegistryObject<Item> FROSTOMPER_SPAWN_EGG = registerSpawnEgg("frostomper_spawn_egg", () -> BFTPEntities.FROSTOMPER.get(), 0x9a98ad, 0x72768e);
     
-	public static RegistryObject<Item> registerBlockItem(String name, Supplier<Block> block, Item.Properties properties)
+	public static <T extends Block> RegistryObject<Item> registerBlockItem(String name, Supplier<T> block, Item.Properties properties)
 	{
 		return ITEMS.register(name, () -> new BlockItem(block.get(), properties));
 	}
