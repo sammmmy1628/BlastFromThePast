@@ -11,7 +11,7 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.Vec3;
 
 //https://github.com/BobMowzie/MowziesMobs-Public/blob/1.20/src/main/java/com/bobmowzie/mowziesmobs/server/ai/MMPathNavigateGround.java
-public class NoSpinPathNavigation
+public class AdvancedPathNavigation
 {
 	public static final float EPSILON = 1.0E-8F;
 	

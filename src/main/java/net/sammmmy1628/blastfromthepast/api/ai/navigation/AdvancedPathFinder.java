@@ -18,9 +18,9 @@ import net.minecraft.world.level.pathfinder.PathFinder;
 import net.minecraft.world.phys.Vec3;
 
 //https://github.com/BobMowzie/MowziesMobs-Public/blob/1.20/src/main/java/com/bobmowzie/mowziesmobs/server/ai/MMPathFinder.java
-public class NoSpinPathFinder extends PathFinder
+public class AdvancedPathFinder extends PathFinder
 {
-    public NoSpinPathFinder(NodeEvaluator processor, int maxVisitedNodes) 
+    public AdvancedPathFinder(NodeEvaluator processor, int maxVisitedNodes) 
     {
         super(processor, maxVisitedNodes);
     }
@@ -30,12 +30,12 @@ public class NoSpinPathFinder extends PathFinder
     public Path findPath(PathNavigationRegion regionIn, Mob mob, Set<BlockPos> targetPositions, float maxRange, int accuracy, float searchDepthMultiplier)
     {
         Path path = super.findPath(regionIn, mob, targetPositions, maxRange, accuracy, searchDepthMultiplier);
-        return path == null ? null : new PatchedPath(path);
+        return path == null ? null : new AdvancedPath(path);
     }
 
-    public static class PatchedPath extends Path 
+    public static class AdvancedPath extends Path 
     {
-        public PatchedPath(Path original)
+        public AdvancedPath(Path original)
         {
             super(copyPathPoints(original), original.getTarget(), original.canReach());
         }
