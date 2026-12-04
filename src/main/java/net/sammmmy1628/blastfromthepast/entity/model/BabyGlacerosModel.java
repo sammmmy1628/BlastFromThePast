@@ -12,6 +12,8 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.sammmmy1628.blastfromthepast.BlastFromThePast;
+import net.sammmmy1628.blastfromthepast.api.animation.AdvancedKeyframeAnimations;
+import net.sammmmy1628.blastfromthepast.entity.animation.BabyGlacerosAnimation;
 import net.sammmmy1628.blastfromthepast.entity.living.GlacerosEntity;
 
 public class BabyGlacerosModel extends HierarchicalModel<GlacerosEntity>
@@ -83,6 +85,8 @@ public class BabyGlacerosModel extends HierarchicalModel<GlacerosEntity>
 	public void setupAnim(GlacerosEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch)
 	{
 		this.root().getAllParts().forEach(ModelPart::resetPose);
+		AdvancedKeyframeAnimations.animate(this, entity.idleAnimationState, BabyGlacerosAnimation.IDLE, ageInTicks);
+		AdvancedKeyframeAnimations.animateWalk(this, entity.walkAnimationState, BabyGlacerosAnimation.WALK, ageInTicks, limbSwing, limbSwingAmount, 1.0F, 1.0F);
 	}
 
 	@Override

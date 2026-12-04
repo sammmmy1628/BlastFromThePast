@@ -12,6 +12,8 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.sammmmy1628.blastfromthepast.BlastFromThePast;
+import net.sammmmy1628.blastfromthepast.api.animation.AdvancedKeyframeAnimations;
+import net.sammmmy1628.blastfromthepast.entity.animation.SpeartoothTigerAnimation;
 import net.sammmmy1628.blastfromthepast.entity.living.SpeartoothTigerEntity;
 
 public class SpeartoothTigerModel extends HierarchicalModel<SpeartoothTigerEntity>
@@ -58,7 +60,7 @@ public class SpeartoothTigerModel extends HierarchicalModel<SpeartoothTigerEntit
 		MeshDefinition meshdefinition = new MeshDefinition();
 		PartDefinition partdefinition = meshdefinition.getRoot();
 
-		PartDefinition root = partdefinition.addOrReplaceChild("root", CubeListBuilder.create(), PartPose.offset(0.0F, 24.0F, 0.0F));
+		PartDefinition root = partdefinition.addOrReplaceChild("root", CubeListBuilder.create(), PartPose.offset(0.0F, 24.0F, -3.0F));
 
 		PartDefinition spearkitty = root.addOrReplaceChild("spearkitty", CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 0.0F));
 
@@ -121,6 +123,8 @@ public class SpeartoothTigerModel extends HierarchicalModel<SpeartoothTigerEntit
 	public void setupAnim(SpeartoothTigerEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch)
 	{
 		this.root().getAllParts().forEach(ModelPart::resetPose);
+		AdvancedKeyframeAnimations.animate(this, entity.idleAnimationState, SpeartoothTigerAnimation.IDLE, ageInTicks);
+		AdvancedKeyframeAnimations.animateWalk(this, entity.walkAnimationState, SpeartoothTigerAnimation.WALK, ageInTicks, limbSwing, limbSwingAmount, 1.0F, 1.0F);
 	}
 
 	@Override

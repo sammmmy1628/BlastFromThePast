@@ -69,6 +69,14 @@ public class BFTPItems
     public static final RegistryObject<Item> MUSIC_DISC_BFTP = ITEMS.register("music_disc_bftp",
             () -> new RecordItem(15, BFTPSounds.MUSIC_DISC_BFTP, new Item.Properties().stacksTo(1), 3120));
 
+    public static final RegistryObject<Item> BURREL_SPAWN_EGG = registerSpawnEgg("burrel_spawn_egg", () -> BFTPEntities.BURREL.get(), 0xc7773f, 0x89482b);
+    public static final RegistryObject<Item> MOTHRORA_SPAWN_EGG = registerSpawnEgg("mothrora_spawn_egg", () -> BFTPEntities.MOTHRORA.get(), 0x7378e1, 0xbfc1ff);
+    public static final RegistryObject<Item> COLDFISH_SPAWN_EGG = registerSpawnEgg("coldfish_spawn_egg", () -> BFTPEntities.COLDFISH.get(), 0x2c544a, 0x6c2133);
+    public static final RegistryObject<Item> FRIGIDORNIS_SPAWN_EGG = registerSpawnEgg("frigidornis_spawn_egg", () -> BFTPEntities.FRIGIDORNIS.get(), 0xf4d4fd, 0x3f3755);
+    public static final RegistryObject<Item> GLACEROS_SPAWN_EGG = registerSpawnEgg("glaceros_spawn_egg", () -> BFTPEntities.GLACEROS.get(), 0xf6e5c3, 0x798f89);
+    public static final RegistryObject<Item> SPEARTOOTH_TIGER_SPAWN_EGG = registerSpawnEgg("speartooth_tiger_spawn_egg", () -> BFTPEntities.SPEARTOOTH_TIGER.get(), 0xf0f8fe, 0xb6d9f7);
+    public static final RegistryObject<Item> PSYCHO_BEAR_SPAWN_EGG = registerSpawnEgg("psycho_bear_spawn_egg", () -> BFTPEntities.PSYCHO_BEAR.get(), 0x291841, 0x6c2c7b);
+    public static final RegistryObject<Item> CROWNOCEROS_SPAWN_EGG = registerSpawnEgg("crownoceros_spawn_egg", () -> BFTPEntities.CROWNOCEROS.get(), 0x272f2f, 0x953e3e);
     public static final RegistryObject<Item> FROSTOMPER_SPAWN_EGG = registerSpawnEgg("frostomper_spawn_egg", () -> BFTPEntities.FROSTOMPER.get(), 0x9a98ad, 0x72768e);
     
 	public static <T extends Block> RegistryObject<Item> registerBlockItem(String name, Supplier<T> block, Item.Properties properties)

@@ -12,6 +12,8 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.sammmmy1628.blastfromthepast.BlastFromThePast;
+import net.sammmmy1628.blastfromthepast.api.animation.AdvancedKeyframeAnimations;
+import net.sammmmy1628.blastfromthepast.entity.animation.BabyBurrelAnimation;
 import net.sammmmy1628.blastfromthepast.entity.living.BurrelEntity;
 
 public class BabyBurrelModel extends HierarchicalModel<BurrelEntity>
@@ -93,6 +95,8 @@ public class BabyBurrelModel extends HierarchicalModel<BurrelEntity>
 	public void setupAnim(BurrelEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch)
 	{
 		this.root().getAllParts().forEach(ModelPart::resetPose);
+		AdvancedKeyframeAnimations.animate(this, entity.idleAnimationState, BabyBurrelAnimation.IDLE, ageInTicks);
+		AdvancedKeyframeAnimations.animateWalk(this, entity.walkAnimationState, BabyBurrelAnimation.WALK, ageInTicks, limbSwing, limbSwingAmount, 1.0F, 1.0F);
 	}
 
 	@Override

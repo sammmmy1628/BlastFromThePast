@@ -6,7 +6,9 @@ import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import net.sammmmy1628.blastfromthepast.api.animation.AdvancedAnimationState;
+import net.sammmmy1628.blastfromthepast.api.util.AnimalUtil;
 
 public class ColdfishEntity extends AbstractBFTPAnimal
 {
@@ -29,6 +31,12 @@ public class ColdfishEntity extends AbstractBFTPAnimal
     protected void registerGoals()
     {
     	
+    }
+    
+    @Override
+    public void travel(Vec3 pTravelVector)
+    {
+    	AnimalUtil.travel(this, pTravelVector, 0.1F);
     }
     
     @Override

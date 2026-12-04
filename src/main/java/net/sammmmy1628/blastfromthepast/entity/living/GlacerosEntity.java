@@ -7,10 +7,12 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.Level;
 import net.sammmmy1628.blastfromthepast.api.animation.AdvancedAnimationState;
+import net.sammmmy1628.blastfromthepast.api.util.CommonUtil;
 
 public class GlacerosEntity extends AbstractBFTPAnimal
 {
 	public final AdvancedAnimationState idleAnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState walkAnimationState = new AdvancedAnimationState(this);
 	
 	public GlacerosEntity(EntityType<? extends TamableAnimal> pEntityType, Level pLevel)
 	{
@@ -33,7 +35,9 @@ public class GlacerosEntity extends AbstractBFTPAnimal
     @Override
     public void onAnimationTick()
     {
-    	
+    	float threshold = 1.0E-5F;
+    	this.idleAnimationState.animateWhen(!this.isAnimationPlaying() && !CommonUtil.isMoving(this, threshold), this.tickCount);
+    	this.walkAnimationState.animateWhen(!this.isAnimationPlaying() && CommonUtil.isMoving(this, threshold), this.tickCount);
     }
     
     @Override

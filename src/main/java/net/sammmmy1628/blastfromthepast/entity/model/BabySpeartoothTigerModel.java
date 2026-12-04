@@ -12,6 +12,8 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.sammmmy1628.blastfromthepast.BlastFromThePast;
+import net.sammmmy1628.blastfromthepast.api.animation.AdvancedKeyframeAnimations;
+import net.sammmmy1628.blastfromthepast.entity.animation.BabySpeartoothTigerAnimation;
 import net.sammmmy1628.blastfromthepast.entity.living.SpeartoothTigerEntity;
 
 public class BabySpeartoothTigerModel extends HierarchicalModel<SpeartoothTigerEntity>
@@ -87,6 +89,8 @@ public class BabySpeartoothTigerModel extends HierarchicalModel<SpeartoothTigerE
 	public void setupAnim(SpeartoothTigerEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch)
 	{
 		this.root().getAllParts().forEach(ModelPart::resetPose);
+		AdvancedKeyframeAnimations.animate(this, entity.idleAnimationState, BabySpeartoothTigerAnimation.IDLE, ageInTicks);
+		AdvancedKeyframeAnimations.animateWalk(this, entity.walkAnimationState, BabySpeartoothTigerAnimation.WALK, ageInTicks, limbSwing, limbSwingAmount, 1.0F, 1.0F);
 	}
 
 	@Override

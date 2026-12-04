@@ -12,6 +12,8 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.sammmmy1628.blastfromthepast.BlastFromThePast;
+import net.sammmmy1628.blastfromthepast.api.animation.AdvancedKeyframeAnimations;
+import net.sammmmy1628.blastfromthepast.entity.animation.BabyPsychoBearAnimation;
 import net.sammmmy1628.blastfromthepast.entity.living.PsychoBearEntity;
 
 public class BabyPsychoBearModel extends HierarchicalModel<PsychoBearEntity>
@@ -90,6 +92,8 @@ public class BabyPsychoBearModel extends HierarchicalModel<PsychoBearEntity>
 	public void setupAnim(PsychoBearEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch)
 	{
 		this.root().getAllParts().forEach(ModelPart::resetPose);
+		AdvancedKeyframeAnimations.animate(this, entity.idleAnimationState, BabyPsychoBearAnimation.IDLE, ageInTicks);
+		AdvancedKeyframeAnimations.animateWalk(this, entity.walkAnimationState, BabyPsychoBearAnimation.WALK, ageInTicks, limbSwing, limbSwingAmount, 1.0F, 1.0F);
 	}
 
 	@Override
