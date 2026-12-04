@@ -1,6 +1,5 @@
 package net.sammmmy1628.blastfromthepast.entity;
 
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -24,12 +23,12 @@ public class BFTPEntities
                     .sized(0.25F, 0.25F)
                     .clientTrackingRange(4)
                     .updateInterval(10)
-                    .build(ResourceLocation.fromNamespaceAndPath(BlastFromThePast.MOD_ID, "thrown_snowdo_egg").toString()));
+                    .build(BlastFromThePast.location("thrown_snowdo_egg").toString()));
 
     public static final RegistryObject<EntityType<SnowdoEntity>> SNOWDO =
             ENTITY_TYPES.register("snowdo", () -> EntityType.Builder.of(SnowdoEntity::new, MobCategory.CREATURE)
                     .sized(1.0f, 1.0f)
-                    .build(ResourceLocation.fromNamespaceAndPath(BlastFromThePast.MOD_ID, "snowdo").toString()));
+                    .build(BlastFromThePast.location("snowdo").toString()));
     
     public static final RegistryObject<EntityType<FrostomperEntity>> FROSTOMPER = registerEntity("frostomper", createBuilder(FrostomperEntity::new, MobCategory.CREATURE).sized(3.0F, 4.375F));
 

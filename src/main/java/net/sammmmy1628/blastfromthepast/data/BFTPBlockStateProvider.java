@@ -5,15 +5,13 @@ import com.teamabnormals.blueprint.core.data.client.BlueprintItemModelProvider;
 
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraftforge.client.model.generators.ConfiguredModel;
 import net.minecraftforge.client.model.generators.ModelFile;
 import net.minecraftforge.common.data.ExistingFileHelper;
-import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.sammmmy1628.blastfromthepast.BlastFromThePast;
 import net.sammmmy1628.blastfromthepast.block.BFTPBlocks;
@@ -37,61 +35,56 @@ public class BFTPBlockStateProvider extends BlueprintBlockStateProvider
 		this.hangingSignBlocks(BFTPBlocks.STRIPPED_CEDAR_LOG, BFTPBlocks.CEDAR_HANGING_SIGN, BFTPBlocks.CEDAR_WALL_HANGING_SIGN);
 		this.crossBlock(BFTPBlocks.CEDAR_SAPLING);
         this.simpleBlock(BFTPBlocks.CEDAR_CONE.get(), this.models().getExistingFile(this.modLoc("block/cedar_cone")));
+        this.blockItem(BFTPBlocks.CEDAR_CONE);
 
 		//gelimelon;
 		this.cubeBottomTopBlock(BFTPBlocks.GELIMELON);
-       	this.makeGelimelonCrop((CropBlock) BFTPBlocks.GELIMELON_STEM.get(), "gelimelon_stem", "gelimelon_stem");
+       	this.cropBlock(BFTPBlocks.GELIMELON_STEM.get(), GelimelonStemBlock.AGE);
 
 		//chilly;
 		this.block(BFTPBlocks.CHILLY_MOSS);
+		this.crossBlock(BFTPBlocks.CHILLY_MOSS_SPROUTS);
 
 		//glacial grass;
 		this.crossBlock(BFTPBlocks.GLACIAL_GRASS);
 		this.doubleCrossBlock(BFTPBlocks.TALL_GLACIAL_GRASS);
 
-		ResourceLocation name = ForgeRegistries.BLOCKS.getKey(BFTPBlocks.GLACIAL_GRASS_BLOCK.get());
+		ResourceLocation name = BlueprintItemModelProvider.key(BFTPBlocks.GLACIAL_GRASS_BLOCK.get());
 		this.cubeBottomTopBlock(BFTPBlocks.GLACIAL_GRASS_BLOCK, prefix("block/", suffix(name, "_side")), prefix("block/", ResourceLocation.parse("dirt")), prefix("block/", suffix(name, "_top")));
 
 		//flowers;
 		this.crossBlock(BFTPBlocks.SILENE_STENOPHYLLA);
 	}
 
-	public void makeGelimelonCrop(CropBlock block, String modelName, String textureName)
+	public void cropBlock(Block block, IntegerProperty ageProperty)
 	{
+		String name = name(block);
 		this.getVariantBuilder(block).forAllStates(state ->
 		{
-			int i = state.getValue(GelimelonStemBlock.AGE);
-			ModelFile model = this.models().cross(modelName + "_stage" + i, modLoc("block/" + textureName + "_stage" + i)).renderType("cutout");
+			int age = state.getValue(ageProperty);
+			ModelFile model = this.models().cross(name + "_stage" + age, modLoc("block/" + name + "_stage" + age)).renderType("cutout");
 			return ConfiguredModel.builder().modelFile(model).build();
 		});
 	}
 
 	public void doubleCrossBlock(RegistryObject<Block> cross)
 	{
-		ResourceLocation location = this.blockTexture(cross.get());
-		String name = name(cross.get());
+		Block block = cross.get();
+		ResourceLocation location = this.blockTexture(block);
+		String name = name(block);
 		ModelFile lower = this.models().cross(name + "_bottom", suffix(location, "_bottom")).renderType("cutout");
 		ModelFile upper = this.models().cross(name + "_top", suffix(location, "_top")).renderType("cutout");
 
-		this.getVariantBuilder(cross.get()).partialState().with(DoublePlantBlock.HALF, DoubleBlockHalf.LOWER).modelForState().modelFile(lower).addModel().partialState().with(DoublePlantBlock.HALF, DoubleBlockHalf.UPPER).modelForState().modelFile(upper).addModel();
-
-		this.generatedItem(cross.get(), "_top", "block");
+		this.getVariantBuilder(block).partialState().with(DoublePlantBlock.HALF, DoubleBlockHalf.LOWER).modelForState().modelFile(lower).addModel().partialState().with(DoublePlantBlock.HALF, DoubleBlockHalf.UPPER).modelForState().modelFile(upper).addModel();
+		this.generatedItem(block, prefix("block" + "/", suffix(BlueprintItemModelProvider.key(block), "_top")));
 	}
 
-	public void generatedItem(ItemLike item, String name, String type)
-	{
-		this.generatedItem(item, name, item, type);
-	}
-
-	public void generatedItem(ItemLike item, String name, ItemLike texture, String type)
-	{
-		this.generatedItem(item, prefix(type + "/", suffix(BlueprintItemModelProvider.key(texture), name)));
-	}
-
+	//modified version of super method with renderType;
 	@Override
 	public void crossBlock(RegistryObject<Block> cross)
 	{
-		this.simpleBlock(cross.get(), this.models().cross(name(cross.get()), blockTexture(cross.get())).renderType("cutout"));
-		this.generatedItem(cross.get(), "block");
+		Block block = cross.get();
+		this.simpleBlock(block, this.models().cross(name(block), this.blockTexture(block)).renderType("cutout"));
+		this.generatedItem(block, "block");
 	}
 }

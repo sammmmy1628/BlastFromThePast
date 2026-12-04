@@ -12,7 +12,6 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.sammmmy1628.blastfromthepast.BlastFromThePast;
 import net.sammmmy1628.blastfromthepast.api.animation.AdvancedKeyframeAnimations;
@@ -22,7 +21,7 @@ import net.sammmmy1628.blastfromthepast.entity.living.FrostomperEntity;
 
 public class FrostomperModel extends HierarchicalModel<FrostomperEntity>
 {
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(BlastFromThePast.MOD_ID, "frostomper"), "main");
+	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(BlastFromThePast.location("frostomper"), "main");
 	public final ModelPart root;
 	public final ModelPart frostomper;
 	public final ModelPart body;

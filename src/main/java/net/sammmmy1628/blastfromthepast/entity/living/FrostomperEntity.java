@@ -1,32 +1,23 @@
 package net.sammmmy1628.blastfromthepast.entity.living;
 
-import net.minecraft.Util;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.AgeableMob;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.sammmmy1628.blastfromthepast.api.ai.goal.LookAtTargetGoal;
 import net.sammmmy1628.blastfromthepast.api.ai.goal.MoveToTargetGoal;
-import net.sammmmy1628.blastfromthepast.api.ai.navigation.NoSpinGroundPathNavigation;
 import net.sammmmy1628.blastfromthepast.api.animation.AdvancedAnimationState;
 import net.sammmmy1628.blastfromthepast.api.util.CommonUtil;
-import net.sammmmy1628.blastfromthepast.block.BFTPBlocks;
-import net.sammmmy1628.blastfromthepast.entity.BFTPEntities;
-import net.sammmmy1628.blastfromthepast.entity.ai.control.FrostomperMoveControl;
-import net.sammmmy1628.blastfromthepast.entity.ai.goal.AnimalEatBlockGoal;
 
 public class FrostomperEntity extends AbstractBFTPAnimal
 {
@@ -43,13 +34,10 @@ public class FrostomperEntity extends AbstractBFTPAnimal
 	public final AdvancedAnimationState tailAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState trumpetAnimationState = new AdvancedAnimationState(this);
 	
-	public AmbientType ambientType;
-	public int ambientTick;
-	
 	public FrostomperEntity(EntityType<? extends TamableAnimal> pEntityType, Level pLevel) 
 	{
 		super(pEntityType, pLevel);
-		this.moveControl = new FrostomperMoveControl(this);
+		//this.moveControl = new FrostomperMoveControl(this);
 	}
 	
     public static AttributeSupplier.Builder createAttributes()
@@ -67,14 +55,8 @@ public class FrostomperEntity extends AbstractBFTPAnimal
     {
     	this.goalSelector.addGoal(9, new MoveToTargetGoal<>(this));
     	this.goalSelector.addGoal(9, new LookAtTargetGoal<>(this));
-    	this.goalSelector.addGoal(10, new AnimalEatBlockGoal(this, t -> t.is(BFTPBlocks.GELIMELON.get()), 20, 1.2F));
-    	/*this.goalSelector.addGoal(12, new RandomLookAroundGoal(this));
-    	this.goalSelector.addGoal(0, new FrostomperStompGoal(this));
-    	this.goalSelector.addGoal(0, new FrostomperFlingGoal(this));
-    	this.goalSelector.addGoal(0, new FrostomperCrushGoal(this));
-    	this.goalSelector.addGoal(8, new FrostomperChargeGoal(this));
-        this.goalSelector.addGoal(7, new AnimalFollowParentGoal(this, 1.0D));
-        this.goalSelector.addGoal(8, new BabyPanicGoal(this, 1.2D));*/
+    	this.goalSelector.addGoal(10, new RandomLookAroundGoal(this));
+    	this.goalSelector.addGoal(10, new WaterAvoidingRandomStrollGoal(this, 1.0F));
     	this.targetSelector.addGoal(0, new HurtByTargetGoal(this).setAlertOthers());
     }
     
@@ -109,21 +91,15 @@ public class FrostomperEntity extends AbstractBFTPAnimal
     }
     
     @Override
-    public boolean canMoveToTarget() 
+    public InteractionResult mobInteract(Player pPlayer, InteractionHand pHand)
     {
-    	return super.canMoveToTarget() && !this.isBaby();
+    	return super.mobInteract(pPlayer, pHand);
     }
     
     @Override
-    public boolean canLookAtTarget()
+    public float getBabyMaxHealth()
     {
-    	return super.canLookAtTarget() && !this.isBaby();
-    }
-    
-    @Override
-    protected PathNavigation createNavigation(Level pLevel)
-    {
-    	return new NoSpinGroundPathNavigation(this, pLevel);
+    	return 30.0F;
     }
     
     @Override
@@ -132,37 +108,6 @@ public class FrostomperEntity extends AbstractBFTPAnimal
         float f = Math.min(pPartialTick * 8.0F, 1.0F);
         this.walkAnimation.update(f, 0.4F);
     }
-    
-	@Override
-	public AgeableMob getBreedOffspring(ServerLevel pLevel, AgeableMob pOtherParent) 
-	{
-		FrostomperEntity baby = BFTPEntities.FROSTOMPER.get().create(pLevel);
-		baby.getAttribute(Attributes.MAX_HEALTH).setBaseValue(30.0F);
-		baby.setHealth(baby.getMaxHealth());
-		return baby;
-	}
-    
-    @Override
-    public InteractionResult mobInteract(Player pPlayer, InteractionHand pHand)
-    {
-    	return super.mobInteract(pPlayer, pHand);
-    }
-	
-	@Override
-	public boolean isAlliedTo(Entity pEntity) 
-	{
-		return super.isAlliedTo(pEntity) || pEntity instanceof FrostomperEntity;
-	}
-	
-	@Override
-	protected void doPush(Entity pEntity)
-	{
-		if(pEntity instanceof FrostomperEntity)
-		{
-			return;
-		}
-		super.doPush(pEntity);
-	}
 	
 	public int getDirectionalStompAnimation(LivingEntity target)
 	{
@@ -192,24 +137,5 @@ public class FrostomperEntity extends AbstractBFTPAnimal
 			forwards = 1.0D;
 		}
 		return CommonUtil.getViewVector(this.position(), 0.0F, this.getYRot(), left, 0.0D, forwards);
-	}
-	
-	public static enum AmbientType
-	{
-		EARS(21),
-		TAIL(25),
-		TRUMPET(30);
-		
-		int tick;
-		
-		private AmbientType(int tick) 
-		{
-			this.tick = tick;
-		}
-		
-		public static AmbientType getRandom(RandomSource random)
-		{
-			return Util.getRandom(AmbientType.values(), random);
-		}
 	}
 }

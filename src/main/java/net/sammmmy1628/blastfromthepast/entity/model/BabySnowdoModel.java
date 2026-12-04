@@ -16,7 +16,6 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.AnimationState;
 import net.sammmmy1628.blastfromthepast.BlastFromThePast;
 import net.sammmmy1628.blastfromthepast.entity.animation.BabySnowdoAnimation;
@@ -24,7 +23,7 @@ import net.sammmmy1628.blastfromthepast.entity.living.SnowdoEntity;
 
 public class BabySnowdoModel<T extends SnowdoEntity> extends HierarchicalModel<T> {
 
-    public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(BlastFromThePast.MOD_ID, "baby_snowdo"), "main");
+    public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(BlastFromThePast.location("baby_snowdo"), "main");
 
     private final ModelPart root;
     private final ModelPart baby;

@@ -6,14 +6,20 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.AgeableMob;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.fluids.FluidType;
+import net.sammmmy1628.blastfromthepast.api.ai.navigation.NoSpinGroundPathNavigation;
 import net.sammmmy1628.blastfromthepast.api.entity.animatable.AbstractAnimatableAnimal;
 import net.sammmmy1628.blastfromthepast.api.util.AnimalUtil;
 
@@ -45,6 +51,48 @@ public abstract class AbstractBFTPAnimal extends AbstractAnimatableAnimal
 		if(this.getMoveType() == MoveType.WATER)
 		{
 			AnimalUtil.handleAirSupply(this, i);
+		}
+	}
+	
+	@Override
+	public AgeableMob getBreedOffspring(ServerLevel pLevel, AgeableMob pOtherParent)
+	{
+		AgeableMob baby = (AgeableMob) this.getType().create(pLevel);
+		baby.getAttribute(Attributes.MAX_HEALTH).setBaseValue(this.getBabyMaxHealth());
+		baby.setHealth(baby.getMaxHealth());
+		return baby;
+	}
+    
+    @Override
+    public boolean canMoveToTarget() 
+    {
+    	return !this.isBaby();
+    }
+    
+    @Override
+    public boolean canLookAtTarget()
+    {
+    	return !this.isBaby();
+    }
+    
+    @Override
+    protected PathNavigation createNavigation(Level pLevel)
+    {
+    	return new NoSpinGroundPathNavigation(this, pLevel);
+    }
+    
+    @Override
+    public boolean isAlliedTo(Entity pEntity)
+    {
+    	return super.isAlliedTo(pEntity) || pEntity.getType() == this.getType();
+    }
+	
+	@Override
+	protected void doPush(Entity pEntity)
+	{
+		if(pEntity.getType() != this.getType())
+		{
+			super.doPush(pEntity);
 		}
 	}
 
@@ -121,6 +169,8 @@ public abstract class AbstractBFTPAnimal extends AbstractAnimatableAnimal
 		super.readAdditionalSaveData(pCompound);
 		this.setCommand(pCompound.getInt("Command"));
 	}
+	
+	public abstract float getBabyMaxHealth();
 	
 	public void onEat(BlockPos pos)
 	{

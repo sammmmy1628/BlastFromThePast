@@ -9,7 +9,6 @@ import net.minecraft.world.item.SpawnEggItem;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import net.minecraftforge.registries.RegistryObject;
 import net.sammmmy1628.blastfromthepast.BlastFromThePast;
-import net.sammmmy1628.blastfromthepast.block.BFTPBlocks;
 import net.sammmmy1628.blastfromthepast.item.BFTPItems;
 
 public class BFTPItemModelProvider extends BlueprintItemModelProvider
@@ -22,7 +21,8 @@ public class BFTPItemModelProvider extends BlueprintItemModelProvider
 	@Override
 	protected void registerModels()
 	{
-		this.item(BFTPBlocks.CEDAR_CONE, "generated");
+		this.item(BFTPItems.GELIMELON_SEEDS, "generated");
+		//this.item(BFTPBlocks.CEDAR_CONE, "generated");
 		for(RegistryObject<Item> item : BFTPItems.ITEMS.getEntries()) 
 		{
 			if(item.get() instanceof SpawnEggItem spawnEgg)

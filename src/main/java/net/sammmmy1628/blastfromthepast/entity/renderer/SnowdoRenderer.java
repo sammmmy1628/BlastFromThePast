@@ -14,9 +14,9 @@ import net.sammmmy1628.blastfromthepast.entity.model.SnowdoModel;
 
 public class SnowdoRenderer extends MobRenderer<SnowdoEntity, EntityModel<SnowdoEntity>> {
 
-    private static final ResourceLocation SNOWDO_LOCATION = ResourceLocation.fromNamespaceAndPath(BlastFromThePast.MOD_ID, "textures/entity/snowdo.png");
-    private static final ResourceLocation SNOWDO_SHEARED_LOCATION = ResourceLocation.fromNamespaceAndPath(BlastFromThePast.MOD_ID, "textures/entity/snowdo_shaved.png");
-    private static final ResourceLocation SNOWDO_BABY_LOCATION = ResourceLocation.fromNamespaceAndPath(BlastFromThePast.MOD_ID, "textures/entity/snowdo_baby.png");
+    private static final ResourceLocation SNOWDO_LOCATION = BlastFromThePast.location( "textures/entity/snowdo.png");
+    private static final ResourceLocation SNOWDO_SHEARED_LOCATION = BlastFromThePast.location( "textures/entity/snowdo_shaved.png");
+    private static final ResourceLocation SNOWDO_BABY_LOCATION = BlastFromThePast.location( "textures/entity/snowdo_baby.png");
 
     private final EntityModel<SnowdoEntity> adultModel;
     private final EntityModel<SnowdoEntity> babyModel;

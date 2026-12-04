@@ -1,6 +1,5 @@
 package net.sammmmy1628.blastfromthepast.network;
 
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.NetworkRegistry;
@@ -11,7 +10,7 @@ import net.sammmmy1628.blastfromthepast.BlastFromThePast;
 public class BFTPNetwork 
 {
 	public static final String PROTOCOL_VERSION = "1";
-	public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(ResourceLocation.fromNamespaceAndPath(BlastFromThePast.MOD_ID, BlastFromThePast.MOD_ID), () -> PROTOCOL_VERSION, PROTOCOL_VERSION::equals, PROTOCOL_VERSION::equals);
+	public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(BlastFromThePast.location(BlastFromThePast.MOD_ID), () -> PROTOCOL_VERSION, PROTOCOL_VERSION::equals, PROTOCOL_VERSION::equals);
 	
 	public static void registerMessages()
 	{
