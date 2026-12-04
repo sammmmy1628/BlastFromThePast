@@ -18,6 +18,7 @@ public class CrownocerosModel extends HierarchicalModel<CrownocerosEntity>
 {
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(BlastFromThePast.location("crownoceros"), "main");
 
+	public final ModelPart root;
 	public final ModelPart Crownoceros;
 	public final ModelPart Body;
 	public final ModelPart Head;
@@ -32,7 +33,8 @@ public class CrownocerosModel extends HierarchicalModel<CrownocerosEntity>
 
 	public CrownocerosModel(ModelPart root)
 	{
-		this.Crownoceros = root.getChild("Crownoceros");
+		this.root = root.getChild("root");
+		this.Crownoceros = this.root.getChild("Crownoceros");
 		this.Body = this.Crownoceros.getChild("Body");
 		this.Head = this.Body.getChild("Head");
 		this.horn_exotic = this.Head.getChild("horn_exotic");
@@ -50,7 +52,9 @@ public class CrownocerosModel extends HierarchicalModel<CrownocerosEntity>
 		MeshDefinition meshdefinition = new MeshDefinition();
 		PartDefinition partdefinition = meshdefinition.getRoot();
 
-		PartDefinition Crownoceros = partdefinition.addOrReplaceChild("Crownoceros", CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, -2.0F));
+		PartDefinition root = partdefinition.addOrReplaceChild("root", CubeListBuilder.create(), PartPose.offset(0.0F, 24.0F, 0.0F));
+
+		PartDefinition Crownoceros = root.addOrReplaceChild("Crownoceros", CubeListBuilder.create(), PartPose.offset(0.0F, -24.0F, -2.0F));
 
 		PartDefinition Body = Crownoceros.addOrReplaceChild("Body", CubeListBuilder.create().texOffs(0, 0).addBox(-11.0F, -17.0F, -20.0F, 22.0F, 30.0F, 25.0F, new CubeDeformation(0.001F))
 		.texOffs(137, 32).addBox(-11.0F, 13.0F, -20.0F, 22.0F, 3.0F, 25.0F, new CubeDeformation(0.001F))
@@ -112,12 +116,12 @@ public class CrownocerosModel extends HierarchicalModel<CrownocerosEntity>
 	@Override
 	public ModelPart root()
 	{
-		return this.Crownoceros;
+		return this.root;
 	}
 
 	@Override
 	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha)
 	{
-		Crownoceros.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+		root.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
 	}
 }

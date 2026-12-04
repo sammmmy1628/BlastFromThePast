@@ -18,6 +18,7 @@ public class SpeartoothTigerModel extends HierarchicalModel<SpeartoothTigerEntit
 {
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(BlastFromThePast.location("speartooth_tiger"), "main");
 
+	public final ModelPart root;
 	public final ModelPart spearkitty;
 	public final ModelPart body;
 	public final ModelPart head;
@@ -35,7 +36,8 @@ public class SpeartoothTigerModel extends HierarchicalModel<SpeartoothTigerEntit
 
 	public SpeartoothTigerModel(ModelPart root)
 	{
-		this.spearkitty = root.getChild("spearkitty");
+		this.root = root.getChild("root");
+		this.spearkitty = this.root.getChild("spearkitty");
 		this.body = this.spearkitty.getChild("body");
 		this.head = this.body.getChild("head");
 		this.jaw = this.head.getChild("jaw");
@@ -56,7 +58,9 @@ public class SpeartoothTigerModel extends HierarchicalModel<SpeartoothTigerEntit
 		MeshDefinition meshdefinition = new MeshDefinition();
 		PartDefinition partdefinition = meshdefinition.getRoot();
 
-		PartDefinition spearkitty = partdefinition.addOrReplaceChild("spearkitty", CubeListBuilder.create(), PartPose.offset(0.0F, 24.0F, 0.0F));
+		PartDefinition root = partdefinition.addOrReplaceChild("root", CubeListBuilder.create(), PartPose.offset(0.0F, 24.0F, 0.0F));
+
+		PartDefinition spearkitty = root.addOrReplaceChild("spearkitty", CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 0.0F));
 
 		PartDefinition body = spearkitty.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-5.0F, -8.0F, -9.0F, 10.0F, 13.0F, 12.0F, new CubeDeformation(0.0F))
 		.texOffs(66, 43).addBox(-5.5F, -9.0F, -9.5F, 11.0F, 16.0F, 12.0F, new CubeDeformation(0.0F))
@@ -122,12 +126,12 @@ public class SpeartoothTigerModel extends HierarchicalModel<SpeartoothTigerEntit
 	@Override
 	public ModelPart root()
 	{
-		return this.spearkitty;
+		return this.root;
 	}
 
 	@Override
 	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha)
 	{
-		spearkitty.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+		root.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
 	}
 }

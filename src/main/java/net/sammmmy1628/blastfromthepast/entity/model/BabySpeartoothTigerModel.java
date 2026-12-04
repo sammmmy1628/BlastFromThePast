@@ -18,6 +18,7 @@ public class BabySpeartoothTigerModel extends HierarchicalModel<SpeartoothTigerE
 {
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(BlastFromThePast.location("baby_speartooth_tiger"), "main");
 
+	public final ModelPart root;
 	public final ModelPart kitty;
 	public final ModelPart body;
 	public final ModelPart head;
@@ -31,7 +32,8 @@ public class BabySpeartoothTigerModel extends HierarchicalModel<SpeartoothTigerE
 
 	public BabySpeartoothTigerModel(ModelPart root)
 	{
-		this.kitty = root.getChild("kitty");
+		this.root = root.getChild("root");
+		this.kitty = this.root.getChild("kitty");
 		this.body = this.kitty.getChild("body");
 		this.head = this.body.getChild("head");
 		this.left_ear = this.head.getChild("left_ear");
@@ -48,7 +50,9 @@ public class BabySpeartoothTigerModel extends HierarchicalModel<SpeartoothTigerE
 		MeshDefinition meshdefinition = new MeshDefinition();
 		PartDefinition partdefinition = meshdefinition.getRoot();
 
-		PartDefinition kitty = partdefinition.addOrReplaceChild("kitty", CubeListBuilder.create(), PartPose.offset(0.0F, 16.0F, 0.0F));
+		PartDefinition root = partdefinition.addOrReplaceChild("root", CubeListBuilder.create(), PartPose.offset(0.0F, 24.0F, 0.0F));
+
+		PartDefinition kitty = root.addOrReplaceChild("kitty", CubeListBuilder.create(), PartPose.offset(0.0F, -8.0F, 0.0F));
 
 		PartDefinition body = kitty.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-4.5F, -3.0F, -6.0F, 9.0F, 7.0F, 13.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, -0.5F));
 
@@ -88,12 +92,12 @@ public class BabySpeartoothTigerModel extends HierarchicalModel<SpeartoothTigerE
 	@Override
 	public ModelPart root()
 	{
-		return this.kitty;
+		return this.root;
 	}
 
 	@Override
 	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha)
 	{
-		kitty.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+		root.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
 	}
 }

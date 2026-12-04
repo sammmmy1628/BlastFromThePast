@@ -19,6 +19,7 @@ public class MothroraModel extends HierarchicalModel<MothroraEntity>
 {
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(BlastFromThePast.location("mothrora"), "main");
 
+	public final ModelPart root;
 	public final ModelPart body;
 	public final ModelPart abdomen;
 	public final ModelPart head;
@@ -37,7 +38,8 @@ public class MothroraModel extends HierarchicalModel<MothroraEntity>
 
 	public MothroraModel(ModelPart root)
 	{
-		this.body = root.getChild("body");
+		this.root = root.getChild("root");
+		this.body = this.root.getChild("body");
 		this.abdomen = this.body.getChild("abdomen");
 		this.head = this.body.getChild("head");
 		this.right_antennae = this.head.getChild("right_antennae");
@@ -59,7 +61,9 @@ public class MothroraModel extends HierarchicalModel<MothroraEntity>
 		MeshDefinition meshdefinition = new MeshDefinition();
 		PartDefinition partdefinition = meshdefinition.getRoot();
 
-		PartDefinition body = partdefinition.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 13).addBox(-2.0F, -2.0F, -2.0F, 4.0F, 4.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 21.0F, -2.25F));
+		PartDefinition root = partdefinition.addOrReplaceChild("root", CubeListBuilder.create(), PartPose.offset(0.0F, 24.0F, 0.0F));
+
+		PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 13).addBox(-2.0F, -2.0F, -2.0F, 4.0F, 4.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -3.0F, -2.25F));
 
 		body.addOrReplaceChild("abdomen", CubeListBuilder.create().texOffs(16, 13).addBox(-1.5F, -1.5F, 0.0F, 3.0F, 3.0F, 5.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.5F, 2.0F));
 
@@ -102,12 +106,12 @@ public class MothroraModel extends HierarchicalModel<MothroraEntity>
 	@Override
 	public ModelPart root()
 	{
-		return this.body;
+		return this.root;
 	}
 
 	@Override
 	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha)
 	{
-		body.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+		root.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
 	}
 }

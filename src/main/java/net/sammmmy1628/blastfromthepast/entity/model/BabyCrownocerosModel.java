@@ -1,5 +1,4 @@
 package net.sammmmy1628.blastfromthepast.entity.model;
-
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
@@ -19,6 +18,7 @@ public class BabyCrownocerosModel extends HierarchicalModel<CrownocerosEntity>
 {
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(BlastFromThePast.location("baby_crownoceros"), "main");
 
+	public final ModelPart root;
 	public final ModelPart baby_crowno;
 	public final ModelPart body;
 	public final ModelPart tail;
@@ -32,7 +32,8 @@ public class BabyCrownocerosModel extends HierarchicalModel<CrownocerosEntity>
 
 	public BabyCrownocerosModel(ModelPart root)
 	{
-		this.baby_crowno = root.getChild("baby_crowno");
+		this.root = root.getChild("root");
+		this.baby_crowno = this.root.getChild("baby_crowno");
 		this.body = this.baby_crowno.getChild("body");
 		this.tail = this.body.getChild("tail");
 		this.head = this.body.getChild("head");
@@ -49,7 +50,9 @@ public class BabyCrownocerosModel extends HierarchicalModel<CrownocerosEntity>
 		MeshDefinition meshdefinition = new MeshDefinition();
 		PartDefinition partdefinition = meshdefinition.getRoot();
 
-		PartDefinition baby_crowno = partdefinition.addOrReplaceChild("baby_crowno", CubeListBuilder.create(), PartPose.offset(0.0F, 24.0F, 0.0F));
+		PartDefinition root = partdefinition.addOrReplaceChild("root", CubeListBuilder.create(), PartPose.offset(0.0F, 24.0F, 0.0F));
+
+		PartDefinition baby_crowno = root.addOrReplaceChild("baby_crowno", CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 0.0F));
 
 		PartDefinition body = baby_crowno.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-4.0F, -5.0F, -7.0F, 8.0F, 9.0F, 14.0F, new CubeDeformation(0.0F))
 		.texOffs(30, 33).addBox(0.0F, -7.0F, -3.0F, 0.0F, 2.0F, 9.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -10.0F, 0.0F));
@@ -84,12 +87,12 @@ public class BabyCrownocerosModel extends HierarchicalModel<CrownocerosEntity>
 	@Override
 	public ModelPart root()
 	{
-		return this.baby_crowno;
+		return this.root;
 	}
 
 	@Override
 	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha)
 	{
-		baby_crowno.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+		root.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
 	}
 }

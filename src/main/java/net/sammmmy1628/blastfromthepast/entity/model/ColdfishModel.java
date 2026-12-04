@@ -18,6 +18,7 @@ public class ColdfishModel extends HierarchicalModel<ColdfishEntity>
 {
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(BlastFromThePast.location("coldfish"), "main");
 
+	public final ModelPart root;
 	public final ModelPart body;
 	public final ModelPart tail;
 	public final ModelPart tail_fin;
@@ -28,7 +29,8 @@ public class ColdfishModel extends HierarchicalModel<ColdfishEntity>
 
 	public ColdfishModel(ModelPart root)
 	{
-		this.body = root.getChild("body");
+		this.root = root.getChild("root");
+		this.body = this.root.getChild("body");
 		this.tail = this.body.getChild("tail");
 		this.tail_fin = this.tail.getChild("tail_fin");
 		this.left_fin = this.body.getChild("left_fin");
@@ -42,12 +44,14 @@ public class ColdfishModel extends HierarchicalModel<ColdfishEntity>
 		MeshDefinition meshdefinition = new MeshDefinition();
 		PartDefinition partdefinition = meshdefinition.getRoot();
 
-		PartDefinition body = partdefinition.addOrReplaceChild("body", CubeListBuilder.create().texOffs(36, 10).mirror().addBox(2.5F, -1.25F, -6.5F, 2.0F, 0.0F, 7.0F, new CubeDeformation(0.0F)).mirror(false)
+		PartDefinition root = partdefinition.addOrReplaceChild("root", CubeListBuilder.create(), PartPose.offset(0.0F, 24.0F, 0.0F));
+
+		PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(36, 10).mirror().addBox(2.5F, -1.25F, -6.5F, 2.0F, 0.0F, 7.0F, new CubeDeformation(0.0F)).mirror(false)
 		.texOffs(36, 10).addBox(-4.5F, -1.25F, -6.5F, 2.0F, 0.0F, 7.0F, new CubeDeformation(0.0F))
 		.texOffs(0, 41).addBox(0.0F, -7.25F, -3.5F, 0.0F, 4.0F, 6.0F, new CubeDeformation(0.0F))
 		.texOffs(0, 0).addBox(-2.5F, -3.25F, -6.5F, 5.0F, 6.0F, 13.0F, new CubeDeformation(0.0F))
 		.texOffs(46, 22).addBox(0.0F, -5.25F, 4.5F, 0.0F, 3.0F, 4.0F, new CubeDeformation(0.0F))
-		.texOffs(38, 46).addBox(0.0F, 1.75F, 4.5F, 0.0F, 3.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 21.25F, 0.5F));
+		.texOffs(38, 46).addBox(0.0F, 1.75F, 4.5F, 0.0F, 3.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -2.75F, 0.5F));
 
 		body.addOrReplaceChild("cube_r1", CubeListBuilder.create().texOffs(24, 19).addBox(0.0F, -2.0F, 0.0F, 0.0F, 2.0F, 11.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-2.0F, -3.25F, -6.5F, 0.0F, 0.0F, -0.7854F));
 
@@ -90,12 +94,12 @@ public class ColdfishModel extends HierarchicalModel<ColdfishEntity>
 	@Override
 	public ModelPart root()
 	{
-		return this.body;
+		return this.root;
 	}
 
 	@Override
 	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha)
 	{
-		body.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+		root.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
 	}
 }

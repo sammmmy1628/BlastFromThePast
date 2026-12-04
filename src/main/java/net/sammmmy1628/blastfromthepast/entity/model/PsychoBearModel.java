@@ -18,6 +18,7 @@ public class PsychoBearModel extends HierarchicalModel<PsychoBearEntity>
 {
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(BlastFromThePast.location("psycho_bear"), "main");
 
+	public final ModelPart root;
 	public final ModelPart psycho_bear;
 	public final ModelPart body_arms;
 	public final ModelPart body;
@@ -37,7 +38,8 @@ public class PsychoBearModel extends HierarchicalModel<PsychoBearEntity>
 
 	public PsychoBearModel(ModelPart root)
 	{
-		this.psycho_bear = root.getChild("psycho_bear");
+		this.root = root.getChild("root");
+		this.psycho_bear = this.root.getChild("psycho_bear");
 		this.body_arms = this.psycho_bear.getChild("body_arms");
 		this.body = this.body_arms.getChild("body");
 		this.head = this.body.getChild("head");
@@ -60,7 +62,9 @@ public class PsychoBearModel extends HierarchicalModel<PsychoBearEntity>
 		MeshDefinition meshdefinition = new MeshDefinition();
 		PartDefinition partdefinition = meshdefinition.getRoot();
 
-		PartDefinition psycho_bear = partdefinition.addOrReplaceChild("psycho_bear", CubeListBuilder.create(), PartPose.offset(0.0F, 24.0F, 0.0F));
+		PartDefinition root = partdefinition.addOrReplaceChild("root", CubeListBuilder.create(), PartPose.offset(0.0F, 24.0F, 0.0F));
+
+		PartDefinition psycho_bear = root.addOrReplaceChild("psycho_bear", CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 0.0F));
 
 		PartDefinition body_arms = psycho_bear.addOrReplaceChild("body_arms", CubeListBuilder.create(), PartPose.offset(0.0F, -11.0F, 10.0F));
 
@@ -130,12 +134,12 @@ public class PsychoBearModel extends HierarchicalModel<PsychoBearEntity>
 	@Override
 	public ModelPart root()
 	{
-		return this.psycho_bear;
+		return this.root;
 	}
 
 	@Override
 	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha)
 	{
-		psycho_bear.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+		root.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
 	}
 }

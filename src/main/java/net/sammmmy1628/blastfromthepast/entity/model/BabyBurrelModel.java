@@ -18,6 +18,7 @@ public class BabyBurrelModel extends HierarchicalModel<BurrelEntity>
 {
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(BlastFromThePast.location("baby_burrel"), "main");
 
+	public final ModelPart root;
 	public final ModelPart googoogaagaa;
 	public final ModelPart body;
 	public final ModelPart left_arm;
@@ -30,7 +31,8 @@ public class BabyBurrelModel extends HierarchicalModel<BurrelEntity>
 
 	public BabyBurrelModel(ModelPart root)
 	{
-		this.googoogaagaa = root.getChild("googoogaagaa");
+		this.root = root.getChild("root");
+		this.googoogaagaa = this.root.getChild("googoogaagaa");
 		this.body = this.googoogaagaa.getChild("body");
 		this.left_arm = this.body.getChild("left_arm");
 		this.right_arm = this.body.getChild("right_arm");
@@ -46,7 +48,9 @@ public class BabyBurrelModel extends HierarchicalModel<BurrelEntity>
 		MeshDefinition meshdefinition = new MeshDefinition();
 		PartDefinition partdefinition = meshdefinition.getRoot();
 
-		PartDefinition googoogaagaa = partdefinition.addOrReplaceChild("googoogaagaa", CubeListBuilder.create(), PartPose.offset(0.0F, 20.25F, 0.0F));
+		PartDefinition root = partdefinition.addOrReplaceChild("root", CubeListBuilder.create(), PartPose.offset(0.0F, 24.0F, 0.0F));
+
+		PartDefinition googoogaagaa = root.addOrReplaceChild("googoogaagaa", CubeListBuilder.create(), PartPose.offset(0.0F, -3.75F, 0.0F));
 
 		PartDefinition body = googoogaagaa.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-2.5F, -3.0F, -2.5F, 5.0F, 6.0F, 5.0F, new CubeDeformation(0.0F))
 		.texOffs(10, 19).addBox(-1.0F, -1.0F, -4.5F, 2.0F, 1.0F, 0.0F, new CubeDeformation(0.0F))
@@ -94,12 +98,12 @@ public class BabyBurrelModel extends HierarchicalModel<BurrelEntity>
 	@Override
 	public ModelPart root()
 	{
-		return this.googoogaagaa;
+		return this.root;
 	}
 
 	@Override
 	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha)
 	{
-		googoogaagaa.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+		root.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
 	}
 }

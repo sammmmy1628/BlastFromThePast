@@ -18,6 +18,7 @@ public class BurrelModel extends HierarchicalModel<BurrelEntity>
 {
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(BlastFromThePast.location("burrel"), "main");
 
+	public final ModelPart root;
 	public final ModelPart burrel;
 	public final ModelPart body;
 	public final ModelPart head;
@@ -34,7 +35,8 @@ public class BurrelModel extends HierarchicalModel<BurrelEntity>
 
 	public BurrelModel(ModelPart root)
 	{
-		this.burrel = root.getChild("burrel");
+		this.root = root.getChild("root");
+		this.burrel = this.root.getChild("burrel");
 		this.body = this.burrel.getChild("body");
 		this.head = this.body.getChild("head");
 		this.right_ear = this.head.getChild("right_ear");
@@ -54,7 +56,9 @@ public class BurrelModel extends HierarchicalModel<BurrelEntity>
 		MeshDefinition meshdefinition = new MeshDefinition();
 		PartDefinition partdefinition = meshdefinition.getRoot();
 
-		PartDefinition burrel = partdefinition.addOrReplaceChild("burrel", CubeListBuilder.create(), PartPose.offset(0.0F, 24.0F, 0.0F));
+		PartDefinition root = partdefinition.addOrReplaceChild("root", CubeListBuilder.create(), PartPose.offset(0.0F, 24.0F, 0.0F));
+
+		PartDefinition burrel = root.addOrReplaceChild("burrel", CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 0.0F));
 
 		PartDefinition body = burrel.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-2.5F, -3.0F, -4.0F, 5.0F, 4.0F, 6.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -4.0F, 1.5F));
 
@@ -103,12 +107,12 @@ public class BurrelModel extends HierarchicalModel<BurrelEntity>
 	@Override
 	public ModelPart root()
 	{
-		return this.burrel;
+		return this.root;
 	}
 
 	@Override
 	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha)
 	{
-		burrel.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+		root.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
 	}
 }

@@ -18,6 +18,7 @@ public class BabyGlacerosModel extends HierarchicalModel<GlacerosEntity>
 {
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(BlastFromThePast.location("baby_glaceros"), "main");
 
+	public final ModelPart root;
 	public final ModelPart fawn;
 	public final ModelPart body;
 	public final ModelPart neck;
@@ -29,7 +30,8 @@ public class BabyGlacerosModel extends HierarchicalModel<GlacerosEntity>
 
 	public BabyGlacerosModel(ModelPart root)
 	{
-		this.fawn = root.getChild("fawn");
+		this.root = root.getChild("root");
+		this.fawn = this.root.getChild("fawn");
 		this.body = this.fawn.getChild("body");
 		this.neck = this.body.getChild("neck");
 		this.tail = this.body.getChild("tail");
@@ -44,7 +46,9 @@ public class BabyGlacerosModel extends HierarchicalModel<GlacerosEntity>
 		MeshDefinition meshdefinition = new MeshDefinition();
 		PartDefinition partdefinition = meshdefinition.getRoot();
 
-		PartDefinition fawn = partdefinition.addOrReplaceChild("fawn", CubeListBuilder.create(), PartPose.offset(0.0F, 12.0F, 0.0F));
+		PartDefinition root = partdefinition.addOrReplaceChild("root", CubeListBuilder.create(), PartPose.offset(0.0F, 24.0F, 0.0F));
+
+		PartDefinition fawn = root.addOrReplaceChild("fawn", CubeListBuilder.create(), PartPose.offset(0.0F, -12.0F, 0.0F));
 
 		PartDefinition body = fawn.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-3.0F, -3.0F, -6.0F, 6.0F, 6.0F, 11.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.5F));
 
@@ -84,12 +88,12 @@ public class BabyGlacerosModel extends HierarchicalModel<GlacerosEntity>
 	@Override
 	public ModelPart root()
 	{
-		return this.fawn;
+		return this.root;
 	}
 
 	@Override
 	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha)
 	{
-		fawn.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+		root.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
 	}
 }

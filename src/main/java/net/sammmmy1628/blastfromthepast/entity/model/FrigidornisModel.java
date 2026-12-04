@@ -18,6 +18,7 @@ public class FrigidornisModel extends HierarchicalModel<FrigidornisEntity>
 {
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(BlastFromThePast.location("frigidornis"), "main");
 
+	public final ModelPart root;
 	public final ModelPart goofy_ahh_penguin;
 	public final ModelPart body;
 	public final ModelPart right_wing;
@@ -33,7 +34,8 @@ public class FrigidornisModel extends HierarchicalModel<FrigidornisEntity>
 
 	public FrigidornisModel(ModelPart root)
 	{
-		this.goofy_ahh_penguin = root.getChild("goofy_ahh_penguin");
+		this.root = root.getChild("root");
+		this.goofy_ahh_penguin = this.root.getChild("goofy_ahh_penguin");
 		this.body = this.goofy_ahh_penguin.getChild("body");
 		this.right_wing = this.body.getChild("right_wing");
 		this.left_wing = this.body.getChild("left_wing");
@@ -52,7 +54,9 @@ public class FrigidornisModel extends HierarchicalModel<FrigidornisEntity>
 		MeshDefinition meshdefinition = new MeshDefinition();
 		PartDefinition partdefinition = meshdefinition.getRoot();
 
-		PartDefinition goofy_ahh_penguin = partdefinition.addOrReplaceChild("goofy_ahh_penguin", CubeListBuilder.create(), PartPose.offset(0.0F, 13.0F, 0.0F));
+		PartDefinition root = partdefinition.addOrReplaceChild("root", CubeListBuilder.create(), PartPose.offset(0.0F, 24.0F, 0.0F));
+
+		PartDefinition goofy_ahh_penguin = root.addOrReplaceChild("goofy_ahh_penguin", CubeListBuilder.create(), PartPose.offset(0.0F, -11.0F, 0.0F));
 
 		PartDefinition body = goofy_ahh_penguin.addOrReplaceChild("body", CubeListBuilder.create().texOffs(35, 27).addBox(-1.5F, -3.75F, -4.5F, 3.0F, 4.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 5.0F, 1.0F));
 
@@ -98,12 +102,12 @@ public class FrigidornisModel extends HierarchicalModel<FrigidornisEntity>
 	@Override
 	public ModelPart root()
 	{
-		return this.goofy_ahh_penguin;
+		return this.root;
 	}
 
 	@Override
 	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha)
 	{
-		goofy_ahh_penguin.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+		root.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
 	}
 }

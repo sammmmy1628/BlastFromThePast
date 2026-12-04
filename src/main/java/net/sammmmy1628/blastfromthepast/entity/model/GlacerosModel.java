@@ -18,6 +18,7 @@ public class GlacerosModel extends HierarchicalModel<GlacerosEntity>
 {
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(BlastFromThePast.location("glaceros"), "main");
 
+	public final ModelPart root;
 	public final ModelPart deer;
 	public final ModelPart body;
 	public final ModelPart neck;
@@ -32,7 +33,8 @@ public class GlacerosModel extends HierarchicalModel<GlacerosEntity>
 
 	public GlacerosModel(ModelPart root)
 	{
-		this.deer = root.getChild("deer");
+		this.root = root.getChild("root");
+		this.deer = this.root.getChild("deer");
 		this.body = this.deer.getChild("body");
 		this.neck = this.body.getChild("neck");
 		this.left_horn = this.neck.getChild("left_horn");
@@ -50,7 +52,9 @@ public class GlacerosModel extends HierarchicalModel<GlacerosEntity>
 		MeshDefinition meshdefinition = new MeshDefinition();
 		PartDefinition partdefinition = meshdefinition.getRoot();
 
-		PartDefinition deer = partdefinition.addOrReplaceChild("deer", CubeListBuilder.create(), PartPose.offset(0.0F, 8.0F, -1.0F));
+		PartDefinition root = partdefinition.addOrReplaceChild("root", CubeListBuilder.create(), PartPose.offset(0.0F, 24.0F, 0.0F));
+
+		PartDefinition deer = root.addOrReplaceChild("deer", CubeListBuilder.create(), PartPose.offset(0.0F, -16.0F, -1.0F));
 
 		PartDefinition body = deer.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-5.0F, -5.0F, -10.0F, 10.0F, 10.0F, 19.0F, new CubeDeformation(0.0F))
 		.texOffs(0, 29).addBox(-5.0F, 5.0F, -10.0F, 10.0F, 3.0F, 19.0F, new CubeDeformation(0.0F))
@@ -139,12 +143,12 @@ public class GlacerosModel extends HierarchicalModel<GlacerosEntity>
 	@Override
 	public ModelPart root()
 	{
-		return this.deer;
+		return this.root;
 	}
 
 	@Override
 	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha)
 	{
-		deer.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+		root.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
 	}
 }

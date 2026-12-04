@@ -16,8 +16,9 @@ import net.sammmmy1628.blastfromthepast.entity.living.PsychoBearEntity;
 
 public class BabyPsychoBearModel extends HierarchicalModel<PsychoBearEntity>
 {
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(BlastFromThePast.location("baby_psychobear"), "main");
+	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(BlastFromThePast.location("baby_psycho_bear"), "main");
 
+	public final ModelPart root;
 	public final ModelPart behr;
 	public final ModelPart right_leg;
 	public final ModelPart left_leg;
@@ -30,7 +31,8 @@ public class BabyPsychoBearModel extends HierarchicalModel<PsychoBearEntity>
 
 	public BabyPsychoBearModel(ModelPart root)
 	{
-		this.behr = root.getChild("behr");
+		this.root = root.getChild("root");
+		this.behr = this.root.getChild("behr");
 		this.right_leg = this.behr.getChild("right_leg");
 		this.left_leg = this.behr.getChild("left_leg");
 		this.body = this.behr.getChild("body");
@@ -46,7 +48,9 @@ public class BabyPsychoBearModel extends HierarchicalModel<PsychoBearEntity>
 		MeshDefinition meshdefinition = new MeshDefinition();
 		PartDefinition partdefinition = meshdefinition.getRoot();
 
-		PartDefinition behr = partdefinition.addOrReplaceChild("behr", CubeListBuilder.create(), PartPose.offset(0.0F, 15.0F, 0.0F));
+		PartDefinition root = partdefinition.addOrReplaceChild("root", CubeListBuilder.create(), PartPose.offset(0.0F, 24.0F, 0.0F));
+
+		PartDefinition behr = root.addOrReplaceChild("behr", CubeListBuilder.create(), PartPose.offset(0.0F, -9.0F, 0.0F));
 
 		behr.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(20, 28).mirror().addBox(-1.5F, 0.0F, -2.0F, 3.0F, 5.0F, 4.0F, new CubeDeformation(0.0F)).mirror(false)
 		.texOffs(19, 21).mirror().addBox(-1.5F, 4.0F, -3.0F, 3.0F, 1.0F, 1.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(-2.75F, 4.0F, 4.25F));
@@ -91,12 +95,12 @@ public class BabyPsychoBearModel extends HierarchicalModel<PsychoBearEntity>
 	@Override
 	public ModelPart root()
 	{
-		return this.behr;
+		return this.root;
 	}
 
 	@Override
 	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha)
 	{
-		behr.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+		root.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
 	}
 }

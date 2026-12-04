@@ -18,6 +18,7 @@ public class ColdfryModel extends HierarchicalModel<ColdfishEntity>
 {
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(BlastFromThePast.location("coldfry"), "main");
 
+	public final ModelPart root;
 	public final ModelPart body;
 	public final ModelPart left_fin;
 	public final ModelPart right_fin;
@@ -26,7 +27,8 @@ public class ColdfryModel extends HierarchicalModel<ColdfishEntity>
 
 	public ColdfryModel(ModelPart root)
 	{
-		this.body = root.getChild("body");
+		this.root = root.getChild("root");
+		this.body = this.root.getChild("body");
 		this.left_fin = this.body.getChild("left_fin");
 		this.right_fin = this.body.getChild("right_fin");
 		this.tail = this.body.getChild("tail");
@@ -38,9 +40,11 @@ public class ColdfryModel extends HierarchicalModel<ColdfishEntity>
 		MeshDefinition meshdefinition = new MeshDefinition();
 		PartDefinition partdefinition = meshdefinition.getRoot();
 
-		PartDefinition body = partdefinition.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-1.0F, -1.0F, -3.5F, 2.0F, 2.0F, 7.0F, new CubeDeformation(0.0F))
+		PartDefinition root = partdefinition.addOrReplaceChild("root", CubeListBuilder.create(), PartPose.offset(0.0F, 24.0F, 0.0F));
+
+		PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-1.0F, -1.0F, -3.5F, 2.0F, 2.0F, 7.0F, new CubeDeformation(0.0F))
 		.texOffs(8, 12).addBox(0.0F, -2.0F, 0.5F, 0.0F, 1.0F, 2.0F, new CubeDeformation(0.0F))
-		.texOffs(12, 13).addBox(0.0F, 0.5F, 2.75F, 0.0F, 1.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 23.0F, -0.5F));
+		.texOffs(12, 13).addBox(0.0F, 0.5F, 2.75F, 0.0F, 1.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -1.0F, -0.5F));
 
 		body.addOrReplaceChild("left_fin", CubeListBuilder.create().texOffs(12, 12).addBox(0.0F, 0.0F, -0.5F, 2.0F, 0.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(1.0F, 1.0F, 0.0F));
 
@@ -62,12 +66,12 @@ public class ColdfryModel extends HierarchicalModel<ColdfishEntity>
 	@Override
 	public ModelPart root()
 	{
-		return this.body;
+		return this.root;
 	}
 
 	@Override
 	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha)
 	{
-		body.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+		root.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
 	}
 }
