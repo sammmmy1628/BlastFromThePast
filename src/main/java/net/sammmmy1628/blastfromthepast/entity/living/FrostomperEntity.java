@@ -21,15 +21,11 @@ import net.sammmmy1628.blastfromthepast.api.util.CommonUtil;
 
 public class FrostomperEntity extends AbstractBFTPAnimal
 {
-	public final AdvancedAnimationState idleAnimationState = new AdvancedAnimationState(this);
-	public final AdvancedAnimationState eatAnimationState = new AdvancedAnimationState(this);
-	public final AdvancedAnimationState walkAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState stompAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState stomp2AnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState flingAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState chargeAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState crushAnimationState = new AdvancedAnimationState(this);
-	public final AdvancedAnimationState danceAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState earsAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState tailAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState trumpetAnimationState = new AdvancedAnimationState(this);

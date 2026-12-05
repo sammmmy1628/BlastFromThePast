@@ -13,6 +13,7 @@ public class BabyPanicGoal extends PanicGoal
 	@Override
 	public boolean canUse()
 	{
+		//only baby can use it;
 		return super.canUse() && this.mob.isBaby();
 	}
 }

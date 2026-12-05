@@ -6,14 +6,10 @@ import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.Level;
-import net.sammmmy1628.blastfromthepast.api.animation.AdvancedAnimationState;
 import net.sammmmy1628.blastfromthepast.api.util.CommonUtil;
 
 public class CrownocerosEntity extends AbstractBFTPAnimal
 {
-	public final AdvancedAnimationState idleAnimationState = new AdvancedAnimationState(this);
-	public final AdvancedAnimationState walkAnimationState = new AdvancedAnimationState(this);
-	
 	public CrownocerosEntity(EntityType<? extends TamableAnimal> pEntityType, Level pLevel)
 	{
 		super(pEntityType, pLevel);

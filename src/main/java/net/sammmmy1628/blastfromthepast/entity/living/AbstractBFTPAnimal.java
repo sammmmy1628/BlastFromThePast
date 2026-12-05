@@ -20,6 +20,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.fluids.FluidType;
 import net.sammmmy1628.blastfromthepast.api.ai.navigation.NoSpinGroundPathNavigation;
+import net.sammmmy1628.blastfromthepast.api.animation.AdvancedAnimationState;
 import net.sammmmy1628.blastfromthepast.api.entity.animatable.AbstractAnimatableAnimal;
 import net.sammmmy1628.blastfromthepast.api.util.AnimalUtil;
 
@@ -27,6 +28,12 @@ public abstract class AbstractBFTPAnimal extends AbstractAnimatableAnimal
 {
 	private static final EntityDataAccessor<Integer> COMMAND = SynchedEntityData.defineId(AbstractBFTPAnimal.class, EntityDataSerializers.INT);
 
+	public final AdvancedAnimationState idleAnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState walkAnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState eatAnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState sleepAnimationState = new AdvancedAnimationState(this);
+	public final AdvancedAnimationState danceAnimationState = new AdvancedAnimationState(this);
+	
 	//transient data;
 	public BlockPos wanted = BlockPos.ZERO;
 	
@@ -171,6 +178,17 @@ public abstract class AbstractBFTPAnimal extends AbstractAnimatableAnimal
 	}
 	
 	public abstract float getBabyMaxHealth();
+	
+    public void onJukeboxStart()
+	{
+    	this.setAnimationState(-1);
+    	this.setAnimationTick(1);
+	}
+    
+    public void onJukeboxStop()
+	{
+    	this.setAnimationState(0);
+	}
 	
 	public void onEat(BlockPos pos)
 	{

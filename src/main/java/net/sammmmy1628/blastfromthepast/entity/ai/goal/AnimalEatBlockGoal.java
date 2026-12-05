@@ -4,7 +4,9 @@ import java.util.EnumSet;
 import java.util.function.Predicate;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.BulkSectionAccess;
 import net.sammmmy1628.blastfromthepast.entity.living.AbstractBFTPAnimal;
@@ -17,13 +19,18 @@ public class AnimalEatBlockGoal extends Goal
 	private final double speedModifier;
 
 	private BlockPos wanted = BlockPos.ZERO;
+	
+	public AnimalEatBlockGoal(AbstractBFTPAnimal animal, Block block, int range, double speedModifier)
+	{
+		this(animal, state -> state.is(block), range, speedModifier);
+	}
 
-	public AnimalEatBlockGoal(AbstractBFTPAnimal animal, Predicate<BlockState> predicate, int range, double pSpeedModifier)
+	public AnimalEatBlockGoal(AbstractBFTPAnimal animal, Predicate<BlockState> predicate, int range, double speedModifier)
 	{
 		this.animal = animal;
 		this.predicate = predicate;
 		this.range = range;
-		this.speedModifier = pSpeedModifier;
+		this.speedModifier = speedModifier;
 		this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK));
 	}
 
@@ -41,7 +48,8 @@ public class AnimalEatBlockGoal extends Goal
 		{
 			return false;
 		}
-		return this.getWantedPos(this.range) && !this.animal.isBaby();
+		this.wanted = this.getWantedPos(this.range);
+		return this.wanted != null && !this.animal.isBaby();
 	}
 
 	@Override
@@ -49,33 +57,29 @@ public class AnimalEatBlockGoal extends Goal
 	{
 		this.animal.onEat(this.wanted);
 	}
-
+	
 	@Override
-	public boolean requiresUpdateEveryTick()
+	public void stop()
 	{
-		return true;
+		this.wanted = BlockPos.ZERO;
+		this.animal.getNavigation().stop();
 	}
 
-	protected boolean getWantedPos(int range)
+	protected BlockPos getWantedPos(int range)
 	{
 		try(BulkSectionAccess access = new BulkSectionAccess(this.animal.level))
 		{
-			for(int x = -range; x < range; x++)
+			RandomSource random = this.animal.getRandom();
+			BlockPos blockPos = this.animal.blockPosition();
+			for(BlockPos pos : BlockPos.betweenClosed(blockPos.offset(-range, random.nextInt(2) - random.nextInt(2), -range), blockPos.offset(range, random.nextInt(2) - random.nextInt(2), range)))
 			{
-				for(int z = -range; z < range; z++)
+				BlockState blockState = access.getBlockState(pos);
+				if(this.predicate.test(blockState))
 				{
-					BlockPos blockPos = this.animal.blockPosition().offset(x, this.animal.getRandom().nextInt(2) - this.animal.getRandom().nextInt(2), z);
-					BlockState blockState = access.getBlockState(blockPos);
-					if(this.predicate.test(blockState))
-					{
-						this.wanted = blockPos;
-						return true;
-					}
+					return pos.immutable();
 				}
 			}
 		}
-		this.wanted = BlockPos.ZERO;
-		this.animal.getNavigation().stop();
-		return false;
+		return null;
 	}
 }

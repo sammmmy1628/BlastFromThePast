@@ -10,7 +10,7 @@ public class AnimalFollowParentGoal extends FollowParentGoal
 	public AnimalFollowParentGoal(Animal pAnimal, double pSpeedModifier)
 	{
 		super(pAnimal, pSpeedModifier);
-		//idk why vanilla one doesn't have flag;
+		//vanilla one doesn't have flag;
 		this.setFlags(EnumSet.of(Flag.MOVE));
 	}
 }

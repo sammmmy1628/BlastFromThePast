@@ -13,6 +13,7 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.sammmmy1628.blastfromthepast.BlastFromThePast;
 import net.sammmmy1628.blastfromthepast.api.animation.AdvancedKeyframeAnimations;
+import net.sammmmy1628.blastfromthepast.api.util.ClientUtil;
 import net.sammmmy1628.blastfromthepast.entity.animation.BurrelAnimation;
 import net.sammmmy1628.blastfromthepast.entity.living.BurrelEntity;
 
@@ -104,8 +105,15 @@ public class BurrelModel extends HierarchicalModel<BurrelEntity>
 	public void setupAnim(BurrelEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch)
 	{
 		this.root().getAllParts().forEach(ModelPart::resetPose);
+		ClientUtil.animateHead(this.head, netHeadYaw, headPitch);
 		AdvancedKeyframeAnimations.animate(this, entity.idleAnimationState, BurrelAnimation.IDLE, ageInTicks);
-		AdvancedKeyframeAnimations.animateWalk(this, entity.walkAnimationState, BurrelAnimation.WALK, ageInTicks, limbSwing, limbSwingAmount, 1.0F, 1.0F);
+		AdvancedKeyframeAnimations.animate(this, entity.eatAnimationState, BurrelAnimation.EAT, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.sleepAnimationState, BurrelAnimation.SLEEP, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.danceAnimationState, BurrelAnimation.DANCE, ageInTicks);
+		
+		AdvancedKeyframeAnimations.animateWalk(this, entity.walkAnimationState, BurrelAnimation.WALK, ageInTicks, limbSwing, limbSwingAmount, 2.5F, 2.5F);
+		//overlayed animation;
+		this.animate(entity.lookAnimationState, BurrelAnimation.LOOK, ageInTicks);
 	}
 
 	@Override

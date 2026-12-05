@@ -8,6 +8,7 @@ public class MothroraRandomFlyingGoal extends WaterAvoidingRandomFlyingGoal
 	public MothroraRandomFlyingGoal(PathfinderMob mob, double speedModifier)
 	{
 		super(mob, speedModifier);
+		//always flying;
 		this.setInterval(1);
 	}
 }

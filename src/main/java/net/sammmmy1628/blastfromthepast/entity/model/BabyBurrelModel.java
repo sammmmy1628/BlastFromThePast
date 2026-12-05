@@ -96,6 +96,7 @@ public class BabyBurrelModel extends HierarchicalModel<BurrelEntity>
 	{
 		this.root().getAllParts().forEach(ModelPart::resetPose);
 		AdvancedKeyframeAnimations.animate(this, entity.idleAnimationState, BabyBurrelAnimation.IDLE, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.eatAnimationState, BabyBurrelAnimation.EAT, ageInTicks);
 		AdvancedKeyframeAnimations.animateWalk(this, entity.walkAnimationState, BabyBurrelAnimation.WALK, ageInTicks, limbSwing, limbSwingAmount, 1.0F, 1.0F);
 	}
 
