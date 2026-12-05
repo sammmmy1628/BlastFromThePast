@@ -2,25 +2,34 @@ package net.sammmmy1628.blastfromthepast.data;
 
 import java.util.Collections;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import com.google.common.collect.ImmutableList;
 
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.BlockLootSubProvider;
+import net.minecraft.data.loot.EntityLootSubProvider;
 import net.minecraft.data.loot.LootTableProvider;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.IntRange;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.LimitCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.minecraftforge.registries.RegistryObject;
 import net.sammmmy1628.blastfromthepast.block.BFTPBlocks;
+import net.sammmmy1628.blastfromthepast.entity.BFTPEntities;
 import net.sammmmy1628.blastfromthepast.item.BFTPItems;
 
 public class BFTPLootTableProvider extends LootTableProvider
@@ -28,6 +37,26 @@ public class BFTPLootTableProvider extends LootTableProvider
 	public BFTPLootTableProvider(PackOutput pOutput)
 	{
 		super(pOutput, Collections.emptySet(), ImmutableList.of(new LootTableProvider.SubProviderEntry(BFTPBlockLootSubProvider::new, LootContextParamSets.BLOCK)));
+	}
+	
+	public static class BFTPEntityLootSubProviderr extends EntityLootSubProvider
+	{
+		protected BFTPEntityLootSubProviderr(FeatureFlagSet pEnabledFeatures)
+		{
+			super(FeatureFlags.REGISTRY.allFlags());
+		}
+
+		@Override
+		public void generate()
+		{
+			this.add(BFTPEntities.FRIGIDORNIS.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(Items.FEATHER).apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F))))));
+		}
+		
+		@Override
+		protected Stream<EntityType<?>> getKnownEntityTypes()
+		{
+			return BFTPEntities.ENTITY_TYPES.getEntries().stream().flatMap(RegistryObject::stream);
+		}
 	}
 
 	public static class BFTPBlockLootSubProvider extends BlockLootSubProvider
