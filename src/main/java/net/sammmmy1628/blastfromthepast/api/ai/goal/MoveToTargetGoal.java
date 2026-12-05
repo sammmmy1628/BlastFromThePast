@@ -2,9 +2,10 @@ package net.sammmmy1628.blastfromthepast.api.ai.goal;
 
 import java.util.EnumSet;
 
+import net.sammmmy1628.blastfromthepast.api.entity.animatable.IAnimatable;
+
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
-import net.sammmmy1628.blastfromthepast.api.entity.animatable.IAnimatable;
 
 public class MoveToTargetGoal<T extends Mob & IAnimatable> extends Goal
 {

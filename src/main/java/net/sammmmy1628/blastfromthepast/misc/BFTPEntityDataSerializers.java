@@ -1,12 +1,13 @@
 package net.sammmmy1628.blastfromthepast.misc;
 
+import net.sammmmy1628.blastfromthepast.BlastFromThePast;
+
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.syncher.EntityDataSerializer;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
-import net.sammmmy1628.blastfromthepast.BlastFromThePast;
 
 public class BFTPEntityDataSerializers
 {

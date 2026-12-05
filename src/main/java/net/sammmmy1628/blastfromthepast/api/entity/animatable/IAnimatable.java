@@ -1,7 +1,8 @@
 package net.sammmmy1628.blastfromthepast.api.entity.animatable;
 
-import net.minecraft.world.entity.Mob;
 import net.sammmmy1628.blastfromthepast.api.animation.AdvancedKeyframeAnimations.AnimationStateHolder;
+
+import net.minecraft.world.entity.Mob;
 
 public interface IAnimatable
 {

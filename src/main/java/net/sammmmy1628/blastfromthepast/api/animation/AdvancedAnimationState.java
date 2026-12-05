@@ -1,11 +1,12 @@
 package net.sammmmy1628.blastfromthepast.api.animation;
 
+import net.sammmmy1628.blastfromthepast.api.animation.AdvancedKeyframeAnimations.AnimationStateHolder;
+import net.sammmmy1628.blastfromthepast.api.entity.animatable.IAnimatable;
+
 import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.sammmmy1628.blastfromthepast.api.animation.AdvancedKeyframeAnimations.AnimationStateHolder;
-import net.sammmmy1628.blastfromthepast.api.entity.animatable.IAnimatable;
 
 //modified version of AnimationState
 public class AdvancedAnimationState extends AnimationState
