@@ -25,6 +25,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl;
 import net.minecraft.world.entity.ai.control.SmoothSwimmingMoveControl;
+import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.level.Level;
@@ -67,7 +68,8 @@ public class ColdfishEntity extends AbstractBFTPAnimal implements VariantHolder<
     @Override
     protected void registerGoals()
     {
-    	this.goalSelector.addGoal(0, new RandomSwimmingGoal(this, 1.0F, 1));
+    	this.goalSelector.addGoal(10, new RandomSwimmingGoal(this, 1.0F, 1));
+    	this.goalSelector.addGoal(0, new AvoidEntityGoal<>(this, FrigidornisEntity.class, 8.0F, 1.0F, 1.0F));
     }
     
     @Override

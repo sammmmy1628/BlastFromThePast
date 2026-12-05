@@ -100,11 +100,21 @@ public class FrigidornisModel extends HierarchicalModel<FrigidornisEntity>
 	public void setupAnim(FrigidornisEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch)
 	{
 		this.root().getAllParts().forEach(ModelPart::resetPose);
-		ClientUtil.animateHead(this.head, netHeadYaw, headPitch);
 		AdvancedKeyframeAnimations.animate(this, entity.idleAnimationState, FrigidornisAnimation.IDLE, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.swimStartAnimationState, FrigidornisAnimation.SWIM_START, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.swimAnimationState, FrigidornisAnimation.SWIM, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.swimEndAnimationState, FrigidornisAnimation.SWIM_END, ageInTicks);
+		
 		AdvancedKeyframeAnimations.animateWalk(this, entity.walkAnimationState, FrigidornisAnimation.WALK, ageInTicks, limbSwing, limbSwingAmount, 3.5F, 3.5F);
 		//overlayed one;
 		this.animate(entity.idleBreakOneAnimationState, FrigidornisAnimation.IDLE_BREAK_ONE, ageInTicks);
+		
+		//swimming;
+		if(entity.isAnimationPlaying(2))
+		{
+			ClientUtil.animateHead(this.root, netHeadYaw, headPitch);
+		}
+		//ClientUtil.animateHead(this.head, netHeadYaw, headPitch);
 	}
 
 	@Override
