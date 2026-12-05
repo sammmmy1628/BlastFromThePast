@@ -12,6 +12,9 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.sammmmy1628.blastfromthepast.BlastFromThePast;
+import net.sammmmy1628.blastfromthepast.api.animation.AdvancedKeyframeAnimations;
+import net.sammmmy1628.blastfromthepast.api.util.ClientUtil;
+import net.sammmmy1628.blastfromthepast.entity.animation.ColdfishAnimation;
 import net.sammmmy1628.blastfromthepast.entity.living.ColdfishEntity;
 
 public class ColdfishModel extends HierarchicalModel<ColdfishEntity>
@@ -89,6 +92,9 @@ public class ColdfishModel extends HierarchicalModel<ColdfishEntity>
 	public void setupAnim(ColdfishEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch)
 	{
 		this.root().getAllParts().forEach(ModelPart::resetPose);
+		ClientUtil.animateHead(this.root, netHeadYaw, headPitch);
+		AdvancedKeyframeAnimations.animateWalk(this, entity.swimAnimationState, ColdfishAnimation.SWIM, ageInTicks, limbSwing, limbSwingAmount, 2.5F, 2.5F);
+		AdvancedKeyframeAnimations.animate(this, entity.flopAnimationState, ColdfishAnimation.FLOP, ageInTicks);
 	}
 
 	@Override

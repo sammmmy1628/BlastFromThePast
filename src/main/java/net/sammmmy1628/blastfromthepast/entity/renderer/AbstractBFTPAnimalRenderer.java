@@ -12,9 +12,9 @@ import net.sammmmy1628.blastfromthepast.entity.living.AbstractBFTPAnimal;
 
 public abstract class AbstractBFTPAnimalRenderer<T extends AbstractBFTPAnimal> extends MobRenderer<T, HierarchicalModel<T>>
 {
-	private final String name;
-	private final HierarchicalModel<T> adultModel;
-	private final HierarchicalModel<T> babyModel;
+	protected final String name;
+	protected final HierarchicalModel<T> adultModel;
+	protected final HierarchicalModel<T> babyModel;
 	
 	public AbstractBFTPAnimalRenderer(Context pContext, String name, HierarchicalModel<T> pModel, HierarchicalModel<T> babyModel, float pShadowRadius)
 	{

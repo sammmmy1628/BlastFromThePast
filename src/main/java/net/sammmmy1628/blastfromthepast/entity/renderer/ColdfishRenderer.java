@@ -17,6 +17,13 @@ public class ColdfishRenderer extends AbstractBFTPAnimalRenderer<ColdfishEntity>
 	@Override
 	public ResourceLocation getTextureLocation(ColdfishEntity pEntity)
 	{
-		return BlastFromThePast.location("textures/entity/coldfish_red.png");
+		//no variant for baby;
+		if(pEntity.isBaby())
+		{
+			return BlastFromThePast.location("textures/entity/coldfry.png");
+		}
+		String name = "textures/entity/" + this.name;
+		ColdfishEntity.Variant variant = pEntity.getVariant();
+		return BlastFromThePast.location(name + "_" + variant.getName() + ".png");
 	}
 }
