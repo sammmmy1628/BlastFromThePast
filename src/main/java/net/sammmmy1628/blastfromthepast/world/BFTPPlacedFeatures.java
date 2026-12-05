@@ -22,12 +22,12 @@ public class BFTPPlacedFeatures
 
 	public static void bootstrap(BootstapContext<PlacedFeature> context)
 	{
-		HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
+		HolderGetter<ConfiguredFeature<?, ?>> features = context.lookup(Registries.CONFIGURED_FEATURE);
 
-		Holder<ConfiguredFeature<?, ?>> cedarTree = configuredFeatures.getOrThrow(BFTPConfiguredFeatures.CEDAR_TREE);
-		PlacementUtils.register(context, CEDAR_TREE, cedarTree, VegetationPlacements.treePlacement(RarityFilter.onAverageOnceEvery(1), BFTPBlocks.CEDAR_CONE.get()));
+		Holder<ConfiguredFeature<?, ?>> tree = features.getOrThrow(BFTPConfiguredFeatures.CEDAR_TREE);
+		PlacementUtils.register(context, CEDAR_TREE, tree, VegetationPlacements.treePlacement(RarityFilter.onAverageOnceEvery(1), BFTPBlocks.CEDAR_CONE.get()));
 
-		Holder<ConfiguredFeature<?, ?>> boulders = configuredFeatures.getOrThrow(BFTPConfiguredFeatures.PERMAFROST_BOULDERS);
+		Holder<ConfiguredFeature<?, ?>> boulders = features.getOrThrow(BFTPConfiguredFeatures.PERMAFROST_BOULDERS);
 		PlacementUtils.register(context, PERMAFROST_BOULDERS, boulders, RarityFilter.onAverageOnceEvery(3), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome());
 	}
 

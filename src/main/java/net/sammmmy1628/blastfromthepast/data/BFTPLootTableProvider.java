@@ -11,7 +11,6 @@ import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.data.loot.EntityLootSubProvider;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
@@ -39,9 +38,9 @@ public class BFTPLootTableProvider extends LootTableProvider
 		super(pOutput, Collections.emptySet(), ImmutableList.of(new LootTableProvider.SubProviderEntry(BFTPBlockLootSubProvider::new, LootContextParamSets.BLOCK)));
 	}
 	
-	public static class BFTPEntityLootSubProviderr extends EntityLootSubProvider
+	public static class BFTPEntityLootSubProvider extends EntityLootSubProvider
 	{
-		protected BFTPEntityLootSubProviderr(FeatureFlagSet pEnabledFeatures)
+		protected BFTPEntityLootSubProvider()
 		{
 			super(FeatureFlags.REGISTRY.allFlags());
 		}
