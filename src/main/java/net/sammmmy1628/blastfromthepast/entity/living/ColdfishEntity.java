@@ -78,11 +78,9 @@ public class ColdfishEntity extends AbstractBFTPAnimal implements VariantHolder<
     	if(this.isInWater())
     	{
         	AnimalUtil.travel(this, pTravelVector, 0.1F);
+        	return;
     	}
-    	else
-    	{
-    		super.travel(pTravelVector);
-    	}
+		super.travel(pTravelVector);
     }
     
     @Override
