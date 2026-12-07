@@ -220,17 +220,21 @@ public class FrigidornisEntity extends AbstractBFTPAnimal
     
     public void switchControl(boolean isWater)
     {
-    	if(isWater)
+    	//only server side;
+    	if(!this.level.isClientSide)
     	{
-    		this.moveControl = new FrigidornisMoveControl(this, 85, 10, 0.1F, 0.1F);
-    		this.lookControl = new SmoothSwimmingLookControl(this, 10);
-    		this.navigation = new NoSpinWaterBoundPathNavigation(this, this.level);
-    	}
-    	else
-    	{
-    		this.moveControl = new MoveControl(this);
-    		this.lookControl = new LookControl(this);
-    		this.navigation = this.createNavigation(this.level);
+        	if(isWater)
+        	{
+        		this.moveControl = new FrigidornisMoveControl(this, 85, 10, 0.1F, 0.1F);
+        		this.lookControl = new SmoothSwimmingLookControl(this, 10);
+        		this.navigation = new NoSpinWaterBoundPathNavigation(this, this.level);
+        	}
+        	else
+        	{
+        		this.moveControl = new MoveControl(this);
+        		this.lookControl = new LookControl(this);
+        		this.navigation = this.createNavigation(this.level);
+        	}
     	}
     }
 }
