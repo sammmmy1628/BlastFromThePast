@@ -95,15 +95,6 @@ public abstract class AbstractBFTPAnimal extends AbstractAnimatableAnimal
     }
 	
 	@Override
-	protected void doPush(Entity pEntity)
-	{
-		if(pEntity.getType() != this.getType())
-		{
-			super.doPush(pEntity);
-		}
-	}
-
-	@Override
 	public boolean canBreatheUnderwater()
 	{
 		return this.getMoveType() == MoveType.WATER;
@@ -182,7 +173,7 @@ public abstract class AbstractBFTPAnimal extends AbstractAnimatableAnimal
     public void onJukeboxStart()
 	{
     	this.setAnimationState(-1);
-    	this.setAnimationTick(1);
+    	this.setAnimationTick(20);
 	}
     
     public void onJukeboxStop()
