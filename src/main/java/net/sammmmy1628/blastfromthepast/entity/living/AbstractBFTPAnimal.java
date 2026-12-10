@@ -168,7 +168,10 @@ public abstract class AbstractBFTPAnimal extends AbstractAnimatableAnimal
 		this.setCommand(pCompound.getInt("Command"));
 	}
 	
-	public abstract float getBabyMaxHealth();
+	public float getBabyMaxHealth()
+	{
+		return this.getMaxHealth();
+	}
 	
     public void onJukeboxStart()
 	{
