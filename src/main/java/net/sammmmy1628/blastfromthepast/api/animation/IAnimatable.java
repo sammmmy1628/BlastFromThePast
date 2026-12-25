@@ -1,0 +1,36 @@
+package net.sammmmy1628.blastfromthepast.api.animation;
+
+import net.sammmmy1628.blastfromthepast.api.animation.AdvancedKeyframeAnimations.AnimationStateHolder;
+
+public interface IAnimatable
+{
+	default void onAnimationTick()
+    {
+    	
+    }
+	
+	default boolean onAnimationEnd(int state)
+    {
+    	return true;
+    }
+	
+	default boolean isAnimationPlaying()
+	{
+		return this.getAnimationState() != 0 && this.getAnimationTick() > 0;
+	}
+	
+	default boolean isAnimationPlaying(int state)
+	{
+		return this.getAnimationState() == state && this.isAnimationPlaying();
+	}
+	
+	void setAnimationState(int state);
+	
+	int getAnimationState();
+	
+	void setAnimationTick(int tick);
+	
+	int getAnimationTick();
+
+	AnimationStateHolder getStateHolder();
+}

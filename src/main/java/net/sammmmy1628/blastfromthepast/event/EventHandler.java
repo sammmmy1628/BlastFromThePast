@@ -2,7 +2,7 @@ package net.sammmmy1628.blastfromthepast.event;
 
 import java.util.concurrent.CompletableFuture;
 
-import net.minecraft.core.HolderLookup.Provider;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.minecraftforge.common.data.ExistingFileHelper;
@@ -72,7 +72,7 @@ public class EventHandler
     {
 		DataGenerator generator = event.getGenerator();
 		PackOutput output = generator.getPackOutput();
-		CompletableFuture<Provider> provider = event.getLookupProvider();
+		CompletableFuture<HolderLookup.Provider> registries = event.getLookupProvider();
 		ExistingFileHelper helper = event.getExistingFileHelper();
 
 		boolean client = event.includeClient();
@@ -83,11 +83,11 @@ public class EventHandler
 		generator.addProvider(client, new BFTPItemModelProvider(output, helper));
 		
 		//server;
-		BFTPBlockTagsProvider blockTags = new BFTPBlockTagsProvider(output, provider, helper);
+		BFTPBlockTagsProvider blockTags = new BFTPBlockTagsProvider(output, registries, helper);
 		generator.addProvider(server, blockTags);
-		generator.addProvider(server, new BFTPItemTagsProvider(output, provider, blockTags.contentsGetter(), helper));
-		generator.addProvider(server, new BFTPEntityTypeTagsProvider(output, provider, helper));
-    	generator.addProvider(server, new BFTPDatapackBuiltinEntriesProvider(output, provider));
+		generator.addProvider(server, new BFTPItemTagsProvider(output, registries, blockTags.contentsGetter(), helper));
+		generator.addProvider(server, new BFTPEntityTypeTagsProvider(output, registries, helper));
+    	generator.addProvider(server, new BFTPDatapackBuiltinEntriesProvider(output, registries));
 		generator.addProvider(server, new BFTPRecipeProvider(output));
 		generator.addProvider(server, new BFTPLootTableProvider(output));
     }

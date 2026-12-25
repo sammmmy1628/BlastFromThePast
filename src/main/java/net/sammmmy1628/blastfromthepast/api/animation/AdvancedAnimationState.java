@@ -1,7 +1,6 @@
 package net.sammmmy1628.blastfromthepast.api.animation;
 
 import net.sammmmy1628.blastfromthepast.api.animation.AdvancedKeyframeAnimations.AnimationStateHolder;
-import net.sammmmy1628.blastfromthepast.api.entity.animatable.IAnimatable;
 
 import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.world.entity.AnimationState;
@@ -39,7 +38,6 @@ public class AdvancedAnimationState extends AnimationState
 		this.animatable = animatable;
 	}
 	
-	//for non-entities;
 	public AdvancedAnimationState(AnimationStateHolder stateHolder)
 	{
 		this.stateHolder = stateHolder;

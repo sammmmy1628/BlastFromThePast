@@ -10,7 +10,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.level.Level;
 
-public abstract class AbstractAnimatableAnimal extends TamableAnimal implements IAnimatable
+public abstract class AbstractAnimatableAnimal extends TamableAnimal implements IAnimatableEntity
 {
 	private static final EntityDataAccessor<Integer> ANIMATION_STATE = SynchedEntityData.defineId(AbstractAnimatableAnimal.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Integer> ANIMATION_TICK = SynchedEntityData.defineId(AbstractAnimatableAnimal.class, EntityDataSerializers.INT);

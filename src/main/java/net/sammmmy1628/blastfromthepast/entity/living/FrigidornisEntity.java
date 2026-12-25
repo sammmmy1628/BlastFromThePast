@@ -109,7 +109,7 @@ public class FrigidornisEntity extends AbstractBFTPAnimal
     		if(this.tickCount % 200 == 0 && this.random.nextFloat() <= 0.01F && !this.idleBreakOneAnimationState.isStarted())
     		{
     			this.idleBreakOneAnimationState.startIfStopped(this.tickCount);
-    			this.ambientTick = this.convertToTick(2.0F);
+    			this.ambientTick = CommonUtil.convertToTick(2.0F);
     		}
     	}
     	

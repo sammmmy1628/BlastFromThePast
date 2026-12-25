@@ -71,7 +71,7 @@ public class BurrelEntity extends AbstractBFTPAnimal
     		if(this.tickCount % 200 == 0 && this.random.nextFloat() <= 0.01F && !this.lookAnimationState.isStarted())
     		{
     			this.lookAnimationState.startIfStopped(this.tickCount);
-    			this.ambientTick = this.convertToTick(2.0F);
+    			this.ambientTick = CommonUtil.convertToTick(2.0F);
     		}
     	}
     	

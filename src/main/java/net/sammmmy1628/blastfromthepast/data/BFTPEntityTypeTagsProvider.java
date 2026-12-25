@@ -7,6 +7,7 @@ import org.jetbrains.annotations.Nullable;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.EntityTypeTagsProvider;
+import net.minecraft.tags.EntityTypeTags;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import net.sammmmy1628.blastfromthepast.BlastFromThePast;
 import net.sammmmy1628.blastfromthepast.entity.BFTPEntities;
@@ -24,5 +25,8 @@ public class BFTPEntityTypeTagsProvider extends EntityTypeTagsProvider
 	{
 		//every entities that immune to spine damage from coldfish;
 		this.tag(BFTPEntityTypeTags.COLDFISH_PREDATORS).add(BFTPEntities.FRIGIDORNIS.get(), BFTPEntities.PSYCHO_BEAR.get());
+		
+		//vanilla;
+		this.tag(EntityTypeTags.FALL_DAMAGE_IMMUNE).add(BFTPEntities.MOTHRORA.get());
 	}
 }

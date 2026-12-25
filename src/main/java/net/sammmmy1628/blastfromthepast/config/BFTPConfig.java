@@ -12,11 +12,11 @@ public class BFTPConfig
     {
     	ForgeConfigSpec.Builder config = new ForgeConfigSpec.Builder();
     	
-    	config.push("Client Settings");
+    	config.push("Client");
     	cameraShakes = config.comment("whether camera shaking effects should be enabled in various situations.").define("cameraShakes", true);
         config.pop();
         
-    	config.push("Common Settings");
+    	config.push("Common");
         config.pop();
         
         return config.build();

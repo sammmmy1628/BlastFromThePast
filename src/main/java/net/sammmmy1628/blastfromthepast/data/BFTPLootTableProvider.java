@@ -1,10 +1,9 @@
 package net.sammmmy1628.blastfromthepast.data;
 
-import java.util.Collections;
+import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-
-import com.google.common.collect.ImmutableList;
 
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.BlockLootSubProvider;
@@ -35,14 +34,14 @@ public class BFTPLootTableProvider extends LootTableProvider
 {
 	public BFTPLootTableProvider(PackOutput pOutput)
 	{
-		super(pOutput, Collections.emptySet(), ImmutableList.of(new LootTableProvider.SubProviderEntry(BFTPBlockLootSubProvider::new, LootContextParamSets.BLOCK)));
+		super(pOutput, Set.of(), List.of(new LootTableProvider.SubProviderEntry(BFTPBlockLootSubProvider::new, LootContextParamSets.BLOCK)));
 	}
 	
 	public static class BFTPEntityLootSubProvider extends EntityLootSubProvider
 	{
 		protected BFTPEntityLootSubProvider()
 		{
-			super(FeatureFlags.REGISTRY.allFlags());
+			super(FeatureFlags.DEFAULT_FLAGS);
 		}
 
 		@Override
@@ -62,7 +61,7 @@ public class BFTPLootTableProvider extends LootTableProvider
 	{
 		protected BFTPBlockLootSubProvider()
 		{
-			super(Collections.emptySet(), FeatureFlags.REGISTRY.allFlags());
+			super(Set.of(), FeatureFlags.DEFAULT_FLAGS);
 		}
 
 		@Override
