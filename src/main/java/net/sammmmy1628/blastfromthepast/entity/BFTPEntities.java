@@ -7,7 +7,6 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.sammmmy1628.blastfromthepast.BlastFromThePast;
-import net.sammmmy1628.blastfromthepast.api.entity.CameraShakeEntity;
 import net.sammmmy1628.blastfromthepast.entity.living.BurrelEntity;
 import net.sammmmy1628.blastfromthepast.entity.living.ColdfishEntity;
 import net.sammmmy1628.blastfromthepast.entity.living.CrownocerosEntity;
@@ -23,8 +22,6 @@ import net.sammmmy1628.blastfromthepast.entity.projectile.ThrownSnowdoEgg;
 public class BFTPEntities
 {
 	public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, BlastFromThePast.MOD_ID);
-
-	public static final RegistryObject<EntityType<CameraShakeEntity>> CAMERA_SHAKE = registerEntity("camera_shake", EntityType.Builder.<CameraShakeEntity>of(CameraShakeEntity::new, MobCategory.MISC).sized(0.0F, 0.0F));
 
     public static final RegistryObject<EntityType<ThrownSnowdoEgg>> THROWN_SNOWDO_EGG = ENTITY_TYPES.register("thrown_snowdo_egg",
             () -> EntityType.Builder.<ThrownSnowdoEgg>of(ThrownSnowdoEgg::new, MobCategory.MISC)
