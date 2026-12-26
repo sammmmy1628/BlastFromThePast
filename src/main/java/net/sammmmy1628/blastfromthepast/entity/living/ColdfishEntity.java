@@ -32,9 +32,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.Tags;
-import net.sammmmy1628.blastfromthepast.api.ai.navigation.NoSpinWaterBoundPathNavigation;
+import net.sammmmy1628.blastfromthepast.api.ai.navigation.AdvancedWaterBoundPathNavigation;
 import net.sammmmy1628.blastfromthepast.api.animation.AdvancedAnimationState;
-import net.sammmmy1628.blastfromthepast.api.util.AnimalUtil;
+import net.sammmmy1628.blastfromthepast.api.util.CommonUtil;
 import net.sammmmy1628.blastfromthepast.tags.BFTPEntityTypeTags;
 
 public class ColdfishEntity extends AbstractBFTPAnimal implements VariantHolder<ColdfishEntity.Variant>
@@ -77,7 +77,7 @@ public class ColdfishEntity extends AbstractBFTPAnimal implements VariantHolder<
     {
     	if(this.isInWater())
     	{
-        	AnimalUtil.travel(this, pTravelVector, 0.1F);
+        	CommonUtil.travel(this, pTravelVector, 0.1F);
         	return;
     	}
 		super.travel(pTravelVector);
@@ -87,7 +87,7 @@ public class ColdfishEntity extends AbstractBFTPAnimal implements VariantHolder<
     public void tick()
     {
     	super.tick();
-		AnimalUtil.flop(this);
+		CommonUtil.flop(this);
     }
     
     @Override
@@ -107,7 +107,7 @@ public class ColdfishEntity extends AbstractBFTPAnimal implements VariantHolder<
     @Override
     protected PathNavigation createNavigation(Level pLevel)
     {
-    	return new NoSpinWaterBoundPathNavigation(this, pLevel);
+    	return new AdvancedWaterBoundPathNavigation(this, pLevel);
     }
     
     @Override

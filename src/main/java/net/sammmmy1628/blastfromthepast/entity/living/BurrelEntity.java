@@ -9,7 +9,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.sammmmy1628.blastfromthepast.api.util.AnimalUtil;
 import net.sammmmy1628.blastfromthepast.api.util.CommonUtil;
 import net.sammmmy1628.blastfromthepast.entity.ai.control.BurrelMoveControl;
 import net.sammmmy1628.blastfromthepast.entity.ai.goal.AnimalDanceGoal;
@@ -89,7 +88,7 @@ public class BurrelEntity extends AbstractBFTPAnimal
 		BlockPos log = this.findCedarLog();
 		if(log != null && this.horizontalCollision)
 		{
-			AnimalUtil.travel(this, pTravelVector, 0.1F);
+			CommonUtil.travel(this, pTravelVector, 0.1F);
 			return;
 		}
     	super.travel(pTravelVector);

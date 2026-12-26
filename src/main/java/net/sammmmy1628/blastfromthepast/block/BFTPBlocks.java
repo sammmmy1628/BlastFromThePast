@@ -3,6 +3,7 @@ package net.sammmmy1628.blastfromthepast.block;
 import com.google.common.base.Supplier;
 
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -90,7 +91,7 @@ public class BFTPBlocks
 	public static <T extends Block> RegistryObject<T> registerBlockItem(String name, Supplier<T> block, Item.Properties properties)
 	{
 		RegistryObject<T> object = BLOCKS.register(name, block);
-		BFTPItems.registerBlockItem(name, object, properties);
+		BFTPItems.ITEMS.register(name, () -> new BlockItem(object.get(), properties));
 		return object;
 	}
 }

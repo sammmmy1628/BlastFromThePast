@@ -19,9 +19,8 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.phys.Vec3;
-import net.sammmmy1628.blastfromthepast.api.ai.navigation.NoSpinWaterBoundPathNavigation;
+import net.sammmmy1628.blastfromthepast.api.ai.navigation.AdvancedWaterBoundPathNavigation;
 import net.sammmmy1628.blastfromthepast.api.animation.AdvancedAnimationState;
-import net.sammmmy1628.blastfromthepast.api.util.AnimalUtil;
 import net.sammmmy1628.blastfromthepast.api.util.CommonUtil;
 import net.sammmmy1628.blastfromthepast.entity.ai.control.FrigidornisMoveControl;
 
@@ -157,7 +156,7 @@ public class FrigidornisEntity extends AbstractBFTPAnimal
     	//swimming;
     	if(this.isAnimationPlaying(2) && this.isInWater())
     	{
-    		AnimalUtil.travel(this, pTravelVector, 0.2F);
+    		CommonUtil.travel(this, pTravelVector, 0.2F);
     		return;
     	}
     	super.travel(pTravelVector);
@@ -227,7 +226,7 @@ public class FrigidornisEntity extends AbstractBFTPAnimal
         	{
         		this.moveControl = new FrigidornisMoveControl(this, 85, 10, 0.1F, 0.1F);
         		this.lookControl = new SmoothSwimmingLookControl(this, 10);
-        		this.navigation = new NoSpinWaterBoundPathNavigation(this, this.level);
+        		this.navigation = new AdvancedWaterBoundPathNavigation(this, this.level);
         	}
         	else
         	{

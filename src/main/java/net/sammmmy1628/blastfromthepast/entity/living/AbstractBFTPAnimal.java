@@ -19,10 +19,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.fluids.FluidType;
-import net.sammmmy1628.blastfromthepast.api.ai.navigation.NoSpinGroundPathNavigation;
+import net.sammmmy1628.blastfromthepast.api.ai.navigation.AdvancedGroundPathNavigation;
 import net.sammmmy1628.blastfromthepast.api.animation.AdvancedAnimationState;
 import net.sammmmy1628.blastfromthepast.api.entity.animatable.AbstractAnimatableAnimal;
-import net.sammmmy1628.blastfromthepast.api.util.AnimalUtil;
+import net.sammmmy1628.blastfromthepast.api.util.CommonUtil;
 
 public abstract class AbstractBFTPAnimal extends AbstractAnimatableAnimal
 {
@@ -57,7 +57,7 @@ public abstract class AbstractBFTPAnimal extends AbstractAnimatableAnimal
 		super.baseTick();
 		if(this.getMoveType() == MoveType.WATER)
 		{
-			AnimalUtil.handleAirSupply(this, i);
+			CommonUtil.handleAirSupply(this, i);
 		}
 	}
 	
@@ -85,7 +85,7 @@ public abstract class AbstractBFTPAnimal extends AbstractAnimatableAnimal
     @Override
     protected PathNavigation createNavigation(Level pLevel)
     {
-    	return new NoSpinGroundPathNavigation(this, pLevel);
+    	return new AdvancedGroundPathNavigation(this, pLevel);
     }
     
     @Override

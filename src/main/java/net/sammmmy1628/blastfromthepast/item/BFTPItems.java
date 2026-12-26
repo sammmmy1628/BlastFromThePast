@@ -5,14 +5,12 @@ import java.util.function.Supplier;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemNameBlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.RecordItem;
 import net.minecraft.world.item.SignItem;
-import net.minecraft.world.level.block.Block;
 import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -78,11 +76,6 @@ public class BFTPItems
     public static final RegistryObject<Item> PSYCHO_BEAR_SPAWN_EGG = registerSpawnEgg("psycho_bear_spawn_egg", () -> BFTPEntities.PSYCHO_BEAR.get(), 0x291841, 0x6c2c7b);
     public static final RegistryObject<Item> CROWNOCEROS_SPAWN_EGG = registerSpawnEgg("crownoceros_spawn_egg", () -> BFTPEntities.CROWNOCEROS.get(), 0x272f2f, 0x953e3e);
     public static final RegistryObject<Item> FROSTOMPER_SPAWN_EGG = registerSpawnEgg("frostomper_spawn_egg", () -> BFTPEntities.FROSTOMPER.get(), 0x9a98ad, 0x72768e);
-    
-	public static <T extends Block> RegistryObject<Item> registerBlockItem(String name, Supplier<T> block, Item.Properties properties)
-	{
-		return ITEMS.register(name, () -> new BlockItem(block.get(), properties));
-	}
 	
 	public static <T extends Mob> RegistryObject<Item> registerSpawnEgg(String name, Supplier<EntityType<T>> entity, int color1, int color2) 
 	{

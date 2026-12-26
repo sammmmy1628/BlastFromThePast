@@ -8,17 +8,17 @@ import net.minecraft.world.level.pathfinder.PathFinder;
 import net.minecraft.world.level.pathfinder.SwimNodeEvaluator;
 import net.minecraft.world.phys.Vec3;
 
-public class NoSpinWaterBoundPathNavigation extends WaterBoundPathNavigation
+public class AdvancedWaterBoundPathNavigation extends WaterBoundPathNavigation
 {
 	public boolean allowBreaching;
     public float distanceModifier = 0.5F;
     
-    public NoSpinWaterBoundPathNavigation(Mob entity, Level world) 
+    public AdvancedWaterBoundPathNavigation(Mob entity, Level world) 
     {
         super(entity, world);
     }
     
-    public NoSpinWaterBoundPathNavigation(Mob entity, Level world, float distanceModifier) 
+    public AdvancedWaterBoundPathNavigation(Mob entity, Level world, float distanceModifier) 
     {
         super(entity, world);
         this.distanceModifier = distanceModifier;

@@ -13,9 +13,9 @@ import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.sammmmy1628.blastfromthepast.api.ai.navigation.NoSpinFlyingPathNavigation;
+import net.sammmmy1628.blastfromthepast.api.ai.navigation.AdvancedFlyingPathNavigation;
 import net.sammmmy1628.blastfromthepast.api.entity.animatable.AbstractAnimatableCreature;
-import net.sammmmy1628.blastfromthepast.api.util.AnimalUtil;
+import net.sammmmy1628.blastfromthepast.api.util.CommonUtil;
 import net.sammmmy1628.blastfromthepast.entity.ai.goal.MothroraRandomFlyingGoal;
 
 public class MothroraEntity extends AbstractAnimatableCreature
@@ -45,7 +45,7 @@ public class MothroraEntity extends AbstractAnimatableCreature
     @Override
     protected PathNavigation createNavigation(Level pLevel)
     {
-    	return new NoSpinFlyingPathNavigation(this, pLevel);
+    	return new AdvancedFlyingPathNavigation(this, pLevel);
     }
     
     @Override
@@ -57,7 +57,7 @@ public class MothroraEntity extends AbstractAnimatableCreature
     @Override
     public void travel(Vec3 pTravelVector)
     {
-    	AnimalUtil.travel(this, pTravelVector, 0.1F);
+    	CommonUtil.travel(this, pTravelVector, 0.1F);
     }
     
 	@Override
