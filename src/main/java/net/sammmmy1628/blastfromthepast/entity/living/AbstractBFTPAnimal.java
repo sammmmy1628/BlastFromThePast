@@ -28,7 +28,7 @@ public abstract class AbstractBFTPAnimal extends AbstractAnimatableAnimal
 {
 	private static final EntityDataAccessor<Integer> COMMAND = SynchedEntityData.defineId(AbstractBFTPAnimal.class, EntityDataSerializers.INT);
 
-	public final AdvancedAnimationState idleAnimationState = new AdvancedAnimationState(this).idle();
+	public final AdvancedAnimationState idleAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState walkAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState eatAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState sleepAnimationState = new AdvancedAnimationState(this);
