@@ -9,11 +9,11 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
 import net.minecraft.world.entity.ai.control.LookControl;
+import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.sammmmy1628.blastfromthepast.api.ai.navigation.AdvancedFlyingPathNavigation;
 import net.sammmmy1628.blastfromthepast.api.entity.animatable.AbstractAnimatableCreature;
 import net.sammmmy1628.blastfromthepast.api.util.CommonUtil;
 import net.sammmmy1628.blastfromthepast.entity.ai.goal.MothroraRandomFlyingGoal;
@@ -45,7 +45,7 @@ public class MothroraEntity extends AbstractAnimatableCreature
     @Override
     protected PathNavigation createNavigation(Level pLevel)
     {
-    	return new AdvancedFlyingPathNavigation(this, pLevel);
+    	return new FlyingPathNavigation(this, pLevel);
     }
     
     @Override
